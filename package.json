@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/compile.mjs",
     "dev": "python main.py",
-    "test": "node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs && node tests/real.mjs",
+    "test": "node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs tests/grammar.mjs && node tests/real.mjs && node tests/case-audit.mjs",
     "test:live": "node tests/live.mjs"
   }
 }

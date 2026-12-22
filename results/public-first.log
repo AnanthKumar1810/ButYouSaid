@@ -1,0 +1,16 @@
+1 PASS Team size [2,4] 
+2 PASS Team size [2,4] 
+3 PASS Team size [2,4] 
+4 FAIL Review [] Check the value and comparison phrase. Try “at least” or “at most”.
+5 FAIL Review [] Check the value and comparison phrase. Try “at least” or “at most”.
+6 FAIL Review [] Check the value and comparison phrase. Try “at least” or “at most”.
+7 FAIL Review [] Check the notice period, actor and triggering event.
+8 FAIL Review [] Check the notice period, actor and triggering event.
+9 PASS Review [] Check the notice period, actor and triggering event.
+10 PASS Review [] Check the notice period, actor and triggering event.
+11 PASS Wear fully enclosed shoes [1,1] 
+12 FAIL Review [] Specify a supported unit for this limit.
+13 FAIL Review [] The decision is unclear or outside the supported categories.
+14 PASS Review [] Confirm the condition, exception or time basis.
+15 FAIL Review [] Review the negation before comparing.
+16 PASS Review [] The decision is unclear or outside the supported categories.

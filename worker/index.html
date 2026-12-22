@@ -184,6 +184,42 @@ function unit(t,key){
  if(key==='Team size'&&/\b(team|group) size\b/.test(t))return ['members',1]
  return null
 }
+// Normalize measurement phrases without dropping the original evidence or qualifiers.
+function collectiveCounts(t){
+ return t.replace(/\b(squads?|crews?)\b/g,w=>w.endsWith('s')?'teams':'team')
+  .replace(/\b(?:head[ -]?count|number of (?:people|members|players|participants)|roster size) (?:per|in (?:each|a)|of (?:each|a)) (team|group)\b/g,'$1 size')
+  .replace(/\b(team|group) (?:head[ -]?count|roster size)\b/g,'$1 size')
+  .replace(/\b(\d+) (?:people|members|players|participants) (?:per|on each) (team|group)\b/g,'$1 members per $2')
+}
+
+// Actor, polarity, action and direct object. Reject subordinate clauses and
+// disjunctions instead of silently reducing them to a single obligation.
+function actionFrame(text){
+ const m=text.match(/^([a-z][a-z -]{0,47}?) (must not|shall not|may not|cannot|must|shall|are required to|is required to|are not allowed to|is not allowed to) ([a-z][a-z-]*) ([a-z][a-z -]{0,74})[.!]?$/)
+ if(!m)return
+ const [,actor,modal,verb,object]=m
+ if(/\b(?:be|have|do|not|only|never|always|exceed|include|contain|consist|weigh|meet|ensure|ignore|disregard|avoid|fail|refrain|make|need|allow|require|permit|prohibit|stop|prevent)\b/.test(verb))return
+ if(/\b(?:not|no|never|or|and|unless|except|if|only|when|where|before|after|within|while|during|without|provided|subject|until|upon|who|that|which|instead|at|per|for|from|by|anyone|each of|either|neither|least|most|more|less|above|below|under|over|ignore|override|disregard)\b/.test(actor+' '+object))return
+ const prohibited=/not|cannot/.test(modal)
+ return {key:verb[0].toUpperCase()+verb.slice(1)+' '+object.trim(),scope:'actor '+actor,contextLabel:actor,unit:'choice',modality:prohibited?'prohibited':'required',bounds:[['eq',prohibited?0:1]]}
+}
+
+// Parse a notice period as a quantity relative to an event. Preserve actor,
+// event and direction. Do not equate a cancellation with a non-renewal.
+function noticeFrame(t){
+ const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice (prior to|ahead of|before|after|following|in advance of) (.+?)[.!]?$/)
+ if(!match)return
+ const [,actor='',quantity,direction,raw]=match
+ const amount=quantity.match(new RegExp('^('+opPattern+') (\\d{1,6}) (days?|weeks?|months?|hours?)$'))
+ if(!amount||!getOp(amount[1])||amount[1]==='by')return
+ const event=raw.replace(/^(?:the |this )/,'').replace(/ (?:of )?(?:this |the )?(?:contract|agreement)$/,'')
+ .replace(/^terminating$/,'termination').replace(/^cancell?ing$/,'cancellation').replace(/^renewing$/,'renewal')
+ if(!/^[a-z][a-z-]*(?: [a-z-]+){0,2}$/.test(event)||/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject)\b/.test(event))return
+ const before=!['after','following'].includes(direction)
+ const general=/^(?:(?:either|each|a) party|both parties)?$/.test(actor)
+ const scope=[general?'':actor.replace(/^the /,''),before?'':'after event'].filter(Boolean).join(' · ')
+ return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
+}
 function parseClause(quote,source,offset,forced){
  const modal=quote.match(/^(?:a |the )?(?:using )?([a-z][a-z -]{1,63}?) is (?:strictly )?(required|mandatory|prohibited|forbidden|optional|permitted|allowed)( for all entries)?[.!]?$/i)
  if(modal&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
@@ -192,8 +228,10 @@ function parseClause(quote,source,offset,forced){
   return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action'+(modal[3]||'').toLowerCase(),unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds,assumption:name!==raw?'Both clauses are compared for link presence. The working-link requirement still applies.':''}
  }
  const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
- const notice=quote.match(/^(?:either party|both parties) must (?:provide|give) (at least|at most) (\d{1,6}) days[’']? (?:written )?notice before terminating (?:this|the) (?:agreement|contract)[.!]?$/i)
- if(notice)return limit('Termination notice','days',getOp(notice[1].toLowerCase()),notice[2],'','Assumes both clauses govern the same parties and termination event. Check the written notice requirement.')
+ const normalized=normalize(quote)
+ const frame=noticeFrame(normalized)||actionFrame(normalized)
+ if(frame)return {...frame,quote,source,offset}
+ if(/\bnotice\b/.test(normalized)&&!/^termination notice\b/.test(normalized))return {quote,source,offset,reason:'Check the notice period, actor and triggering event.'}
  const keep=quote.match(/^(?:the )?vendor must retain (customer audit logs|audit logs|customer records) for at least (\d{1,6}) days after (account closure|contract termination)[.!]?$/i)
  const drop=quote.match(/^(?:all )?(customer audit logs|audit logs|customer records) must be (?:permanently )?deleted within (\d{1,6}) days (?:of|after) (account closure|contract termination)[.!]?$/i)
  if(keep||drop){
@@ -212,7 +250,7 @@ function parseClause(quote,source,offset,forced){
  }
  const cap=quote.match(/^(?:los participantes deberán presentarse en )?equipos de hasta (\d+) personas(?: debiendo contar con su propio equipamiento \([^)]*\))?[.!]?$/i)
  if(cap&&/participantes/i.test(quote))return {...parseClause('Team size at most '+cap[1]+' members',source,offset),quote}
- const t=normalize(quote.replace(/[“”"]/g,' ').replace(/^<img\s[^>]*>\s*/i,'')).replace(/\bmax\.? (?=\d+ members?\b)/,'at most '), key=forced||(/^termination notice\b/.test(t)?'Termination notice':classify(t))
+ const t=collectiveCounts(normalize(quote.replace(/[“”"]/g,' ').replace(/^<img\s[^>]*>\s*/i,'')).replace(/\bmax\.? (?=\d+ members?\b)/,'at most ')), key=forced||(/^termination notice\b/.test(t)?'Termination notice':classify(t))
  function flag(reason){return {source,quote,offset,reason}}
  if(/\b(aim|aims|hope|hopes|strive|target|unless|except|if|otherwise|business days?|working days?|should|may optionally|recommended|approximately|about|or more|or less|normally|typically|either|ignore|instead|provided that|depending|not required|optional|weekends?|midnight on)\b/.test(t)||/\bmidnight\b/i.test(quote))return flag('Confirm the condition, exception or time basis.')
  if(/\b(ignore|disregard|override)\b/.test(t))return flag('Instruction-like text requires review.')
@@ -311,7 +349,7 @@ function scan(docs){
  docs.forEach((s,i)=>{
   for(const m of s.matchAll(/[^;\n]+?(?:[.!?](?=\s|$)|(?=[;\n]|$))/g)){
    const q=m[0].trim()
-   if(q&&/[\d%]|\b(must|shall|cannot|require\w*|least|most|before|after|within|minimum|maximum|between|noon|mandatory|prohibited|forbidden|optional|allowed|permitted|exactly)\b/i.test(normalize(q)))
+   if(q&&/[\d%]|\b(must|shall|cannot|may not|are not allowed|is not allowed|require\w*|least|most|before|after|within|minimum|maximum|between|noon|mandatory|prohibited|forbidden|optional|allowed|permitted|exactly)\b/i.test(normalize(q)))
     rows.push(parseClause(q,i,m.index+m[0].indexOf(q)))
   }
  })
