@@ -1,0 +1,51 @@
+1 reviewed  [] The decision is unclear or outside the supported categories.
+2 reviewed  [] Confirm the condition, exception or time basis.
+3 reviewed  [] The decision is unclear or outside the supported categories.
+4 reviewed  [] The decision is unclear or outside the supported categories.
+5 extracted Use any external device, person, communication channel, or software to gain an unfair competitive advantage [0,0] actor teams
+6 missed  [] Review the negation before comparing.
+7 reviewed  [] This is conditional, historical or advisory language.
+8 reviewed  [] The decision is unclear or outside the supported categories.
+9 incorrect Age [12,null] adult
+10 extracted Age [10,null] 
+11 reviewed  [] The decision is unclear or outside the supported categories.
+12 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+13 extracted Age [12,null] 
+14 extracted Age [18,null] account
+15 missed  [] Resolve alternatives or relative dates first.
+16 extracted Age [18,null] 
+17 extracted Team size [2,2] 
+18 extracted Team size [3,3] 
+19 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+20 reviewed  [] Separate subgroup requirements from the overall team size.
+21 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+22 extracted Team size [1,4] 
+23 extracted Team size [1,10] 
+24 reviewed  [] Separate subgroup requirements from the overall team size.
+25 extracted File size [0,100] 
+26 extracted File size [0,2] 
+27 extracted File size [0,1] 
+28 reviewed  [] Confirm the condition, exception or time basis.
+29 reviewed  [] The decision is unclear or outside the supported categories.
+30 reviewed  [] Review the negation before comparing.
+31 extracted Video duration [0,2] 
+32 missed  [] Check the notice period, actor and triggering event.
+33 reviewed  [] Check the notice period, actor and triggering event.
+34 missed  [] Check the notice period, actor and triggering event.
+35 extracted First response [0,45] 
+36 reviewed  [] Use one clock boundary per sentence.
+37 extracted Book allowance [0,100] 
+38 incorrect Book allowance [0,3] 
+39 extracted Book allowance [0,50] 
+40 incorrect Abstract length [0,200] 
+41 reviewed  [] Confirm the condition, exception or time basis.
+42 extracted Age [17,null] 
+43 extracted Age [16,null] 
+44 reviewed  [] Confirm the condition, exception or time basis.
+45 reviewed  [] Confirm the condition, exception or time basis.
+46 extracted Wear safety glasses [1,1] actor you · at all times while in the laboratory
+47 incorrect First response [0,12] 
+48 reviewed  [] Confirm the condition, exception or time basis.
+49 extracted Use chatgpt or other forms of generative ai to write or create any portion of their work [0,0] actor contestants
+50 extracted Use generative ai tools to produce the substantive analysis, arguments, paragraphs or conclusions submitted as their own work [0,0] actor participants
+{ reviewed: 21, extracted: 21, missed: 4, incorrect: 4 }

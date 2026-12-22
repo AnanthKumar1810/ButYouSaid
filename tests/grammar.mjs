@@ -88,3 +88,38 @@ test('preserve additional obligations for manual review',async()=>{
   assert.equal(result.reviews.length,1)
  }
 })
+test('prohibited alternatives preserve complete object, actor and activity',async()=>{
+ for(const [actor,verb,obj,activity] of [
+  ['Pilots','carry','liquids, matches or fuel','boarding or leaving aircraft'],
+  ['Editors','share','private or restricted records','checking drafts'],
+  ['Visitors','bring','food, drinks, or pets','touring exhibits']]){
+  const q=actor+' must not '+verb+' '+obj+' while '+activity+'.'
+  const [g]=await shared([q,q.replace('must not','shall not')])
+  assert.deepEqual(g.range,[0,0])
+  assert.equal(g.rows[0].scope,'actor '+actor.toLowerCase()+' while '+activity)
+  assert.equal(g.rows[0].quote,q)
+  for(const b of [q.replace(actor,'Staff'),q.replace(activity,'travelling'),q.replace(obj,'fuel'),q.replace(' while '+activity,'')])assert.equal((await shared([q,b])).length,0)
+ }
+})
+test('reject ambiguous bans, positive alternatives and exceptions',async()=>{
+ for(const clause of ['must not bring food and drinks','must bring water or tea','cannot use pens, pencils or ink unless approved','may not carry bags or boxes while travelling if authorised','must not use cameras or phones while on duty']){
+  assert.equal((await analyze(['Visitors '+clause+'.'])).groups.length,0)
+ }
+})
+test('preserve duty locations and coordinated bans',async()=>{
+ const a='Workers must carry radios at all times while inside the plant.'
+ assert.deepEqual((await shared([a,a]))[0].range,[1,1])
+ assert.equal((await shared([a,a.replace('plant','tunnel')])).length,0)
+ for(const s of ['Editors shall not copy, print or circulate drafts while reviewing manuscripts.', 'Guests cannot bring food, drinks, bags.', 'Staff may not transfer records to a vendor licensed under the regulations.']){
+  const [g]=await shared([s,s])
+  assert.deepEqual(g.range,[0,0])
+  assert.equal((await analyze([s.slice(0,-1)+' unless approved.'])).groups.length,0)
+ }
+})
+test('restrict calendar, payment and quota comparisons',async()=>{
+ for(const [a,b] of [
+ ['We will reply within 2 hours, Tuesday through Friday.','We will reply within 4 hours.'],
+ ['Invoices must be paid within 20 days of the invoice date.','Invoices must be paid within 10 days after receipt.'],
+ ['Each user can make up to 80 requests per minute.','Each account can make up to 200 requests per minute.']
+ ])assert.equal((await shared([a,b])).length,0)
+})

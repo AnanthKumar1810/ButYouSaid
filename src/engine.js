@@ -61,6 +61,9 @@ function classify(t){
 const wordNums='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
 function normalize(t){
  return t.toLowerCase().trim()
+ .replace(/\b(\d+)\.0+(?=\s*(?:mb|gb|mib|gib|kg)\b)/g,'$1')
+ .replace(/\b(?:total )?size of (?:an? |the )?(email|message)\b/g,'$1 size')
+ .replace(/\bminimum attendance of (?=\d+%)/g,'attendance at least ')
  .replace(/^\d{1,2}[.)]\s+(?=[a-z])/,'')
  .replace(/(\d)(kg|lbs?|gb|gib|mb|mib|kb|kib)\b/g,'$1 $2')
  .replace(/\b(\d{1,3}),(\d{3})(?=\s+requests?\b)/g,'$1$2')
@@ -132,15 +135,64 @@ function collectiveCounts(t){
 
 // Actor, polarity, action and direct object. Reject subordinate clauses and
 // disjunctions instead of silently reducing them to a single obligation.
+// Preserve complex bans as a single verbatim predicate. Only identical
+// actor, qualifiers and actions can be grouped. Do not distribute negation.
+function compoundBan(text){
+ const m=text.match(/^(?:for ([a-z -]{1,40} reasons), )?([a-z][a-z -]{0,70}?) (?:must not|shall not|may not|cannot) ([a-z][a-z, -]{2,210})[.!]?$/)
+ if(!m)return
+ const [,prefix,actor,action]=m
+ if(!/^[a-z-]+(?:, | )/.test(action)||/^(?:be|do|have|exceed|allow|require|contain|include|fail|prohibit|avoid|refrain|permit|ignore|disregard)\b/.test(action))return
+ if(/\b(?:exception|and|but|nor|either|neither|provided|only|unless|except|excluding|if|whenever|when|where|depending|subject|otherwise|however|until|before|after|without|who|which|that|may|shall|should|can|must|will|cannot|instead|override|ignore|disregard|more|less|above|below|under|over|least|most|within|during|per)\b/.test([prefix,actor,action.replace(/\bunder (?:these|the|those) (?:rules|regulations|terms|conditions|policies)$/, '')].join(' ')))return
+ if(/\bor\b/.test(actor)||/\b(?:not|no|never|as needed|as directed|as applicable|as indicated|as instructed|as requested|as necessary)\b/.test(action))return
+ if(!/(?:, |\bor\b)/.test(action)&&!/\bto (?:a|an|the) /.test(action))return
+ if(/, *(?:,|$)|\bor$/.test(action))return
+ const [predicate,activity,...extra]=action.split(' while ')
+ if(extra.length||activity!==undefined&&!/^[a-z-]+ing(?: [a-z-]+){0,7}$/.test(activity))return
+ const scope=['actor '+actor,prefix,activity&&'while '+activity].filter(Boolean).join(' · ')
+ return {key:predicate[0].toUpperCase()+predicate.slice(1),scope,contextLabel:scope,unit:'choice',modality:'prohibited',bounds:[['eq',0]],assumption:'The entire cited action is prohibited. Check the list and all qualifiers together.'}
+}
+// A continuous duty may be restricted to a state or location. Retain
+// that restriction in scope, separately from the action itself.
+function continuousDuty(text){
+ const m=text.match(/^([a-z -]{1,78}) (must|shall) ([a-z-]+(?: [a-z-]+){1,8}) at all times while ((?:in|on|inside|outside|aboard|[a-z-]+ed|[a-z-]+ing)(?: [a-z-]+){1,8})[.!]?$/)
+ if(!m||/\b(?:or|no|not|unless|if|except|only|when|without|depending|provided|until|otherwise|subject|who|that|may|should|can|will|ignore|override|never)\b/.test(text))return
+ const [,actor,modal,action,state]=m
+ if(/\band\b/.test(action+' '+state)||/\b(?:must|shall)\b/.test(actor+' '+action+' '+state))return
+ const base=actionFrame(actor.replace(/\band\b/g,'plus')+' '+modal+' '+action)
+ if(base?.modality!=='required')return
+ const scope='actor '+actor+' · at all times while '+state
+ return {...base,scope,contextLabel:scope,assumption:'This duty applies only in the stated circumstances.'}
+}
 function actionFrame(text){
  if(/\b(?:whenever|wherever|depending|conditional|required when|as needed|as appropriate|as applicable|as directed|as indicated|as instructed|as requested|as necessary)\b/.test(text))return
  const m=text.match(/^([a-z][a-z -]{0,47}?) (must not|shall not|may not|cannot|must|shall|are required to|is required to|are not allowed to|is not allowed to) ([a-z][a-z-]*) ([a-z][a-z, -]{0,160})[.!]?$/)
  if(!m)return
- const [,actor,modal,verb,object]=m
+ const [,actor,modal,verb,phrase]=m
+ let object=phrase,activity=""
  if(/\b(?:be|have|do|not|only|never|always|exceed|include|contain|consist|weigh|meet|ensure|ignore|disregard|avoid|fail|refrain|make|need|allow|require|permit|prohibit|stop|prevent)\b/.test(verb))return
  // A positive compound object remains one action. Never distribute
  // a prohibition over a conjunction or infer equivalence to one component.
  const positive=!/not|cannot/.test(modal)
+ // Preserve an activity as part of the comparison scope. A prohibition
+ // on alternatives applies to the union, never to a guessed individual item.
+ if(!positive){
+  const parts=phrase.split(' while ')
+  if(parts.length>2)return
+  if(parts.length===2){
+   const tail=parts[1]
+   if(!/^[a-z-]+ing(?: or [a-z-]+ing)?(?: [a-z-]+){0,6}$/.test(tail))return
+   activity=' while '+tail
+   object=parts[0]
+  }
+  if(/\b(?:and|but|not|no|only|without|unless|except|when|if|provided|before|after|who|which|that|until|while|subject|otherwise|however|must|may|shall|should|can|will|cannot|either|neither|nor|ignore|override|disregard)\b/.test(actor+' '+object+' '+activity.slice(7)))return
+  if(object.includes(',') || /\bor\b/.test(object)){
+   if(!/^[a-z-]+(?: [a-z-]+){0,4}(?:, [a-z-]+(?: [a-z-]+){0,4})*,? or [a-z-]+(?: [a-z-]+){0,4}$/.test(object))return
+   if((object.match(/\bor\b/g)||[]).length!==1||/\bor\b/.test(actor))return
+   // Mask coordinators only for the generic guard below. Retain the
+   // entire predicate in the key to avoid matching a partial requirement.
+   object=object.replace(/,| or /g,' ')
+  }
+ }
  // Keep a conjunctive list atomic. A single component cannot discharge it.
  if(object.includes(',')){
   const parts=object.split(/,\s*/)
@@ -150,7 +202,7 @@ function actionFrame(text){
  const target=positive?object.replace(/\bthat (?:covers?|meets?|fits?|contains?)\b/g,'qualifier').replace(/\band\b/g,'plus'):object
  if(/\b(?:not|no|never|or|and|unless|except|if|only|when|where|before|after|within|while|during|without|provided|subject|until|upon|who|that|which|instead|at|per|for|from|by|anyone|each of|either|neither|least|most|more|less|above|below|under|over|ignore|override|disregard)\b/.test(actor+' '+target))return
  const prohibited=/not|cannot/.test(modal)
- return {key:verb[0].toUpperCase()+verb.slice(1)+' '+object.trim(),scope:'actor '+actor,contextLabel:actor,unit:'choice',modality:prohibited?'prohibited':'required',bounds:[['eq',prohibited?0:1]]}
+ return {key:verb[0].toUpperCase()+verb.slice(1)+' '+phrase.split(' while ')[0].trim(),scope:'actor '+actor+activity,contextLabel:actor+activity,unit:'choice',modality:prohibited?'prohibited':'required',bounds:[['eq',prohibited?0:1]]}
 }
 
 // Parse a notice period as a quantity relative to an event. Preserve actor,
@@ -170,6 +222,15 @@ function noticeFrame(t){
  let subject=''
  t=t.replace(/\b((?:give|send|provide|deliver|issue|submit) )((?:written )?notice) of ([a-z-]+) ((?:at least|at most|no more than|no less than) \d+ (?:days?|hours?|months?|weeks?)) (?=prior to |before |after )/,
   (_,verb,notice,topic,quantity)=>{subject=topic;return verb+quantity+' '+notice+' '})
+ // Keep coordinated purposes together, separate from a notice with no event.
+ const purpose=t.match(/ to ([a-z-]+ or [a-z-]+ (?:an? |the )?[a-z-]+)[.!]?$/)?.[1]
+ if(purpose&&/ notice to /.test(t)&&!/\b(?:not|only|except|unless|if|without|otherwise|when)\b/.test(purpose)){
+  const base=noticeFrame(t.slice(0,t.lastIndexOf(' to ')))
+  if(base?.key==='Notice period'){
+   const scope=base.scope.replace('event unspecified',purpose)
+   return {...base,scope,contextLabel:scope,assumption:'Both purposes are evaluated together.'}
+  }
+ }
  const implied=/^(?:shall|must) (?:provide|give|send|deliver|issue|submit) /.test(t)
  if(implied)t='unspecified '+t
  const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice(?: (prior to|ahead of|before|after|following|in advance of|of) (.+?))?[.!]?$/)
@@ -202,10 +263,12 @@ function parseClause(quote,source,offset,forced){
  }
  const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
  const normalized=normalize(quote)
+ if(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekdays?)\b/.test(normalized))return {quote,source,offset,reason:'Check the calendar and working days.'}
+ if(/\byears? (?:old|of age)\b.*\b(?:and|plus)\b.*\b(?:years?|months?|licen[cs]e|identification|proof)\b/.test(normalized))return {quote,source,offset,reason:'Check age and the additional qualification separately.'}
  if(/\b(?:whenever|wherever|as needed|as applicable|as directed|as indicated|as instructed|as requested|as necessary)\b/.test(normalized))return {source,offset,quote,reason:'Confirm the condition before comparing.'}
  // Repeated modals can introduce another duty with no numeric bound.
  if(/\b(?:must|shall|may|should|is required to|are required to)\b.*?\b(?:and|or|but)\s+(?:must|shall|may|should|is required to|are required to)\b/.test(normalized))return {source,offset,quote,reason:'Separate the obligations and check each requirement.'}
- const frame=noticeFrame(normalized)||actionFrame(normalized)
+ const frame=noticeFrame(normalized)||actionFrame(normalized)||compoundBan(normalized)||continuousDuty(normalized)
  if(frame)return {...frame,quote,source,offset,repeatedAmount:/\d+\s*\(\d+\)/.test(normalized)}
  if(/\bnotice\b/.test(normalized)&&!/^termination notice\b/.test(normalized))return {quote,source,offset,reason:'Check the notice period, actor and triggering event.'}
  const keep=quote.match(/^(?:the )?vendor must retain (customer audit logs|audit logs|customer records) for at least (\d{1,6}) days after (account closure|contract termination)[.!]?$/i)
@@ -235,7 +298,8 @@ function parseClause(quote,source,offset,forced){
  if(/\b(including|of whom|of which|at least one of|excluding|among them|must include both|each category|respectively|women|men|girls|boys|mentors?|coaches?)\b/.test(t)&&key==='Team size')return flag('Separate subgroup requirements from the overall team size.')
  if(/\b(?:when required|whichever|as of|up from|depending on|subject to|provided that|historically|previously|formerly|normally|usually|in general|typically|generally|may cause|may result|we recommend|not guaranteed)\b/.test(t))return flag('This is conditional, historical or advisory language.')
  if(key==='Package weight'&&/\b(inches|inch|girth|length|width|height|dimensions?|cm|mm|metres?|feet)\b/.test(t))return flag('Weight and dimensions have separate units. Check them separately.')
- if(key==='Request rate'&&!/per ip address per (?:hour|day)/.test(t)&&/\b(?:per|each) (?:ip|key|account|user|token)\b/.test(t))return flag('Confirm the identity and window for this quota.')
+ const identity=t.match(/\beach (account|user|key|token) (?:can|may) make up to \d+ requests per (?:minute|hour|second|day)\b/)?.[1]||t.match(/\busing (?:a |an )?(key|token) is limited to\b/)?.[1]
+ if(key==='Request rate'&&!identity&&!/per ip address per (?:hour|day)/.test(t)&&/\b(?:per|each) (?:ip|key|account|user|token)\b/.test(t))return flag('Confirm the identity and window for this quota.')
  if(/\b(please use|you’ll need to use|you need to use|you can also|compress|for example|e\.g\.|example:|we suggest|might be|tip:)\b/.test(t))return flag('Check whether this is guidance rather than a binding limit.')
  if(/\b(?:and|or) (?:an? |the )?(?:maximum|minimum|at least|at most|over|under|up to)\b/.test(t)&&new Set([...t.matchAll(/\b\d+ (members?|days?|words?|years?|minutes?|books?|kg|lb|gb|mb|players?|students?|participants?|seconds?|hours?)\b/g)].map(m=>m[1].replace(/s$/,''))).size>1)return flag('Check each measured attribute separately.')
  if(!key)return flag('The decision is unclear or outside the supported categories.')
@@ -320,6 +384,9 @@ function parseClause(quote,source,offset,forced){
  if(key==='Request rate'&&/per ip address/.test(t))context.push('per IP address')
  const dates=t.match(/\b(?:\d{4}-\d\d-\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}(?:,? \d{4})?|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: \d{4})?)\b/g)||[]
  if(clock(u)&&/\b\d{1,2}\/\d{1,2}|\b\d{1,2}-\d{1,2}\b(?!-\d)/.test(t.replace(/\d{4}-\d\d-\d\d/g,'')))return flag('Use the same explicit date format for each clock rule.')
+ if(key==='Request rate'&&identity)context.push('per '+identity)
+ if(key==='Age'&&/^for [a-z -]+, /.test(t))context.push(t.split(',')[0])
+ if(key==='Payment'&&/\b(?:invoice date|date of (?:the )?invoice)\b/.test(t))context.push('invoice date')
  const anchor=t.match(/\b(?:from|after|following|since|of) (?:the )?((?:ticket |invoice |project |order )?(?:creation|receipt|approval|payment|registration|submission|delivery|issue|purchase|opening))\b/)?.[1]
  const scope=[...new Set([...context,...dates,anchor].filter(Boolean))].sort().join(' ')
  return {source,quote,offset,key,unit:u,scope,contextLabel:scope,bounds}

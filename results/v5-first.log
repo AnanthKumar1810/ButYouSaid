@@ -1,0 +1,51 @@
+1 reviewed  [] Confirm the condition, exception or time basis.
+2 missed  [] The decision is unclear or outside the supported categories.
+3 missed  [] The decision is unclear or outside the supported categories.
+4 missed  [] The decision is unclear or outside the supported categories.
+5 missed  [] The decision is unclear or outside the supported categories.
+6 missed  [] The decision is unclear or outside the supported categories.
+7 missed  [] The decision is unclear or outside the supported categories.
+8 missed  [] The decision is unclear or outside the supported categories.
+9 incorrect Age [12,null] advanced
+10 incorrect Age [23,null] driver
+11 reviewed  [] Separate the obligations and check each requirement.
+12 extracted Team size [3,4] 
+13 extracted Team size [2,5] 
+14 extracted Team size [1,4] 
+15 reviewed  [] Separate subgroup requirements from the overall team size.
+16 missed  [] Use whole numbers and explicit bounds.
+17 extracted File size [0,1] 
+18 extracted File size [0,10] 
+19 reviewed  [] Confirm the rate or per-person basis.
+20 extracted Abstract length [0,500] 
+21 extracted Abstract length [0,250] 
+22 reviewed  [] Review the negation before comparing.
+23 extracted Video duration [0,4] 
+24 extracted Video duration [0,5] 
+25 reviewed  [] Check the notice period, actor and triggering event.
+26 reviewed  [] Confirm the condition, exception or time basis.
+27 incorrect First response [0,24] 
+28 reviewed  [] Separate different units into individual clauses.
+29 extracted Book allowance [0,5] 
+30 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+31 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+32 missed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+33 incorrect Payment [0,14] 
+34 incorrect Payment [0,30] 
+35 reviewed  [] Confirm the condition, exception or time basis.
+36 missed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+37 reviewed  [] Confirm the condition, exception or time basis.
+38 incorrect Request rate [0,300] 
+39 missed  [] Confirm the identity and window for this quota.
+40 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+41 missed  [] Check the notice period, actor and triggering event.
+42 extracted Age [18,null] 
+43 extracted First response [0,48] 
+44 reviewed  [] Confirm the condition, exception or time basis.
+45 incorrect Email attachments [0,15] 
+46 reviewed  [] Confirm the condition, exception or time basis.
+47 missed  [] Review the negation before comparing.
+48 missed  [] The decision is unclear or outside the supported categories.
+49 reviewed  [] Confirm the condition, exception or time basis.
+50 extracted Use any unapproved pesticides, herbicides or other chemicals in their plots [0,0] actor gardeners
+{ reviewed: 16, missed: 14, incorrect: 7, extracted: 13 }
