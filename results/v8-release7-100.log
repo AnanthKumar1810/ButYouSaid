@@ -1,0 +1,101 @@
+1 extracted Age [15,null] 
+2 extracted Age [10,null] volunteer
+3 extracted Age [12,null] volunteer warehouse
+4 extracted Age [18,null] volunteers with our home delivery program
+5 extracted Age [21,null] traveller
+6 extracted Age [21,null] traveller
+7 extracted Age [19,null] traveller
+8 extracted Age [18,null] volunteer
+9 extracted Age [19,null] 
+10 extracted Team size [3,5] 
+11 extracted Team size [1,4] 
+12 extracted Team size [1,3] 
+13 extracted Team size [1,5] 
+14 extracted Team size [1,3] 
+15 extracted Team size [1,3] 
+16 extracted Abstract length [0,200] 
+17 extracted Abstract length [0,400] 
+18 extracted Abstract length [0,400] 
+19 extracted Video duration [0,60] 
+20 extracted Video duration [0,60] 
+21 extracted Video duration [0,1] 
+22 extracted File size [0,5] 
+23 extracted File size [0,4] 
+24 extracted File size [0,5] 
+25 extracted Package weight [0,70] 
+26 extracted Book allowance [0,3] students
+27 extracted Book allowance [0,5] students
+28 extracted Attendance [80,100] for appearing for the final assessment in each course
+29 reviewed  [] Check additional eligibility or on-field requirements.
+30 reviewed  [] Check additional eligibility or on-field requirements.
+31 reviewed  [] Use an explicit inclusive range.
+32 reviewed  [] Check additional eligibility or on-field requirements.
+33 reviewed  [] Check additional eligibility or on-field requirements.
+34 reviewed  [] Check age and the additional qualification separately.
+35 reviewed  [] Check additional eligibility or on-field requirements.
+36 reviewed  [] Check additional eligibility or on-field requirements.
+37 reviewed  [] Separate subgroup requirements from the overall team size.
+38 reviewed  [] Separate subgroup requirements from the overall team size.
+39 reviewed  [] Check additional eligibility or on-field requirements.
+40 reviewed  [] Check attendance, prerequisites or additional obligations separately.
+41 reviewed  [] Resolve alternatives or relative dates first.
+42 reviewed  [] A conditional action or exception changes this limit.
+43 reviewed  [] Review the negation before comparing.
+44 reviewed  [] Separate the obligations and check each requirement.
+45 reviewed  [] Use whole numbers and explicit bounds.
+46 reviewed  [] The decision is unclear or outside the supported categories.
+47 reviewed  [] Confirm the condition, exception or time basis.
+48 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+49 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+50 reviewed  [] Separate the obligations and check each requirement.
+51 reviewed  [] Separate the actions and their limits.
+52 reviewed  [] Confirm the prerequisite or exemption before comparing.
+53 reviewed  [] Confirm the condition, exception or time basis.
+54 reviewed  [] This is conditional, historical or advisory language.
+55 reviewed  [] Confirm the condition, exception or time basis.
+56 reviewed  [] Confirm the prerequisite or exemption before comparing.
+57 reviewed  [] Confirm the condition, exception or time basis.
+58 reviewed  [] Confirm the condition, exception or time basis.
+59 reviewed  [] Confirm the condition, exception or time basis.
+60 reviewed  [] Confirm the condition, exception or time basis.
+61 reviewed  [] Confirm the condition, exception or time basis.
+62 reviewed  [] Check whether this is guidance rather than a binding limit.
+63 reviewed  [] Confirm the condition, exception or time basis.
+64 reviewed  [] Check the notice period, actor and triggering event.
+65 reviewed  [] This is conditional, historical or advisory language.
+66 reviewed  [] Separate the obligations and check each requirement.
+67 reviewed  [] The decision is unclear or outside the supported categories.
+68 reviewed  [] Confirm the condition, exception or time basis.
+69 reviewed  [] The decision is unclear or outside the supported categories.
+70 reviewed  [] The decision is unclear or outside the supported categories.
+71 reviewed  [] Confirm the rate or per-person basis.
+72 reviewed  [] The decision is unclear or outside the supported categories.
+73 extracted First response [0,7] 
+74 extracted First response [0,24] 
+75 extracted Payment [0,60] invoices · delivery of the products or services
+76 extracted Payment [0,10] invoice date
+77 extracted Notice period [12,null] i · cancel or reschedule a session · format unspecified
+78 extracted Notice period [12,null] clients · notice for cancellations or rescheduling
+79 extracted Notice period [21,null] tenants terminating a periodic tenancy · written notice
+80 extracted Wear approved helmets while riding [1,1] actor all racers
+81 extracted Wear a helmet [1,1] actor each rider · at all times while riding during the race
+82 extracted Wear a helmet officially authorized by the japan cycling federation [1,1] actor competitors
+83 extracted Wear clean clothing to prevent contaminations [1,1] actor all personnel
+84 extracted Wear their seat belts at all times [1,1] actor all occupants of the vehicle
+85 extracted Wear seatbelt [1,1] actor motor vehicle drivers and all front facing passengers
+86 extracted Wear a seat belt [1,1] actor the driver and the person seated next to the driver
+87 extracted Smoking, eating, drinking or sleeping in the library [0,0] action
+88 extracted Use of mobile phones [0,0] action within the library premises
+89 extracted Smoking, eating, or drinking inside the library [0,0] action
+90 extracted Misuse of the internet or unauthorized access [0,0] action
+91 extracted Damaging the books, defacing the pages of library book in ink or pencil [0,0] action
+92 extracted Eating or drinking [0,0] action in the library
+93 extracted Feeding wildlife [0,0] action
+94 extracted Carrying of food and beverage items into the park [0,0] action
+95 extracted Use of an artificial light for purposes of viewing wildlife in closed areas [0,0] action
+96 extracted Unauthorized use of this material [0,0] action
+97 extracted Use headphones, ear buds, or any other type of listening/communication device during the examination [0,0] actor candidates
+98 extracted Share their password with other people or disclose it to anyone else, inside or outside of etch [0,0] actor staff
+99 extracted Share their passwords with anyone, including colleagues, supervisors, or it support staff [0,0] actor employees
+100 extracted Request rate [0,300] 
+{ extracted: 56, reviewed: 44 }

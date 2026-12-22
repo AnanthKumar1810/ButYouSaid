@@ -131,6 +131,8 @@ function classify(t){
 const wordNums='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
 function normalize(t){
  return t.toLowerCase().trim()
+ .replace(/\bmaximum weight per (package|parcel|bag|item) (?:of|is) (?=\d)/g,'each $1 weight at most ')
+ .replace(/\brate limit of (?=\d)/g,'rate limit is ')
  .replace(/\bkilograms?\b/g,'kg')
  .replace(/\b(?:must|shall) not weigh more than\b/g,'weigh at most')
  .replace(/\bmaximum (file size|weight|duration|length)(?: (?:allowed|permitted))?\s*(?:is|:|of)\s*(?=\d)/g,'$1 at most ')
@@ -282,6 +284,13 @@ function actionFrame(text){
 // Parse a notice period as a quantity relative to an event. Preserve actor,
 // event and direction. Do not equate a cancellation with a non-renewal.
 function noticeFrame(t){
+ t=t.replace(/^i (?:understand|acknowledge|agree) that (?=i (?:must|shall) )/,'')
+ // Preserve a qualified actor or coordinated purpose as a single scope.
+ const n=t.match(/^([a-z-]+(?: [a-z-]+){0,6}) (?:must|shall) (?:give|send|provide|deliver) (at least|at most|no less than|no more than) (\d{1,6}) (hours?|days?|weeks?|months?)(?:[’']s?)? ((?:written )?notice)( for [a-z-]+ or [a-z-]+)?[.!]?$/)
+ if(n&&(n[6]||/\b[a-z-]+ing /.test(n[1]))&&!/\b(?:if|except|unless|only|without|not|before|after|when|subject|business|working|may|should|instead|ignore)\b/.test(t)){
+  const scope=n[1]+' · '+n[5]+(n[6]||'')
+  return {key:'Notice period',unit:n[4].replace(/s?$/,'s'),bounds:[[getOp(n[2]),+n[3]]],scope,contextLabel:scope,assumption:'Verify the applicable trigger before comparing.'}
+ }
  t=t.replace(/\b(days?|hours?|weeks?|months?)[’']s? /g,'$1 ')
  // A repeated number is corroboration only when both renderings agree.
  t=t.replace(/\b(\d+)\s*\((\d+)\)(?= (?:days?|hours?|weeks?|months?)\b)/g,
@@ -364,6 +373,19 @@ function qualifiedChoice(t){
   if(base?.modality==='required')return choice(duty[3],base.scope+(duty[2]||'')+' · '+duty[4],true)
  }
 }
+// Retain the entire predicate for coordinated subjects and place/time
+// restrictions. Never infer an individual duty from one list component.
+function scopedDuty(t){
+ if(t.length>260||/\b(?:if|unless|except|only|when|without|before|after|until|where|provided|subject|may|should|could|might|otherwise|however|instead|ignore|override|never|no|but|depending|including|as needed|as applicable)\b/.test(t))return
+ const result=(action,scope,yes)=>({key:action[0].toUpperCase()+action.slice(1),unit:'choice',scope,contextLabel:scope,modality:yes?'required':'prohibited',bounds:[['eq',+yes]]})
+ const nominal=t.match(/^([a-z][a-z -]{2,150}) is (?:prohibited|forbidden|banned)( (?:in|within|inside|on|during|at) [a-z -]{2,60})?[.!]?$/)
+ if(nominal&&!/\b(?:not|that|must|shall|can|will|who|which)\b/.test(t)&& (nominal[2]||/^(?:[a-z]+ing|use|possession|consumption|distribution) of /.test(t)))return result(nominal[1],'action'+(nominal[2]||''),false)
+ const m=t.match(/^([a-z -]{2,85}) (must not|shall not|must|shall) ([a-z-]+) ([a-z][a-z ,/-]{1,150})[.!]?$/)
+ if(!m||/\b(?:or|not|must|shall|can|will|who|that)\b/.test(m[1])||/\b(?:must|shall|will|can|not|that|which|who)\b/.test(m[4]))return
+ const [,actor,modal,verb,obj]=m
+ if(modal.endsWith('not')&&/^(?:use|bring|carry|wear|possess|display)$/.test(verb)&&!/\band\b/.test(obj)&&/ during [a-z -]+$/.test(obj))return result(verb+' '+obj,'actor '+actor,false)
+ if(!modal.endsWith('not')&&/^(?:wear|carry|display|use|keep)$/.test(verb)&&!/\b(?:or|and|during|within|at least|at most|more|less)\b|[,/]/.test(obj)&&(!/\bwhile\b/.test(obj)||/ while [a-z-]+ing$/.test(obj)))return result(verb+' '+obj,'actor '+actor,true)
+}
 function parseClause(quote,source,offset,forced){
  const qualified=qualifiedChoice(quote.toLowerCase().trim())
  if(qualified)return {...qualified,source,quote,offset}
@@ -378,6 +400,18 @@ function parseClause(quote,source,offset,forced){
  if(/\b(?:members?|players?|participants?) (?:present|in attendance|attending)\b|\b(?:and|but) (?:[a-z]+ ){0,3}(?:have|has|need|needs) to\b|\byears? (?:old|of age) with (?:an? )?(?:valid |current )?[^,.]{0,40}\b(?:licen[cs]e|certificate|permit|identification|id)\b/.test(normalized))
   return {source,quote,offset,reason:'Check attendance, prerequisites or additional obligations separately.'}
  const review=reason=>({quote,source,offset,reason})
+ // A single quantifier with a qualified subject or object. Maintain
+ // its scope separately from the number and the evidence span.
+ if(!/\b(?:if|except|unless|only|provided|subject|when|not|without|otherwise|may|should|instead|ignore|business|working)\b/.test(normalized)){
+  const age=normalized.match(/^([a-z -]{2,40} (?:with|in|of|from) [a-z -]{2,60}) (?:must|shall) be (at least|at most|under|over) (\d{1,3}) years? old[.!]?$/)
+  if(age&&!/\b(?:or|and)\b/.test(age[1]))return limit('Age','years',getOp(age[2]),age[3],age[1])
+  const cap=normalized.match(/^(?:(?:solo|individuals?|individual entry|solo participants?|individual participants?) or )?(?:teams?|groups?) of (up to|at most) (\d{1,5}) (?:individuals|members|people|participants|students)(?: are (?:accepted|allowed)| can participate)?[.!]?$/)
+  if(cap)return limit('Team size','members','lte',cap[2])
+  const percent=normalized.match(/^(?:the )?minimum attendance (for [a-z -]{1,65}) is (\d{1,3})%((?: in| per) [a-z -]+)?[.!]?$/)
+  if(percent&&+percent[2]<=100)return limit('Attendance','%','gte',percent[2],percent[1]+(percent[3]||''))
+  const invoice=normalized.match(/^([a-z -]*invoices?) (?:must|shall) be paid within (\d{1,5}) days (?:of|after|from) ((?:delivery|receipt|acceptance) of (?:the )?[a-z-]+ or [a-z-]+)[.!]?$/)
+  if(invoice)return limit('Payment','days','lte',invoice[2],invoice[1]+' · '+invoice[3])
+ }
  // Check structure before operator normalization removes modal verbs.
  if(/^\s*(?:once|upon|as soon as|provided that)\b/i.test(quote)||/\byears? (?:old|of age)\b.*\bwithout\b/.test(normalized))return review('Confirm the prerequisite or exemption before comparing.')
  if(/\b(?:and|but|or) [a-z-]+ (?:up to|at least|at most|within|no more than) \d+/.test(normalized))return review('Separate the actions and their limits.')
@@ -397,7 +431,8 @@ function parseClause(quote,source,offset,forced){
   const ban=compoundBan(relative[1])
   if(ban)return {...ban,key:ban.key+' '+relative[2],quote,source,offset}
  }
- const frame=noticeFrame(normalized)||actionFrame(normalized)||compoundBan(normalized)||continuousDuty(normalized)
+ if(/\byears? (?:old|of age)(?:, | and )(?!at most|at least|under|over|no more than)\b/.test(normalized)||/\b(?:male|female|nonbinary|junior|senior) (?:players|members|participants) on (?:the )?(?:field|court|pitch)\b/.test(normalized))return review('Check additional eligibility or on-field requirements.')
+ const frame=noticeFrame(normalized)||actionFrame(normalized)||compoundBan(normalized)||continuousDuty(normalized)||scopedDuty(normalized)
  if(frame)return {...frame,quote,source,offset,repeatedAmount:/\d+\s*\(\d+\)/.test(normalized)}
  if(/\bnotice\b/.test(normalized)&&!/^termination notice\b/.test(normalized))return {quote,source,offset,reason:'Check the notice period, actor and triggering event.'}
  const keep=quote.match(/^(?:the )?vendor must retain (customer audit logs|audit logs|customer records) for at least (\d{1,6}) days after (account closure|contract termination)[.!]?$/i)

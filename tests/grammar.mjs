@@ -184,3 +184,12 @@ test('attendance, licenses and separate deadlines stay unresolved',async()=>{
   assert.equal((await analyze([q])).groups.length,0)
  }
 })
+test('vary activity, place, notice purpose and quantitative limits',async()=>{
+ for(const q of ['Workers must wear boots while welding.','Running or skating is forbidden inside the arena.','Families leaving a rental property shall give at least 9 weeks notice.','The minimum attendance for certification is 62% per module.','Groups of up to nine individuals are allowed.','Maximum weight per parcel is 55 kg.']){
+  assert.equal((await shared([q,q])).length,1,q)
+ }
+ for(const [q,x,y] of [['Workers must carry ID while entering.','entering','leaving'],['Running is prohibited in the hall.','hall','park'],['Clients must give at least 18 hours notice for returns or exchanges.','returns','updates']])assert.equal((await shared([q,q.replace(x,y)])).length,0)
+})
+test('avoid treating additional qualifications as unconditional limits',async()=>{
+ for(const q of ['Applicants must be at least 22 years old and a local resident.','Teams need at least 3 male players on the court.','Riders must wear helmets while riding unless exempt.'])assert.equal((await analyze([q])).groups.length,0)
+})

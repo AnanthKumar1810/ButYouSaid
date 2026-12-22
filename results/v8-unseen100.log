@@ -1,0 +1,101 @@
+1 reviewed  [] This is conditional, historical or advisory language.
+2 reviewed  [] Check additional eligibility or on-field requirements.
+3 reviewed  [] Check additional eligibility or on-field requirements.
+4 reviewed  [] This is conditional, historical or advisory language.
+5 reviewed  [] Confirm the prerequisite or exemption before comparing.
+6 reviewed  [] Check age and the additional qualification separately.
+7 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+8 reviewed  [] Separate different units into individual clauses.
+9 reviewed  [] Check age and the additional qualification separately.
+10 reviewed  [] Confirm the condition, exception or time basis.
+11 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+12 reviewed  [] Check attendance, prerequisites or additional obligations separately.
+13 reviewed  [] Separate the obligations and check each requirement.
+14 reviewed  [] Separate the obligations and check each requirement.
+15 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+16 reviewed  [] A conditional action or exception changes this limit.
+17 reviewed  [] Separate the obligations and check each requirement.
+18 reviewed  [] Confirm the condition, exception or time basis.
+19 reviewed  [] Confirm the condition, exception or time basis.
+20 reviewed  [] A conditional action or exception changes this limit.
+21 reviewed  [] Confirm the rate or per-person basis.
+22 reviewed  [] This is conditional, historical or advisory language.
+23 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+24 reviewed  [] Check attendance, prerequisites or additional obligations separately.
+25 reviewed  [] The decision is unclear or outside the supported categories.
+26 reviewed  [] Confirm the condition, exception or time basis.
+27 reviewed  [] The decision is unclear or outside the supported categories.
+28 reviewed  [] Check the notice period, actor and triggering event.
+29 reviewed  [] Check the notice period, actor and triggering event.
+30 reviewed  [] Check the notice period, actor and triggering event.
+31 reviewed  [] Confirm the condition, exception or time basis.
+32 reviewed  [] Check the calendar and working days.
+33 reviewed  [] Check the calendar and working days.
+34 reviewed  [] Confirm the condition, exception or time basis.
+35 reviewed  [] Confirm the condition, exception or time basis.
+36 reviewed  [] This is conditional, historical or advisory language.
+37 reviewed  [] The decision is unclear or outside the supported categories.
+38 reviewed  [] Check age and the additional qualification separately.
+39 reviewed  [] Check attendance, prerequisites or additional obligations separately.
+40 reviewed  [] Check age and the additional qualification separately.
+41 extracted Age [16,null] 
+42 extracted Age [12,null] 
+43 extracted Age [18,null] traveller
+44 extracted Age [18,null] 
+45 extracted Age [16,null] applicant
+46 extracted Age [15,null] applicant
+47 extracted Age [21,null] 
+48 extracted Age [18,null] 
+49 extracted Age [21,null] 
+50 extracted Age [18,null] applicant
+51 extracted Age [18,null] 
+52 extracted Age [18,null] 
+53 extracted Age [21,null] driver
+54 extracted Team size [4,null] 
+55 extracted Team size [1,4] 
+56 extracted Team size [7,null] 
+57 extracted Team size [2,5] 
+58 extracted Team size [3,6] 
+59 extracted Video duration [0,2] 
+60 extracted Video duration [0,1] 
+61 extracted Abstract length [0,500] 
+62 extracted Abstract length [0,350] 
+63 extracted Abstract length [0,400] 
+64 extracted File size [0,5] 
+65 extracted File size [0,50] 
+66 extracted File size [0,10] total
+67 extracted File size [0,512] 
+68 extracted File size [0,200] 
+69 extracted File size [0,1024] 
+70 extracted File size [0,100] 
+71 extracted Package weight [0,125] 
+72 extracted Package weight [0,10] 
+73 extracted Baggage weight [0,32] each bag
+74 extracted Baggage weight [0,32] each bag
+75 extracted Book allowance [0,3] student
+76 extracted Attendance [75,100] 
+77 extracted Attendance [75,100] 
+78 extracted Request rate [0,30] get
+79 extracted Wear a helmet [1,1] actor all park athletes, regardless of their age, · during practice and competition
+80 extracted Wear safety equipment, including helmets, knee, and elbow pads [1,1] actor all users
+81 extracted Attendance [1,1] action
+82 extracted Attendance [1,1] action for all students
+83 extracted Wear a mask [1,1] actor all visitors · at all times within the hospital premises
+84 extracted Wear your mask [1,1] actor you · at all times while you are in the hospital
+85 extracted Notice period [60,null] your property manager · written notice · to increase the rent
+86 extracted First response [0,30] 
+87 extracted First response [0,24] 
+88 extracted First response [0,24] 
+89 extracted First response [0,24] 
+90 extracted First response [0,24] 
+91 extracted Payment [0,15] invoice date
+92 extracted Payment [0,30] invoice date
+93 extracted Touch any specimens in the exhibit [0,0] actor visitors
+94 extracted Be disturbed, teased, chased, or fed [0,0] subject wildlife under any circumstances
+95 extracted Use of offensive, discriminatory, or inappropriate content [0,0] action
+96 extracted Copying designs, code or models [0,0] action
+97 extracted Plagiarism (including unattributed paraphrase) [0,0] action
+98 extracted Use of offensive language, plagiarism, or ai-generated content [0,0] action
+99 extracted Use a bait pump as a tool to dig with [0,0] actor you
+100 extracted Involve uses of dynamiting or poisoning [0,0] actor fishing
+{ reviewed: 40, extracted: 60 }
