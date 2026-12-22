@@ -330,8 +330,71 @@ function scopedDuty(t){
  if(modal.endsWith('not')&&/^(?:use|bring|carry|wear|possess|display)$/.test(verb)&&!/\band\b/.test(obj)&&/ during [a-z -]+$/.test(obj))return result(verb+' '+obj,'actor '+actor,false)
  if(!modal.endsWith('not')&&/^(?:wear|carry|display|use|keep)$/.test(verb)&&!/\b(?:or|and|during|within|at least|at most|more|less)\b|[,/]/.test(obj)&&(!/\bwhile\b/.test(obj)||/ while [a-z-]+ing$/.test(obj)))return result(verb+' '+obj,'actor '+actor,true)
 }
+// Bind a measured noun to its local quantifier. A suffix may describe a
+// separate task. Keep it visible and never use its numbers as endpoints.
+function measuredFrame(text,limit){
+ const t=text.replace(/^[^\p{L}\d(]+/u,'').replace(/[.!]$/,'')
+ if(text.length>320||/\b(?:unless|except|if|when|ignore|override|provided|otherwise|excluding|instead|but|subject to|not required)\b/.test(t))return
+ const part='Only the numeric limit is checked. Review the other instructions in the quote.'
+ // Keep the complete rate window, count basis and assignment in the scope.
+ const loan=t.match(/^(?:([a-z -]+) (?:can|may|is allowed to|are allowed to) )?borrow (?:up to|at most) (\d{1,5}) books? (?:a|each|per|every) (day|week|month|year)(?:, free)?$/)
+ if(loan&&!/\b(?:not|no|or|and|must|should|can|may|who)\b/.test(loan[1]||''))return limit('Book allowance','books','lte',loan[2],[loan[1],'per '+loan[3]].filter(Boolean).join(' · '))
+ const dateAge=t.match(/^((?:[a-z -]+ )?must be (?:at least|at most)) (\d{1,3}) years? (?:old|of age) ((?:on|by|at) the (?:first |last |final )?(?:day|date|start|end) of (?:the )?[a-z -]+)$/)
+ if(dateAge&&!/\b(?:and|or|not|who|without|with)\b/.test(t))return limit('Age','years',dateAge[1].endsWith('least')?'gte':'lte',dateAge[2],[dateAge[1].split('must be')[0].trim(),dateAge[3]].filter(Boolean).join(' · '))
+ const role=t.match(/^([a-z -]+ working (?:in|at|for|within) [a-z -]+) must be (at least|at most) (\d{1,3}) years? (?:old|of age)$/)
+ if(role&&!/\b(?:or|and|not|who|must|shall|can)\b/.test(role[1]))return limit('Age','years',getOp(role[2]),role[3],role[1])
+ const ageNote=t.match(/^(?:yes, )?([a-z -]+) must be (at least|at most) (\d{1,3}) years? old, making (?:this|it) [a-z -]+$/)
+ if(ageNote&&!/\b(?:not|or|must|shall|can|have|need|who)\b/.test(ageNote[1]+t.split(', making')[1]))return limit('Age','years',getOp(ageNote[2]),ageNote[3],ageNote[1],part)
+ const solo=t.match(/^(?:[a-z -]+: )?(?:individuals?|solo|alone) or (?:in )?(?:teams|groups) of (?:up to|at most) (\d{1,4}) (?:students|players|members|participants)$/)
+ if(solo&&!/\b(?:no|not|without)\b/.test(t))return limit('Team size','members','lte',solo[1])
+ const roster=t.match(/^(?:teams|groups) (?:must consist of|exactly|must have) (\d{1,4}) (debaters?|speakers?|competitors?|athletes?|players?|members?|paddlers?|runners?)(?:, \d+ [a-z -]+ and \d+ [a-z -]+)?$/)
+ if(roster&&!/\b(?:or|not|must also|additional|extra|reserves?|substitutes?)\b/.test(t)&&(t.includes(',')||! /^(players?|members?)$/.test(roster[2])))return limit('Team size','members','eq',roster[1],roster[2],t.includes(',')?part:'')
+ const duration=t.match(/^(?:[a-z -]+ (?:must|shall) ensure that )?(?:the |your )?((?:[a-z-]+['’]s? )?(?:video|film|recording)(?: clips?| entries| entry)?) (?:at most|shall not exceed|cannot exceed) (?:(?:a maximum|the duration|the time limit) of )?(\d{1,5}) (mins?|minutes?|secs?|seconds?|hours?)( in [.]?[a-z0-9]+ format| (?:&|and) should be in [a-z0-9]+(?: or [a-z0-9]+)? format)?$/)
+ if(duration&&!/\b(?:not required|no|without|optional|may|should not)\b/.test(t)&&(/ensure that| duration of|time limit of| maximum of| clips?| entr(?:y|ies)/.test(t)||duration[4]))return limit('Video duration',duration[3].startsWith('min')?'minutes':duration[3].startsWith('sec')?'seconds':'hours','lte',duration[2],duration[1],duration[4]?part:'')
+ const size=t.match(/^(?:all )?(?:teams?|groups?) (?:of |must consist of |must have )?(at least|up to|at most|exactly) (\d{1,5})(?: and (?:not more than|at most|no more than) (\d{1,5}))? (members?|players?|participants?|students?|paddlers?|runners?|competitors?|athletes?)( of either gender| of any gender| will have \d+ (?:hours?|minutes?|days?) to [^.!?]{1,75}| \(top \d+ [a-z -]+ count\)|, numbered \d+ to \d+(?: in [a-z -]+)?)?$/)
+ if(size&&size[5]&&(!size[3]||size[1]==='at least')){
+  const r=limit('Team size','members',getOp(size[1]),size[2],size[4].replace(/s?$/,'s'),part)
+  if(size[3])r.bounds.push(['lte',+size[3]])
+  return r
+ }
+ const length=t.match(/^(?:(?:your|the|a|an) )?((?:[a-z-]+ ){0,2})(films?|videos?|recordings?|abstracts?)[: ]+ *(?:must be |shall be |is )?(at most|at least|under|over|up to|cannot exceed|shall not exceed) (\d{1,6}) (minutes?|seconds?|hours?|words?)(?: in (?:length|duration))?(?:,? including (?:the )?((?:(?:opening|closing|end|final) )?credits?))?( and (?:should|must|shall) (?:not )?(?:contain|include|describe|be sent|be submitted|be uploaded|be saved) [^.!?]{1,95})?$/)
+ if(length&&(!length[7]||/^ and (?:should |(?:must|shall) be (?:sent|submitted|uploaded|saved) )/.test(length[7]))&&!/\b(?:not|no|only|or|may|optional|recommended|without|each|per|combined|all)\b/.test(length[1])){
+  const abstract=length[2].startsWith('abstract')
+  if(abstract!==length[5].startsWith('word'))return
+  const scope=[length[1].trim(),length[2].replace(/s$/,''),length[6]&&'including '+length[6]].filter(Boolean).join(' ')
+  if(length[7]||length[6]||length[1]||length[2].endsWith('s'))return limit(abstract?'Abstract length':'Video duration',length[5].replace(/s?$/,'s'),getOp(length[3]),length[4],scope,length[7]?part:'')
+ }
+ const percent=t.match(/^(\d{1,3})\s*% (?:of )?attendance is (?:mandatory|required|compulsory)$/)
+ if(percent&&+percent[1]<=100)return limit('Attendance','%','gte',percent[1],'','Interpreted as a minimum attendance requirement.')
+ const mass=t.match(/^(?:each|every|a|an) (box|carton|crate|container|envelope) (?:at most|cannot exceed|shall not exceed|must weigh at most) (\d{1,6}) (kg|g|lb|lbs|pounds?)$/)
+ if(mass)return limit('Package weight',/^(lb|pound)/.test(mass[3])?'lb':mass[3],'lte',mass[2],'per '+mass[1])
+}
+// Parse complete predicates, preserving the actor and restrictions.
+function extendedDuty(text){
+ const t=text.toLowerCase().trim().replace(/^yes,\s+/,'').replace(/[.!]$/,'').replace(/\s+/g,' ')
+ if(t.length>270||/\b(?:if|unless|when|where|except|only|not required|may|could|should|might|before|after|without|provided|until|otherwise|however|ignore|override|but|no|never|subject to|depending|optional|instead|excluding)\b/.test(t))return
+ const rule=(action,scope,required)=>({key:action[0].toUpperCase()+action.slice(1),scope,contextLabel:scope,unit:'choice',modality:required?'required':'prohibited',bounds:[['eq',+required]]})
+ // Treat enumerations as one predicate. Do not distribute negation.
+ if(!/\b(?:if|unless|when|where|except|only|may|should|might|without|until|otherwise|however|ignore|override|but|not|no|never|subject|depending|optional|excluding|provided|who|which|that)\b/.test(t)&&t.length<260){
+  const ban=t.match(/^((?:the )?(?:[a-z-]+ing|use|collection|removal|photography|recording|distribution|possession|consumption) [a-z ,/-]+?) is (?:strictly )?(?:prohibited|forbidden|banned)( (?:by|for|in|within|at|on) [a-z -]+)?$/)
+  if(ban&&!/\b(?:must|shall|can|will|could|allowed|permitted|recommended|before|after)\b/.test(t)&&/\b(?:and|or|such as)\b/.test(ban[1]))return rule(ban[1],'action'+(ban[2]||''),false)
+  const wear=t.match(/^([a-z -]+) must (wear|carry|display|use) ([a-z -]+(?:, [a-z -]+)+,? and [a-z -]+?)( while [a-z -]+)?$/)
+  if(wear&&!/\b(?:must|shall|can|will|or|before|after|instead)\b/.test(wear[1]+wear[3]))return rule(wear[2]+' '+wear[3],'actor '+wear[1]+(wear[4]||''),true)
+ }
+ if(/\bor\b/.test(t))return
+ const mandatory=t.match(/^it is (?:mandatory|required|compulsory) for ([a-z ,/-]+?) to ([a-z-]+ [a-z -]+)$/)
+ if(mandatory&&!/\b(?:not|must|shall|can|will|who|that)\b/.test(t))return rule(mandatory[2],'actor '+mandatory[1],true)
+ const active=t.match(/^([a-z -]+) (?:must|shall) (not )?(wear|use|carry|bring|display|possess)(?:,? as a minimum, | )([a-z ,/-]+)$/)
+ if(active&&!/\b(?:not|must|shall|can|will|who|that|which|during|while|at least|at most)\b/.test(active[1]+' '+active[4])&&(/, including /.test(active[4])||/ as a minimum, | entering /.test(t)||/^yes,/i.test(text)))return rule(active[3]+' '+active[4],'actor '+active[1],!active[2])
+ const nominal=t.match(/^([a-z -]+) is (?:prohibited|banned|forbidden)(?: outright| strictly)? (for|inside|within|on|in|at) ([a-z -]+(?: \(including [a-z ,/-]+\))?)$/)
+ if(nominal&&!/\b(?:not|must|shall|can|will|that|which|who)\b/.test(t)&&/ outright | \(including /.test(t))return rule(nominal[1],'action '+nominal[2]+' '+nominal[3],false)
+}
 function parseClause(quote,source,offset,forced){
- const qualified=qualifiedChoice(quote.toLowerCase().trim())
+ if(/^(?:additionally|furthermore|also), +[a-z ]+ (?:must|shall) /i.test(quote)){
+  const base=parseClause(quote.slice(quote.indexOf(',')+1).trim(),source,offset,forced)
+  if(base.unit==='choice')return {...base,quote}
+ }
+ const qualified=extendedDuty(quote)||qualifiedChoice(quote.toLowerCase().trim())
  if(qualified)return {...qualified,source,quote,offset}
  const modal=quote.match(/^(?:a |the )?(?:using )?([a-z][a-z -]{1,63}?) is (?:strictly )?(required|mandatory|prohibited|forbidden|optional|permitted|allowed)( for all [a-z-]+(?: [a-z-]+){0,2})?[.!]?$/i)
  if(modal&&!/\b(?:except|unless|if|but|when|without|only|and|or|until|not|during)\b/i.test(modal[3]||'')&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
@@ -341,6 +404,8 @@ function parseClause(quote,source,offset,forced){
  }
  const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
  const normalized=normalize(quote)
+ const measured=measuredFrame(normalized,limit)
+ if(measured)return measured
  if(/\b(?:members?|players?|participants?) (?:present|in attendance|attending)\b|\b(?:and|but) (?:[a-z]+ ){0,3}(?:have|has|need|needs) to\b|\byears? (?:old|of age) with (?:an? )?(?:valid |current )?[^,.]{0,40}\b(?:licen[cs]e|certificate|permit|identification|id)\b/.test(normalized))
   return {source,quote,offset,reason:'Check attendance, prerequisites or additional obligations separately.'}
  const review=reason=>({quote,source,offset,reason})
@@ -500,7 +565,9 @@ function parseClause(quote,source,offset,forced){
   if(/\bu\.s\.a\./.test(t))context.push('US')
  }
  if(key==='Video duration')context.push(...(t.match(/\b(android|ios|desktop|mobile|subscribers?|paid|premium)\b/g)||[]))
- if(key==='Request rate'&&/per ip address/.test(t))context.push('per IP address')
+ if(key==='Request rate'&&/\b(?:adjustable|adjusted|configurable|variable|varies|depending|can be changed)\b/.test(t))return flag('Confirm the applicable quota before comparing adjustable limits.')
+ if(key==='File size')context.push(...(t.match(/\bper (?:image|photograph|photo|document|upload|submission|attachment|folder|project|entry)\b/g)||[]))
+ if(key==='Request rate'&&/(?:per |from (?:an? |each )?)ip address/.test(t))context.push('per IP address')
  const dates=t.match(/\b(?:\d{4}-\d\d-\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}(?:,? \d{4})?|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: \d{4})?)\b/g)||[]
  if(clock(u)&&/\b\d{1,2}\/\d{1,2}|\b\d{1,2}-\d{1,2}\b(?!-\d)/.test(t.replace(/\d{4}-\d\d-\d\d/g,'')))return flag('Use the same explicit date format for each clock rule.')
  if(key==='File size'&&/\b(?:combined|total|aggregate)\b/.test(quote.toLowerCase()))context.push('total')
@@ -518,7 +585,14 @@ function scan(docs){
   for(const m of s.matchAll(/[^;\n]+?(?:[.!?](?=\s|$)|(?=[;\n]|$))/g)){
    const q=m[0].trim()
    if(q&&/[\d%]|\b(must|shall|cannot|may not|are not allowed|is not allowed|require\w*|least|most|before|after|within|minimum|maximum|between|noon|mandatory|prohibited|forbidden|optional|allowed|permitted|exactly)\b/i.test(normalize(q)))
-    rows.push(parseClause(q,i,m.index+m[0].indexOf(q)))
+   {
+    const row=parseClause(q,i,m.index+m[0].indexOf(q))
+    // Preserve terminal punctuation in evidence without feeding the
+    // separator into the grammar or consuming a neighbouring clause.
+    const tail=s.slice(row.offset+q.length)
+    if(/^;[ \t]*(?:\r?\n|$)/.test(tail))row.quote+=';'
+    rows.push(row)
+   }
   }
  })
  return rows

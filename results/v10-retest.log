@@ -1,0 +1,101 @@
+1 extracted Wear hardhats, safety vests, safety glasses, and appropriate boots and clothing [1,1] actor all visitors while on site
+2 extracted Wear hard hats in tata power xprojx construction site [1,1] actor employees
+3 extracted Wear a hard hat every time i visit a building site [1,1] actor i
+4 extracted Wear a plastic chest protector with a soft cover [1,1] actor female fencers
+5 extracted Wear a variety of protective attire to minimise the chance of injury [1,1] actor fencers
+6 extracted Wear closed-toe shoes [1,1] actor fencers
+7 extracted Wear breast protectors [1,1] actor girls
+8 extracted The burning of any type of solid fuels such as wood, flame logs, and charcoal [0,0] action
+9 extracted Burning of rubbish [0,0] action
+10 extracted The use of cameras and recorders in the theatre [0,0] action
+11 extracted Commercial photography [0,0] action at all times
+12 extracted Video recording [0,0] action
+13 extracted Photography and video of the performance [0,0] action by copyright law
+14 extracted Gathering of firewood within the state park [0,0] action
+15 extracted The washing of automobiles or boats in the camping area [0,0] action
+16 extracted Outside firewood [0,0] action
+17 extracted Collection or removal of native wood from the site [0,0] action for guests
+18 extracted Cutting or breaking branches from trees or bushes within the park [0,0] action
+19 extracted Disturb other guests or act unlawfully on the premises [0,0] actor guests
+20 extracted Age [50,null] archers in these divisions · by the start of the classic
+21 extracted Age [7,null] 
+22 extracted Age [13,null] on the first day of the event
+23 extracted Age [8,null] 
+24 extracted Age [10,null] 
+25 extracted Age [15,null] 
+26 extracted Age [21,null] applicant
+27 extracted Age [18,null] 
+28 extracted Age [18,null] 
+29 extracted Age [12,null] 
+30 extracted Age [14,null] participants
+31 extracted Age [5,null] volunteers working in any capacity within united food bank
+32 extracted Age [12,null] outreach volunteer
+33 extracted Age [5,null] 
+34 extracted Age [8,null] 
+35 reviewed  [] Specify a supported unit for this limit.
+36 reviewed  [] Confirm the condition, exception or time basis.
+37 reviewed  [] Specify a supported unit for this limit.
+38 reviewed  [] Confirm the condition, exception or time basis.
+39 reviewed  [] Check additional eligibility or on-field requirements.
+40 reviewed  [] Separate the obligations and check each requirement.
+41 reviewed  [] Check age and the additional qualification separately.
+42 reviewed  [] Check attendance, prerequisites or additional obligations separately.
+43 reviewed  [] Check age and the additional qualification separately.
+44 reviewed  [] Check age and the additional qualification separately.
+45 reviewed  [] Check additional eligibility or on-field requirements.
+46 reviewed  [] Check additional eligibility or on-field requirements.
+47 reviewed  [] Confirm the condition, exception or time basis.
+48 reviewed  [] Confirm the condition, exception or time basis.
+49 reviewed  [] Confirm the condition, exception or time basis.
+50 reviewed  [] Confirm the condition, exception or time basis.
+51 reviewed  [] Confirm the condition, exception or time basis.
+52 reviewed  [] Confirm the condition, exception or time basis.
+53 reviewed  [] Confirm the condition, exception or time basis.
+54 reviewed  [] Confirm the condition, exception or time basis.
+55 reviewed  [] Confirm the condition, exception or time basis.
+56 reviewed  [] Confirm the condition, exception or time basis.
+57 reviewed  [] The decision is unclear or outside the supported categories.
+58 reviewed  [] Weight and dimensions have separate units. Check them separately.
+59 reviewed  [] Check the notice period, actor and triggering event.
+60 reviewed  [] Confirm the applicable quota before comparing adjustable limits.
+61 reviewed  [] Confirm the condition, exception or time basis.
+62 reviewed  [] The decision is unclear or outside the supported categories.
+63 reviewed  [] Separate the borrowing limits by audience and item type.
+64 reviewed  [] A conditional action or exception changes this limit.
+65 reviewed  [] Separate the borrowing limits by audience and item type.
+66 reviewed  [] The decision is unclear or outside the supported categories.
+67 reviewed  [] The decision is unclear or outside the supported categories.
+68 reviewed  [] Confirm the prerequisite or exemption before comparing.
+69 reviewed  [] The decision is unclear or outside the supported categories.
+70 reviewed  [] The decision is unclear or outside the supported categories.
+71 reviewed  [] The decision is unclear or outside the supported categories.
+72 reviewed  [] Review the negation before comparing.
+73 reviewed  [] Check additional eligibility or on-field requirements.
+74 reviewed  [] Check additional eligibility or on-field requirements.
+75 extracted Baggage weight [0,11] total
+76 extracted Team size [1,4] 
+77 extracted Team size [1,4] 
+78 extracted Team size [1,4] 
+79 extracted Team size [2,2] debaters
+80 extracted Team size [2,2] members
+81 extracted Video duration [0,13] 
+82 extracted Video duration [0,3] audition video
+83 extracted Video duration [0,8] 
+84 extracted Video duration [0,6] performers' video clips
+85 extracted Video duration [0,7] video
+86 extracted Video duration [0,2] video
+87 extracted Video duration [0,8] 
+88 extracted Video duration [0,3] video entries
+89 extracted Video duration [0,5] 
+90 extracted Abstract length [0,350] 
+91 extracted Abstract length [0,300] standard abstract
+92 extracted Request rate [0,45] per IP address
+93 extracted File size [0,10] 
+94 extracted File size [0,15] per image
+95 extracted File size [0,100] per image
+96 extracted File size [0,10] per photograph
+97 extracted File size [0,7] 
+98 extracted Book allowance [0,3] per month
+99 extracted Book allowance [0,14] adult
+100 extracted Book allowance [0,25] a member · per month
+{ extracted: 60, reviewed: 40 }

@@ -1,0 +1,1008 @@
+[
+  {
+    "id": 1,
+    "domain": "construction",
+    "quote": "All visitors must wear hardhats, safety vests, safety glasses, and appropriate boots and clothing while on site.",
+    "source": "https://www.ucop.edu/design-construction-services/_files/facman/contracts/ucip_safety_standards_manual.pdf#page=48",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 2,
+    "domain": "construction",
+    "quote": "Employees must wear hard hats in Tata Power XprojX construction site.",
+    "source": "https://portals.mjunction.in/uploads/content/20008/1588773855catalogDetails.pdf#page=157",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 3,
+    "domain": "construction",
+    "quote": "I must wear a hard hat every time I visit a building site.",
+    "source": "https://www.thenbs.com/knowledge/construction-hard-hats?hs_amp=true",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 4,
+    "domain": "fencing",
+    "quote": "Female fencers must wear a plastic chest protector with a soft cover.",
+    "source": "https://cfa-tokyo.jp/en/tournament/9th-spring/",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 5,
+    "domain": "fencing",
+    "quote": "fencers must wear a variety of protective attire to minimise the chance of injury.",
+    "source": "https://www.camdenfencingclub.org/equipment.html",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 6,
+    "domain": "fencing",
+    "quote": "Fencers must wear closed-toe shoes.",
+    "source": "https://lynxcup.com/rules/",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 7,
+    "domain": "fencing",
+    "quote": "Additionally, girls must wear breast protectors.",
+    "source": "https://woodsidefencing.com/rules.html",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 8,
+    "domain": "beaches",
+    "quote": "The burning of any type of solid fuels such as wood, flame logs, and charcoal is prohibited.",
+    "source": "https://www.delmar.ca.us/m/FAQ",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 9,
+    "domain": "beaches",
+    "quote": "The burning of rubbish is prohibited.",
+    "source": "https://www.citizendailypost.com/faq/are-fire-pits-allowed-on-san-diego-beaches",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 10,
+    "domain": "theatre",
+    "quote": "The use of cameras and recorders in the theatre is prohibited.",
+    "source": "https://www.york.cuny.edu/performing-fine-arts/programs/speech-comm-theatre-arts/productions/programs/intimate-apparel-program.pdf/%40%40download/file#page=4",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 11,
+    "domain": "theatre",
+    "quote": "COMMERCIAL PHOTOGRAPHY IS PROHIBITED AT ALL TIMES.",
+    "source": "https://archive.minack.com/downloads/Love%27s%20Labour%27s%20Lost%20Programme.pdf#page=7",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 12,
+    "domain": "theatre",
+    "quote": "Video recording is prohibited.",
+    "source": "https://www.montgomery-hall.com/copy-of-health-safety-policy",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 13,
+    "domain": "theatre",
+    "quote": "Photography and video of the performance is prohibited by copyright law.",
+    "source": "https://ctcharlotte.org/content/Files/TRGs/CTC_2526_RG_New_Kid.pdf#page=3",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 14,
+    "domain": "camping",
+    "quote": "The gathering of firewood within the state park is prohibited.",
+    "source": "https://www.floridastateparks.org/taxonomy/term/87",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 15,
+    "domain": "camping",
+    "quote": "The washing of automobiles or boats in the camping area is prohibited.",
+    "source": "https://www.indianaoutfitters.com/Maps/state_park_maps/shades_state_park_in_indiana/shades_nonelectric.pdf#page=2",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 16,
+    "domain": "camping",
+    "quote": "Outside FIREWOOD is prohibited.",
+    "source": "https://brennanshillcampingandcabins.com/park-rules-guidelines/",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 17,
+    "domain": "camping",
+    "quote": "Collection or removal of native wood from the site is prohibited for guests.",
+    "source": "https://www.slrd.bc.ca/media/file/261116-porteau-cove-campground-application-materials-fire-response-plan#page=4",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 18,
+    "domain": "camping",
+    "quote": "Cutting or breaking branches from trees or bushes within the Park is prohibited.",
+    "source": "https://campercovervpark.com/park-rules",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 19,
+    "domain": "hospitality",
+    "quote": "Guests must not disturb other guests or act unlawfully on the premises.",
+    "source": "https://www.sinclairshotels.com/policies/terms-and-conditions",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 20,
+    "domain": "archery",
+    "quote": "Archers in these divisions must be at least 50 years old by the start of the Classic.",
+    "source": "https://worldarcherymexico.com/calendario-seleccion/convocatoria/430#page=12",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      50,
+      null
+    ]
+  },
+  {
+    "id": 21,
+    "domain": "archery",
+    "quote": "Must be at least 7 years old to participate.",
+    "source": "https://diablo-bowmen.org/beginner-classes/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      7,
+      null
+    ]
+  },
+  {
+    "id": 22,
+    "domain": "archery",
+    "quote": "Must be at least 13 years old on the first day of the event",
+    "source": "https://archeryengland.org/selection-criteria/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      13,
+      null
+    ]
+  },
+  {
+    "id": 23,
+    "domain": "diving",
+    "quote": "Must be at least 8 years old to learn to scuba dive in a pool.",
+    "source": "https://www.signaturedives.com/blog/post/how-old-do-you-need-to-be-to-go-scuba-diving/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      8,
+      null
+    ]
+  },
+  {
+    "id": 24,
+    "domain": "diving",
+    "quote": "To become a certified diver, you must be at least 10 years old.",
+    "source": "https://santabarbaraaquatics.com/blogs/news/scuba-diving-certification",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      10,
+      null
+    ]
+  },
+  {
+    "id": 25,
+    "domain": "diving",
+    "quote": "Divers must be at least 15 years old for penetration dives.",
+    "source": "https://www.tdisdi.com/wp-content/uploads/files/sandp/currentYear/SDI/part%203/pdf/individual/29_Wreck_Diver.pdf#page=1",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      15,
+      null
+    ]
+  },
+  {
+    "id": 26,
+    "domain": "animal shelter",
+    "quote": "Applicants must be at least 21 years of age.",
+    "source": "https://www.talbothumane.org/wp-content/uploads/2013/07/foster-app-cats1.pdf#page=1",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      21,
+      null
+    ]
+  },
+  {
+    "id": 27,
+    "domain": "transport",
+    "quote": "The person who books and signs the rental contract must be at least 18 years old.",
+    "source": "https://rentabikeonline.com/rental-faq/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 28,
+    "domain": "transport",
+    "quote": "You must be at least 18 years old at the time of booking.",
+    "source": "https://www.abibikes.com/terms-and-condition",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 29,
+    "domain": "tourism",
+    "quote": "You must be at least 12 years old to take this tour.",
+    "source": "https://www.howlanders.com/en/tours-iceland/solheimajokull/glaciar-hike-ice-climbing-solheimajokull",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 30,
+    "domain": "tourism",
+    "quote": "Yes, participants must be at least 14 years old, making it suitable for teenagers and adults alike.",
+    "source": "https://www.jtgtravel.com/skaftafell-glacier-hike-small-group-trek-on-vatnajokull/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      14,
+      null
+    ]
+  },
+  {
+    "id": 31,
+    "domain": "volunteering",
+    "quote": "Volunteers working in any capacity within United Food Bank must be at least 5 years of age.",
+    "source": "https://www.unitedfoodbank.org/wp-content/uploads/2024/12/Volunteer-Release-and-Waiver-of-Liability-Form-1-19.pdf#page=2",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      5,
+      null
+    ]
+  },
+  {
+    "id": 32,
+    "domain": "volunteering",
+    "quote": "Grocery store outreach event: Volunteers must be at least 12 years old.",
+    "source": "https://www.thefoodbank.ca/volunteer/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 33,
+    "domain": "travel",
+    "quote": "Participants must be at least 5 years old.",
+    "source": "https://illuminatedescapes.com/faqs/",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      5,
+      null
+    ]
+  },
+  {
+    "id": 34,
+    "domain": "travel",
+    "quote": "All participants must be at least 8 years old to ride a Kayak.",
+    "source": "https://www.kikis-adventures.com/rentals",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      8,
+      null
+    ]
+  },
+  {
+    "id": 35,
+    "domain": "sailing",
+    "quote": "The crew of yachts sailed Double Handed must wear lifejackets at all times when on deck.",
+    "source": "https://www.orcv.org.au/docman-link/2025-racing/2025-port-fairy/4342-2025-m2pf-sailing-instructions-v1/file#page=7",
+    "expected": null
+  },
+  {
+    "id": 36,
+    "domain": "sailing",
+    "quote": "If flag Y is flying then competitors must wear the type of flotation device required.",
+    "source": "https://www.cowesweek.co.uk/web/download/2024/CW24-SafetyBooklet-2.pdf#page=3",
+    "expected": null
+  },
+  {
+    "id": 37,
+    "domain": "sailing",
+    "quote": "The crew must wear life jackets before casting off and take off their life jackets only when they are out of the boat.",
+    "source": "https://manuu.edu.in/sites/default/files/NCC/Final_NCC_Red_Book__August_2010__1.pdf#page=65",
+    "expected": null
+  },
+  {
+    "id": 38,
+    "domain": "theatre",
+    "quote": "Photography or video recording is prohibited unless approved by staff.",
+    "source": "https://www.sandiegotheatres.org/plan-your-visit/balboa-theatre/balboa-safety-conduct",
+    "expected": null
+  },
+  {
+    "id": 39,
+    "domain": "archery",
+    "quote": "Visitors must be at least 10 years old and sign a liability waiver to participate.",
+    "source": "https://tpwd.texas.gov/calendar/lockhart/copy6_of_intro-to-archery-2",
+    "expected": null
+  },
+  {
+    "id": 40,
+    "domain": "animal shelter",
+    "quote": "You must be at least 18 years old to foster and must live within an hour of the shelter",
+    "source": "https://www.couleehumane.com/foster-care/",
+    "expected": null
+  },
+  {
+    "id": 41,
+    "domain": "transport",
+    "quote": "You must be at least 18 years old and should submit valid address proof.",
+    "source": "https://www.rentrip.in/index.php/faqs?product=bicycle",
+    "expected": null
+  },
+  {
+    "id": 42,
+    "domain": "transport",
+    "quote": "Yes, renters must be at least 18 years old with a valid driver’s license to rent a bike from us.",
+    "source": "https://vijaybikerentals.com/",
+    "expected": null
+  },
+  {
+    "id": 43,
+    "domain": "transport",
+    "quote": "To rent an e-bike from EVO, you must be at least 18 years old and possess a valid ID (driver’s license or passport).",
+    "source": "https://evorentals.in/faq/",
+    "expected": null
+  },
+  {
+    "id": 44,
+    "domain": "tourism",
+    "quote": "Glacier Adventure guests must be at least 14 years old, and Ice Climb guests must be at least 16 years old.",
+    "source": "https://www.franzjosefglacier.co.nz/terms-and-conditions/",
+    "expected": null
+  },
+  {
+    "id": 45,
+    "domain": "tourism",
+    "quote": "Everyone must be at least eight years old and wear EU shoe size 35–50 for the crampons to fit.",
+    "source": "https://www.fartravel.is/iceland/tours/solheimajokull-glacier-hike-4-hours",
+    "expected": null
+  },
+  {
+    "id": 46,
+    "domain": "tourism",
+    "quote": "Participants must be at least 8 years old and able to hike on a glacier.",
+    "source": "https://mikestravelguide.com/glacier-hike-and-south-coast-tour-by-minibus-from-reykjavik/",
+    "expected": null
+  },
+  {
+    "id": 47,
+    "domain": "energy",
+    "quote": "We aim to reply within 10 working days.",
+    "source": "https://www.enwl.co.uk/about-us/contact-us/how-to-make-a-complaint/",
+    "expected": null
+  },
+  {
+    "id": 48,
+    "domain": "energy",
+    "quote": "If you write to us, we aim to resolve matters with 2 working days.",
+    "source": "https://www.ssen.co.uk/globalassets/our-services/code-of-practice-docs/2020/sepd-and-shepd-website-information-screenshots.pdf#page=49",
+    "expected": null
+  },
+  {
+    "id": 49,
+    "domain": "energy",
+    "quote": "We aim to have most complaints resolved within 20 working days.",
+    "source": "https://www.welectricity.co.nz/contact",
+    "expected": null
+  },
+  {
+    "id": 50,
+    "domain": "water",
+    "quote": "We will respond within 7 working days of receipt of your complaint",
+    "source": "https://www.yorkshirewater.com/get-in-touch/compliments-and-complaints/complaints/",
+    "expected": null
+  },
+  {
+    "id": 51,
+    "domain": "water",
+    "quote": "We will respond to reports of faults within the water supply system within 2 business days",
+    "source": "https://rws.harveywater.com.au/uploads/1/2/1/0/121014298/rws_customer_service_charter_2024_v0.02_final.pdf#page=7",
+    "expected": null
+  },
+  {
+    "id": 52,
+    "domain": "water",
+    "quote": "We will respond to all email enquiries within 5 business days.",
+    "source": "https://www.water.nsw.gov.au/about-us/customer-service-charter",
+    "expected": null
+  },
+  {
+    "id": 53,
+    "domain": "museums",
+    "quote": "We aim to respond within five working days.",
+    "source": "https://www.londonmuseum.org.uk/contact-us/",
+    "expected": null
+  },
+  {
+    "id": 54,
+    "domain": "museums",
+    "quote": "We aim to respond to all enquiries within five working days.",
+    "source": "https://www.nhm.ac.uk/contact-us.html",
+    "expected": null
+  },
+  {
+    "id": 55,
+    "domain": "museums",
+    "quote": "We aim to answer all enquiries, in the order they were received, within 20 working days where possible.",
+    "source": "https://www.nam.ac.uk/collections/enquiries",
+    "expected": null
+  },
+  {
+    "id": 56,
+    "domain": "museums",
+    "quote": "We aim to respond to general enquiries to the Theatre Collection made remotely within 5 working days.",
+    "source": "https://www.bristol.ac.uk/media-library/sites/theatrecollection/documents/policies/Customer%20Care%20and%20Service%20Policy%202024-2029.pdf#page=3",
+    "expected": null
+  },
+  {
+    "id": 57,
+    "domain": "sports",
+    "quote": "Dimension of a Checked-in Baggage must not exceed 158 cm (62 inches) (L+W+H).",
+    "source": "https://www.goindigo.in/information/baggage-policy.html",
+    "expected": null
+  },
+  {
+    "id": 58,
+    "domain": "sports",
+    "quote": "the total weight must not exceed 5 kg and the sum of its dimensions (length + width + height) must not exceed 115cm;",
+    "source": "https://www.gov.br/anac/pt-br/centrais-de-conteudo/publicacoes/publicacoes-arquivos/cartilha_travel_information_web.pdf#page=9",
+    "expected": null
+  },
+  {
+    "id": 59,
+    "domain": "housing",
+    "quote": "Tenants usually must give you at least 30 days’ notice to end a month-to-month tenancy.",
+    "source": "https://singlefamily.fanniemae.com/media/21801/display#page=27",
+    "expected": null
+  },
+  {
+    "id": 60,
+    "domain": "data",
+    "quote": "The default Geocoding API rate limit is 1000 requests per minute, but can be adjusted on a per-account basis.",
+    "source": "https://docs.mapbox.com/api/search/geocoding/",
+    "expected": null
+  },
+  {
+    "id": 61,
+    "domain": "photography",
+    "quote": "Maximum file size should be 8 MB.",
+    "source": "https://bbpsgr.balbharati.org/wp-content/uploads/2026/04/PULSE-2026-INVITE-.pdf#page=3",
+    "expected": null
+  },
+  {
+    "id": 62,
+    "domain": "photography",
+    "quote": "For submission, the maximum file size for each entry is less than 600 MB, and the file format must be MOV or MP4.",
+    "source": "https://nikon-photocontest.com/en/faq/",
+    "expected": null
+  },
+  {
+    "id": 63,
+    "domain": "library",
+    "quote": "We can borrow up to six books for 22-25 days and renew them up to three times just by sending an email.",
+    "source": "https://www.reddit.com/r/Indianbooks/comments/1woheaz/library_in_office/",
+    "expected": null
+  },
+  {
+    "id": 64,
+    "domain": "library",
+    "quote": "Students Can borrow up to 4 books from the shelf in all categories excluding reference books for 15 days.",
+    "source": "https://www.sibmhyd.edu.in/General-Rules-For-SIBM-HYD-Students",
+    "expected": null
+  },
+  {
+    "id": 65,
+    "domain": "library",
+    "quote": "Borrow up to 8 titles a month with a 21-day loan period, and titles return automatically.",
+    "source": "https://www.hendersonlibraries.com/books-ebooks",
+    "expected": null
+  },
+  {
+    "id": 66,
+    "domain": "library",
+    "quote": "Borrow up to 10 titles for up to 21 days",
+    "source": "https://ippl.info/stream-download/eaudiobooks",
+    "expected": null
+  },
+  {
+    "id": 67,
+    "domain": "recreation",
+    "quote": "In case of disputes between residents, pet owners must not use their pets to intimidate or scare others.",
+    "source": "https://pearlpariwar.in/media/guidelines/Guidelines_for_Pet_Owners.pdf#page=1",
+    "expected": null
+  },
+  {
+    "id": 68,
+    "domain": "recreation",
+    "quote": "Children below 18 years of age must not be allowed to walk or handle pets in public spaces without adult supervision.",
+    "source": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Veterinary%20Health%20Dept/BMC%20Guidelines%20with%20respect%20to%20pet%20dogs%20and%20street%20dogs%2C%20animal%20caretakers%20and%20feeders%2C%20RWAs%20%20and%20AOAs%2C%20Public%20Institutions.pdf#page=13",
+    "expected": null
+  },
+  {
+    "id": 69,
+    "domain": "recreation",
+    "quote": "Feeding animals must not be done in anyway that contributes to littering or dirtying any feedings site.",
+    "source": "https://shashwatfoundation.in/wp-content/uploads/sites/102/2025/01/AWB-CIRCULAR.pdf#page=2",
+    "expected": null
+  },
+  {
+    "id": 70,
+    "domain": "recreation",
+    "quote": "Only one dog can be taken into public spaces at a time, and aggressive or violent breeds must not be reared.",
+    "source": "https://www.ndtv.com/india-news/mandatory-muzzles-for-pet-dogs-in-public-chennai-civic-body-warns-owners-9126939",
+    "expected": null
+  },
+  {
+    "id": 71,
+    "domain": "recreation",
+    "quote": "Dogs must not be taken outdoors without a collar, leash and muzzle.",
+    "source": "https://timesofindia.indiatimes.com/city/chennai/muzzle-and-leash-your-dogs-in-public-gcc-tells-chennai-pet-owners/articleshow/123418165.cms",
+    "expected": null
+  },
+  {
+    "id": 72,
+    "domain": "education",
+    "quote": "Candidates must not open the question paper until the examination begins.",
+    "source": "https://www.buckinghamschool.org/_site/data/files/files/admission-form/Candidate%20exam%20handbook%202025-26.pdf#page=6",
+    "expected": null
+  },
+  {
+    "id": 73,
+    "domain": "travel",
+    "quote": "Minors must be at least 12 years of age and accompanied by a parent or guardian.",
+    "source": "https://www.kayakthecreek.com/_files/ugd/d21e1a_49b8733a2e2445b7bfc007ccc3e5f464.pdf#page=2",
+    "expected": null
+  },
+  {
+    "id": 74,
+    "domain": "travel",
+    "quote": "All renters must be at least 18 years old, or a parent or legal guardian must complete a waiver on their behalf.",
+    "source": "https://upperyadkinoutfitters.com/pages/safety-policy",
+    "expected": null
+  },
+  {
+    "id": 75,
+    "domain": "sports",
+    "quote": "The total weight of your bag must not exceed 11kg.",
+    "source": "https://cdn.trekthehimalayas.com/images/uploads/pdf/0c98b48025654283a5908442a0c4bcbf.pdf?_se=cHJhbnNodWFncmF3YWw1NTNAZ21haWwuY29t#page=20",
+    "key": "Baggage weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      11
+    ]
+  },
+  {
+    "id": 76,
+    "domain": "robotics",
+    "quote": "Team Composition: Individuals or teams of up to 4 students",
+    "source": "https://www.lpu.in/events/techsprint/",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 77,
+    "domain": "robotics",
+    "quote": "Teams of up to 4 students are allowed.",
+    "source": "https://battlelab.ro/en/",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 78,
+    "domain": "robotics",
+    "quote": "Teams of up to 4 members can register across multiple event categories.",
+    "source": "https://robofest.in/",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 79,
+    "domain": "debate",
+    "quote": "Teams must consist of 2 debaters.",
+    "source": "https://resources.finalsite.net/images/v1610586215/saigon/umv4mr3u4d70jzezcyc8/NSDAVietnamDebateTournamentFlyer.pdf#page=1",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": 80,
+    "domain": "debate",
+    "quote": "🔹 Teams must consist of two members, one speaking for and one against the motion.",
+    "source": "https://genero-25.vercel.app/events/Literary/Veritas-The-Great-Debate",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": 81,
+    "domain": "music",
+    "quote": "Your video must not exceed 13 minutes.",
+    "source": "https://ecolenationaledecirque.ca/wp-content/uploads/2025/09/ENC_Auditions-Participation-Guide_2026.pdf#page=3",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      13
+    ]
+  },
+  {
+    "id": 82,
+    "domain": "music",
+    "quote": "The audition video must not exceed 3 minutes in length.",
+    "source": "https://bollysitara.com/",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 83,
+    "domain": "music",
+    "quote": "Video must not exceed 8 minutes.",
+    "source": "https://houstonyouthsymphony.org/wp-content/uploads/2026/02/10.-FY27-TRUMPET.pdf#page=4",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      8
+    ]
+  },
+  {
+    "id": 84,
+    "domain": "music",
+    "quote": "The performers' video clips must not exceed the duration of 6 minutes.",
+    "source": "https://www.udayaclub.com/registration-guidelines",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      6
+    ]
+  },
+  {
+    "id": 85,
+    "domain": "dance",
+    "quote": "The video must not exceed a maximum of 7 minutes in .mp4 format.",
+    "source": "https://deped.sdguimaras.com/upload/memo_files/1753177534_aa1b1a7f06e56b02e426.pdf#page=21",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      7
+    ]
+  },
+  {
+    "id": 86,
+    "domain": "dance",
+    "quote": "The video must not exceed 2 mins & should be in MP4 or MOV format.",
+    "source": "https://cmseducation.org/confluence/epistle-of-moments-a-news-byte-making-competition/",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": 87,
+    "domain": "dance",
+    "quote": "The duration of the video MUST NOT exceed EIGHT (8) minutes.",
+    "source": "https://mpi.umt.edu.my/wp-content/uploads/2021/01/Video-Presentation-Guidelines-School.pdf#page=1",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      8
+    ]
+  },
+  {
+    "id": 88,
+    "domain": "dance",
+    "quote": "Participants must ensure that the video entries must not exceed the time limit of 3 minutes",
+    "source": "https://lynkube.com/event/creativefest/jul22/competition-details",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 89,
+    "domain": "dance",
+    "quote": "The video must not exceed 5 minutes, including beginning and end credits.",
+    "source": "https://scholasticworld.blogspot.com/2024/12/short-video-competition-stay-safe-online.html",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": 90,
+    "domain": "science",
+    "quote": "The entire abstract, including the title, must not exceed 350 words.",
+    "source": "https://www.escmid.org/congress-events/escmid-global/abstracts/guidelines/",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      350
+    ]
+  },
+  {
+    "id": 91,
+    "domain": "publishing",
+    "quote": "The standard abstract must not exceed 300 words.",
+    "source": "https://metasciencehps.org/index.php/science/submit-a-history-and-philosophy-of-science-paper",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      300
+    ]
+  },
+  {
+    "id": 92,
+    "domain": "data",
+    "quote": "This endpoint is limited to 45 requests per minute from an IP address.",
+    "source": "https://ip-api.com/docs/api%3Aserialized_php",
+    "key": "Request rate",
+    "unit": "requests/min",
+    "expected": [
+      0,
+      45
+    ],
+    "scope": "ip"
+  },
+  {
+    "id": 93,
+    "domain": "archives",
+    "quote": "Maximum file size: 10MB",
+    "source": "https://codl.utem.edu.my/wp-content/uploads/Exam-GuideBOOK-new.pdf#page=28",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 94,
+    "domain": "photography",
+    "quote": "Maximum file size: 15 MB per image",
+    "source": "https://www.saal-digital.com/photo-awards/participation-conditions/",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      15
+    ],
+    "scope": "image"
+  },
+  {
+    "id": 95,
+    "domain": "photography",
+    "quote": "Maximum file size: 100 MB per image.",
+    "source": "https://flamekurukshetra.in/events/drishti",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      100
+    ],
+    "scope": "image"
+  },
+  {
+    "id": 96,
+    "domain": "photography",
+    "quote": "The maximum file size is 10 MB per photograph.",
+    "source": "https://storage.googleapis.com/aocn2026/announcement/final-announcement-konas-aocn-2026-medan.pdf#page=62",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      10
+    ],
+    "scope": "photograph"
+  },
+  {
+    "id": 97,
+    "domain": "photography",
+    "quote": "Maximum file size: 7 MB",
+    "source": "https://photoraawards.com/terms-and-conditions/",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      7
+    ]
+  },
+  {
+    "id": 98,
+    "domain": "library",
+    "quote": "Borrow up to three books a month, free.",
+    "source": "https://urmilabooks.in/",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      3
+    ],
+    "scope": "month"
+  },
+  {
+    "id": 99,
+    "domain": "library",
+    "quote": "Borrow up to 14 books from children and adult reading sections during your visits.",
+    "source": "https://www.britishcouncil.in/library/prices-and-plans",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      14
+    ]
+  },
+  {
+    "id": 100,
+    "domain": "library",
+    "quote": "A member is allowed to borrow up to 25 books per month.",
+    "source": "https://www.storieslibrary.in/faq.html",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      25
+    ],
+    "scope": "month"
+  }
+]

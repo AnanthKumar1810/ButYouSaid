@@ -1,0 +1,11 @@
+1366 PASS offline, time, repair, undo, third source, stale results, custom edit, export, SLA, reset, file import, text safety. HTTP requests: 0
+360 PASS offline, time, repair, undo, third source, stale results, custom edit, export, SLA, reset, file import, text safety. HTTP requests: 0
+1366 E16 passed
+1366 E17 collapsed True first ARTICLE
+1366 PASS E13 E14 E15 E18, clock slider, C03 repair and apply, layout
+360 E16 passed
+360 E17 collapsed True first ARTICLE
+360 PASS E13 E14 E15 E18, clock slider, C03 repair and apply, layout
+Open http://127.0.0.1:8765 in your browser.
+1366 PASS local model, PDF, scanned PDF, contradiction, no external browser requests
+360 PASS local model, PDF, scanned PDF, contradiction, no external browser requests

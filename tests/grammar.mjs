@@ -224,3 +224,26 @@ test('Physical measurements cannot become age endpoints', async()=>{
   assert.equal(r.reviews.length,1)
  }
 })
+test('Separate duration and format, roster and scoring, actor and equipment',async()=>{
+ for(const [text,expected] of [
+  ['Groups must consist of at least 6 members (top 2 scores count).',[6,Infinity]],
+  ['Training films must not exceed 35 seconds, including closing credits.',[0,35]],
+  ['Each crate must not exceed 45 kg.',[0,45]],
+  ['Officials must carry, as a minimum, a radio.',[1,1]]]){
+   const r=await analyze([text])
+   assert.deepEqual(r.groups[0]?.range,expected)
+ }
+ for(const docs of [
+  ['Each carton must not exceed 9 kg.','Each crate must not exceed 7 kg.'],
+  ['Drivers must wear, as a minimum, a vest.','Marshals must wear, as a minimum, a vest.']
+ ])assert.equal((await shared(docs)).length,0)
+})
+test('Keep allowances and resource scopes distinct across policies',async()=>{
+ for(const pair of [
+  ['Maximum file size: 8 MB per document.','Maximum file size: 4 MB per image.'],
+  ['Borrow up to 9 books a week.','Borrow up to 7 books a month.'],
+  ['This endpoint is limited to 20 requests per minute from an IP address.','Rate limiting is enforced at 15 requests per minute per user.']
+ ])assert.equal((await shared(pair)).length,0)
+ const r=await analyze(['Maximum file size: 12 MB;'])
+ assert.equal(r.groups[0].rows[0].quote,'Maximum file size: 12 MB;')
+})

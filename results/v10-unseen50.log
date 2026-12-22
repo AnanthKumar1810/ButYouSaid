@@ -1,0 +1,51 @@
+1 reviewed  [] Confirm the condition, exception or time basis.
+2 extracted Use correcting pens, fluid or tape, erasable pens or blotting paper [0,0] actor you
+3 extracted Wear metal rings, earrings, necklaces, bracelets, facial studs [0,0] actor food handlers
+4 extracted Carry any firearm to a firearm free zone licensed under these rules [0,0] actor the licensee
+5 extracted Use or talk on cellphone or mobile phones [0,0] actor drivers of motor vehicles · while driving a vehicle
+6 extracted Touch or use an unmounted mobile phone or device [0,0] actor fully licensed drivers · while driving or riding
+7 extracted Share, loan or give away secret credentials to any other person [0,0] actor users · security reasons
+8 extracted Wear protective headgear [1,1] actor all riders competing in para-equestrian tests · at all times while mounted on the competition grounds
+9 extracted Age [12,null] advanced for the advanced open water and rescue diver courses
+10 reviewed  [] Check age and the additional qualification separately.
+11 reviewed  [] Separate the obligations and check each requirement.
+12 extracted Team size [3,4] 
+13 extracted Team size [2,5] 
+14 extracted Team size [1,4] 
+15 reviewed  [] Separate subgroup requirements from the overall team size.
+16 extracted File size [0,30] 
+17 extracted File size [0,1] 
+18 extracted File size [0,10] 
+19 reviewed  [] Separate the obligations and check each requirement.
+20 extracted Abstract length [0,500] 
+21 extracted Abstract length [0,250] 
+22 reviewed  [] Separate the obligations and check each requirement.
+23 extracted Video duration [0,4] 
+24 extracted Video duration [0,5] 
+25 reviewed  [] Check the notice period, actor and triggering event.
+26 reviewed  [] Confirm the condition, exception or time basis.
+27 reviewed  [] Check the calendar and working days.
+28 reviewed  [] Separate different units into individual clauses.
+29 extracted Book allowance [0,5] 
+30 reviewed  [] Separate the borrowing limits by audience and item type.
+31 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+32 extracted Attendance [75,100] 
+33 extracted Payment [0,14] invoice date
+34 extracted Payment [0,30] invoice date
+35 reviewed  [] Confirm the condition, exception or time basis.
+36 extracted Wear a life jacket [1,1] actor all participants and leaders · at all times while in the water
+37 reviewed  [] Confirm the condition, exception or time basis.
+38 extracted Request rate [0,300] per key
+39 extracted Request rate [0,1000] per account
+40 reviewed  [] Separate the age threshold from the date or physical measurement.
+41 extracted Notice period [24,null] patients · cancel or reschedule an appointment · format unspecified
+42 extracted Age [18,null] 
+43 extracted First response [0,48] 
+44 reviewed  [] Confirm the condition, exception or time basis.
+45 extracted Email size [0,15] 
+46 reviewed  [] Confirm the condition, exception or time basis.
+47 extracted Eat, drink, apply cosmetics, or chew gum in the laboratory [0,0] actor students
+48 extracted Use fins, wetsuits, boards, pull buoys, paddles etc [0,0] actor swimmers
+49 reviewed  [] Confirm the condition, exception or time basis.
+50 extracted Use any unapproved pesticides, herbicides or other chemicals in their plots [0,0] actor gardeners
+{ reviewed: 18, extracted: 32 }
