@@ -10,7 +10,7 @@
 
 Compare two or three documents, see the exact words behind a conflict, and test a change before you make it.
 
-[**Open the demo**](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) · [Try it in a minute](#try-it-in-a-minute) · [Run locally](docs/setup.md) · [Deploy on Vercel](docs/setup.md#deploy-on-vercel) · [Verify the results](docs/verification.md) · [Release report](RELEASE-10.md)
+[**Open the demo**](https://butyousaid.vercel.app) · [Try it in a minute](#try-it-in-a-minute) · [Run locally](docs/setup.md) · [Deploy on Vercel](docs/setup.md#deploy-on-vercel) · [Verify the results](docs/verification.md) · [Release report](RELEASE-10.md)
 
 No account, API key or installation required for the browser demo.
 
@@ -20,7 +20,7 @@ No account, API key or installation required for the browser demo.
 
 An event page requires **at least five members**. The registration form accepts **at most three**. Can a team of four register?
 
-1. Open the [demo](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site), select **Team size** and click **Compare instructions**. You should see two shared decisions. Each decision appears in both documents, even when the rules disagree.
+1. Open the [demo](https://butyousaid.vercel.app), select **Team size** and click **Compare instructions**. You should see two shared decisions. Each decision appears in both documents, even when the rules disagree.
 2. Enter **4** under **Test a decision**. Both documents fail. Use **Locate in A** to check the highlighted sentence.
 3. Select **Compromise · 4 members**. Both limits move to four in the preview. The dashed marks show the original limits. Choose **Undo** to discard the preview.
 4. Preview the compromise again and select **Apply to source and recheck**. The editable copies now agree on four. The live demo link is still required by A and prohibited by B.
@@ -62,7 +62,7 @@ Read the quotes before using the result. A shared range covers only the cited ru
 
 | Mode | What you need | Where the text goes |
 | --- | --- | --- |
-| [Hosted demo](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) | Modern browser, default on-device mode | The browser compares the text locally. |
+| [Hosted demo](https://butyousaid.vercel.app) | Modern browser, default on-device mode | The browser compares the text locally. |
 | [Standalone HTML](ButYouSaid.html) | Download the project, extract it and double-click **ButYouSaid.html** | The file runs offline. Paste text or import TXT and Markdown. |
 | [Local MiniLM](docs/setup.md#run-local-multilingual-matching-and-ocr) | Python 3.12, Node.js, separate model assets and optional Tesseract | A local server handles multilingual matching, PDFs and English image OCR. |
 | [Optional Gemini](docs/setup.md#verify-a-real-gemini-response) | A Worker with a server-side key and explicit opt-in | The Worker sends all supplied text to Google. Use public samples only. |

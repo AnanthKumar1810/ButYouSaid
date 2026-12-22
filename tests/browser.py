@@ -25,6 +25,22 @@ with sync_playwright() as p:
         def click(s):
             page.get_by_role('button',name=s,exact=True).first.click()
         fit()
+        assert '2 hours' in run()
+        click('Payment')
+        assert page.evaluate("document.activeElement.querySelector('h3').innerText")=='Payment'
+        click('↑ Edit documents')
+        page.fill('#d0','Custom text for A')
+        click('Swap documents')
+        assert page.input_value('#d1')=='Custom text for A'
+        click('Team size')
+        click('Restore previous text')
+        assert page.input_value('#d1')=='Custom text for A'
+        click('Reset')
+        assert not page.get_by_text('Restore previous text').count()
+        click('Privacy')
+        assert page.is_visible('#privacyDialog')
+        click('Close')
+        click('Larpathon')
         assert '12:01 PM IST' in run()
         click('Try shared value')
         assert '2/2 pass' in page.locator('.sim').first.inner_text()

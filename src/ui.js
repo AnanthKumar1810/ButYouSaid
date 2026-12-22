@@ -5,10 +5,17 @@ document.querySelectorAll('i').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const letter=i=>'ABC'[i]
 const badge=i=>'<span class="badge c'+i+'">'+letter(i)+'</span>'
+// Curves remain decorative and scale with the page without external assets.
+const waves=$('.waves')
+for(let i=0;i<32;i++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ path.setAttribute('d',`M-10 ${34+i*5} C125 ${45+i*6} 122 ${300-i*3.7} 346 ${226-i*2} S550 190 660 280 M1450 ${60+i*4.5} C1260 ${-7+i*6.5} 1300 ${305-i*5.3} 1090 ${203+i} S900 190 790 250`)
+ waves.append(path)
+}
 const presets=[
- ['Larpathon','clock','Create the GitHub repository after 11:45 AM IST on 22 December 2026.\nSubmit by 6:00 PM IST on 22 December 2026.','Create the GitHub repository after 12:00 PM IST on 22 December 2026.\nSubmit by 4:30 PM IST on 22 December 2026.'],
+ ['Service agreement','deal','For priority-one tickets, the support team must send its first reply within 8 elapsed hours of ticket creation.\nInvoices must be paid within 45 days.','For priority-one tickets, support must respond within 2 hours of ticket creation.\nPayment due within 15 days.'],
  ['Team size','team','Every team must have at least 5 members.\nA live demo link is required.','Teams may have at most 3 participants.\nA live demo link is prohibited.'],
- ['Service agreement','deal','For priority-one tickets, the support team must send its first reply within 8 elapsed hours of ticket creation.\nInvoices must be paid within 45 days.','For priority-one tickets, support must respond within 2 hours of ticket creation.\nPayment due within 15 days.']]
+ ['Larpathon','clock','Create the GitHub repository after 11:45 AM IST on 22 December 2026.\nSubmit by 6:00 PM IST on 22 December 2026.','Create the GitHub repository after 12:00 PM IST on 22 December 2026.\nSubmit by 4:30 PM IST on 22 December 2026.']]
 const out=$('#results'), go=$('#compare'), notice=$('#message'), add=$('#add')
 let cloud=false,localService=false,active,controller,epoch=0
 const docs=()=>Array.from(document.querySelectorAll('textarea'),e=>e.value)
@@ -57,13 +64,33 @@ function edit(values,selected=-1){
    file.value=''
   }
  })
- add.hidden=values.length===3;invalidate()
+ add.hidden=values.length===3
+ if(values.length===2){
+  const swap=document.createElement('button')
+  swap.className='swap';swap.title='Swap documents';swap.setAttribute('aria-label',swap.title)
+  swap.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>'
+  swap.onclick=()=>{edit(docs().reverse());$('.swap').focus()}
+  $('#editors').append(swap)
+ }
+ invalidate()
 }
 presets.forEach(([name,k,...texts],i)=>{
- const b=document.createElement('button');b.innerHTML=icon(k)+name;b.onclick=()=>edit(texts,i);$('#examples').append(b)
+ const b=document.createElement('button');b.innerHTML=icon(k)+name;b.onclick=()=>replaceDraft(texts,i);$('#examples').append(b)
 })
 add.onclick=()=>{edit([...docs(),'']);$('#d2').focus()}
-$('#reset').onclick=()=>{edit(['','']);$('#d0').focus()}
+let savedDraft
+const restore=document.createElement('button')
+restore.textContent='Restore previous text'
+restore.onclick=()=>{if(savedDraft){edit(savedDraft);savedDraft=null;$('#d0').focus()}}
+function replaceDraft(values,selected=-1){
+ const save=active===-1&&docs().some(v=>v.trim())
+ if(save)savedDraft=docs()
+ edit(values,selected)
+ if(savedDraft)notice.append(restore)
+}
+$('#reset').onclick=()=>{savedDraft=null;edit(['','']);$('#d0').focus()}
+$('#privacyInfo').onclick=()=>$('#privacyDialog').showModal()
+$('#dismiss').onclick=()=>$('#privacyDialog').close()
 $('#help').onclick=()=>$('#guide').showModal()
 $('#close').onclick=()=>$('#guide').close()
 edit(presets[0].slice(2),0)
@@ -71,7 +98,7 @@ const semantic=$('#semantic')
 semantic.checked=false
 semantic.onchange=()=>{
  invalidate()
- $('#privacy').textContent=semantic.checked&&cloud?'Cloud mode sends both or all three texts to Google Gemini. Use public text only.':semantic.checked?'Local MiniLM · Runs on this computer.':'On device · Your text stays in this browser.'
+ $('#privacy').textContent=semantic.checked&&cloud?'Cloud mode sends both or all three texts to Google Gemini. Use public text only.':semantic.checked?'Local MiniLM · Runs on this computer.':'Your text stays in this browser.'
 }
 if(location.protocol!=='file:')fetch('/api/health').then(r=>r.json()).then(h=>{cloud=!!h.cloud;localService=!!h.semantic;$('#provider').hidden=!cloud&&!localService;if(cloud)$('#provider').lastChild.textContent=' Send to Gemini';if(h.semantic){document.querySelectorAll('[type=file]').forEach(f=>f.accept+=',.pdf,.png,.jpg,.jpeg');semantic.checked=true;semantic.onchange()}}).catch(()=>{})
 const signs={lt:'<',lte:'≤',eq:'=',gte:'≥',gt:'>'}
@@ -115,6 +142,9 @@ function editSources(g,edits){
 }
 function display(g){
  const box=document.createElement('article');out.append(box)
+ const unit=g.unit, time=clock(unit), [lo,hi]=g.range, empty=hi!==null&&lo>hi
+ const single=g.sources.length===1
+ box.innerHTML='<div class="split"><h3>'+escapeHTML(g.key)+'</h3><span class="pill '+(empty?'bad':single?'warn':'ok')+'">'+g.status+'</span></div><p>'+(single?'One source · '+rangeText(g.range,unit):unit==='choice'?(empty?'No action satisfies both rules.':'Allowed together · '+rangeText(g.range,unit)):empty?'No '+(time?'whole minute':'whole number')+' satisfies every checked limit.':'Shared '+(time?'minutes':'values')+' · <b>'+rangeText(g.range,unit)+'</b>')+'</p><div class="cols">'+g.rows.slice(0,3).map(evidence).join('')+'</div>'+g.rows.slice(3).map(evidence).join('')
  if(g.status==='Inconsistent source'){
   const bad=g.sources.filter(s=>s.range[1]!=null&&s.range[0]>s.range[1]).map(s=>letter(s.id))
   const warning=document.createElement('p');warning.textContent='Conflicting limits within document '+bad.join(', ');box.append(warning)
@@ -122,9 +152,6 @@ function display(g){
  if(g.rows.some(r=>r.assumption||r.suggested)){
   const hint=document.createElement('p');hint.className='notice warn';hint.textContent=g.rows.find(r=>r.assumption)?.assumption||'Proposed topic. Confirm the interpretation before using these values.';box.append(hint)
  }
- const unit=g.unit, time=clock(unit), [lo,hi]=g.range, empty=hi!==null&&lo>hi
- const single=g.sources.length===1
- box.innerHTML='<div class="split"><h3>'+g.key+'</h3><span class="pill '+(empty?'bad':single?'warn':'ok')+'">'+g.status+'</span></div><p>'+(single?'One source · '+rangeText(g.range,unit):unit==='choice'?(empty?'No action satisfies both rules.':'Allowed together · '+rangeText(g.range,unit)):empty?'No '+(time?'whole minute':'whole number')+' satisfies every checked limit.':'Shared '+(time?'minutes':'values')+' · <b>'+rangeText(g.range,unit)+'</b>')+'</p><div class="cols">'+g.rows.slice(0,3).map(evidence).join('')+'</div>'+g.rows.slice(3).map(evidence).join('')
  if(g.endpoints){
   const e=g.endpoints, note=document.createElement('p');note.className='boundary'
   note.textContent=(e.low>0||!e.lowInclusive?(e.lowInclusive?'From ':'After ')+fmt(e.low,unit)+' · ':'')+(e.high<1440?(e.highInclusive?'By ':'Before ')+fmt(e.high,unit)+' · ':'')+(empty?(e.low<e.high?'Valid instants exist between the bounds, but no whole minute fits.':'No instant fits both limits.'): 'First selectable minute '+fmt(lo,unit))+' · ○ strict   ● inclusive'
@@ -274,7 +301,27 @@ function render(data){
  if(reviewPanel)out.append(reviewPanel)
  const down=document.createElement('button');down.className='pill';down.textContent='Export analysis · JSON'
  down.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='ButYouSaid.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
- out.append(down);out.focus({preventScroll:true});out.scrollIntoView({block:'start'})
+ const controls=document.createElement('div')
+ controls.className='results-tools'
+ const back=document.createElement('button')
+ back.textContent='↑ Edit documents'
+ back.onclick=()=>{$('#workspace').scrollIntoView({block:'start'});$('#d0').focus({preventScroll:true})}
+ const conflicts=data.groups.filter(g=>g.range[1]!=null&&g.range[0]>g.range[1]).length
+ const total=document.createElement('strong')
+ total.textContent=(!matches&&!conflicts?'No confirmed comparison':conflicts+' conflict'+(conflicts===1?'':'s'))+' · '+data.reviews.length+' for review'
+ controls.append(total,back,down)
+ out.prepend(controls)
+ const jumps=document.createElement('div')
+ jumps.className='jumps'
+ out.querySelectorAll('article').forEach((box,i)=>{
+  box.tabIndex=-1
+  const link=document.createElement('button')
+  link.textContent=data.groups[i].key
+  link.onclick=()=>{box.scrollIntoView({block:'start'});box.focus({preventScroll:true})}
+  jumps.append(link)
+ })
+ if(jumps.children.length>1)out.querySelector('article').before(jumps)
+ out.focus({preventScroll:true});out.scrollIntoView({block:'start'})
 }
 go.onclick=async()=>{
  if(controller){invalidate();return}
