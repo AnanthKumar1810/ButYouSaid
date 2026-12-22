@@ -1,0 +1,14 @@
+1 PASS Video duration [0,10] 
+2 PASS Review [] Confirm the condition, exception or time basis.
+3 PASS Review [] Confirm the condition, exception or time basis.
+4 FAIL Age [18,null] applicant
+5 FAIL Wear gown and mask whenever indicated [1,1] actor visitors
+6 FAIL Package weight [0,23] 
+7 FAIL Review [] Check the notice period, actor and triggering event.
+8 PASS Abstract length [0,350] 
+9 PASS Review [] A conditional action or exception changes this limit.
+10 PASS Abstract length [0,250] 
+11 PASS File size [0,20] 
+12 FAIL Review [] Check the notice period, actor and triggering event.
+13 FAIL Review [] Check the notice period, actor and triggering event.
+7 / 13

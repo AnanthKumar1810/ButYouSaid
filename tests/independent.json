@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "quote": "The video must not exceed 3 minutes (including titles and credits).",
+    "source": "https://www.creativeopportunities.org/faq",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 2,
+    "quote": "The video must not exceed four minutes in length.",
+    "source": "https://www.uni-wuerzburg.de/en/ctl/media-practice/edit-video-challenge-2026/",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": 3,
+    "quote": "The length of the abstract must not exceed 200 words.",
+    "source": "https://www.journals.vu.lt/IM/en/about/submissions",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      200
+    ]
+  },
+  {
+    "id": 5,
+    "quote": "To avoid a $50 Late Change Fee, you must give at least 24 hours advance notice when rescheduling or canceling an appointment.",
+    "source": "https://www.bodybloommassage.com/policies/",
+    "expected": null
+  },
+  {
+    "id": 6,
+    "quote": "EVERYONE MUST WEAR SAFETY GLASSES IN THE SHOP.",
+    "source": "https://web.mit.edu/machineshop/safety.html",
+    "key": "Wear safety glasses in the shop",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 7,
+    "quote": "Youth volunteers must be at least 10 years old and must be accompanied by a parent/guardian volunteer.",
+    "source": "https://lifelineanimal.org/volunteer/",
+    "expected": null
+  },
+  {
+    "id": 8,
+    "quote": "You can borrow up to 35 print books at a time.",
+    "source": "https://libanswers.aston.ac.uk/faq/272582",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      35
+    ]
+  },
+  {
+    "id": 9,
+    "quote": "You can borrow up to 30 books at a time, and loan periods are 4 months.",
+    "source": "https://blogs.napier.ac.uk/library/2023/09/18/library-faq-part-one-library-spaces-and-books/",
+    "expected": null
+  },
+  {
+    "id": 10,
+    "quote": "For most routine requests we aim to respond within 2-4 hours.",
+    "source": "https://www.vpwsys.net/help-and-support/faq/view.asp?CATE=15&q=60",
+    "expected": null
+  },
+  {
+    "id": 11,
+    "quote": "The image file size must not exceed 2 MB.",
+    "source": "https://npas46th.web.app/46th_NPAS_Competition_Exhibition_2026_Guidelines_English.pdf#page=2",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      2
+    ]
+  }
+]

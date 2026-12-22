@@ -108,7 +108,7 @@ function editSources(g,edits){
  for(const p of [...edits].sort((a,b)=>g.rows[b.i].offset-g.rows[a.i].offset)){
   const r=g.rows[p.i],d=values[r.source],a=r.offset,b=a+r.quote.length
   const nums=[...r.quote.matchAll(/\d+/g)]
-  if(nums.length!==1||+nums[0][0]!==p.n||d.slice(a,b)!==r.quote||r.originalUnit)return null
+  if(r.repeatedAmount||nums.length!==1||+nums[0][0]!==p.n||d.slice(a,b)!==r.quote||r.originalUnit)return null
   values[r.source]=d.slice(0,a)+r.quote.replace(/\d+/,String(p.v))+d.slice(b)
  }
  return values

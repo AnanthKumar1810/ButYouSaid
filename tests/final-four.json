@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "quote": "You must be at least 18 years old to skydive.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ],
+    "source": "https://iskydive.com/faq/"
+  },
+  {
+    "id": 2,
+    "quote": "You must wear a helmet when riding a bike, and your bike must have good brakes.",
+    "expected": null,
+    "source": "https://nzta.govt.nz/assets/Road-code/Cycle-code/Cycling-code-2020.pdf#page=6"
+  },
+  {
+    "id": 3,
+    "quote": "After receiving a PRA request, an agency must respond within five business days",
+    "expected": null,
+    "source": "https://e1.nmcdn.io/assets/projourn/wp-content/uploads/2024/05/ProJourn-Washington-Public-Records_2024.pdf#page=4"
+  },
+  {
+    "id": 4,
+    "quote": "Submissions for poster abstracts must not exceed 300 words (not including authors, affiliations, and title).",
+    "expected": null,
+    "source": "https://pedpsych.org/wp-content/uploads/2026/12/Late-Breaking-Poster-Submission-Guidelines-SPPAC-2027.pdf#page=1"
+  }
+]

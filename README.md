@@ -1,6 +1,6 @@
 # ButYouSaid
  
-See [the release audit](RELEASE.md) for the latest results. CASE-STUDIES.md and AUDIT.md document earlier builds. On Windows use Test-Gemini.cmd for a private key prompt.
+See [the release audit](RELEASE-4.md) for the latest results. CASE-STUDIES.md and AUDIT.md document earlier builds. On Windows use Test-Gemini.cmd for a private key prompt.
 
 [Compare two instructions](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) or open ButYouSaid.html directly.
 

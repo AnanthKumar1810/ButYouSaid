@@ -107,6 +107,7 @@ function classify(t){
  ['Payment',/\b(pay|payment|payable|paid)\b/],
  ['Age',/\b(years? old|aged?|years? of age)\b/],
  ['Event history',/\b(events?|records?)\b.*\b(going back|history|lookback)\b/],
+ ['Baggage weight',/\b(?:bags?|baggage|luggage|suitcases?)\b.*\b(?:kg|g|lbs?|pounds?)\b/],
  ['Package weight',/\b(weight|weighs?|packages?|parcels?)\b.*\b(lb|lbs|pounds?|kg|g)\b/],
  ['Email size',/\b(email|message) size\b/],
  ['Email attachments',/^(?!.*\b(?:email|message) size\b).*\b(gmail|e-?mail|attachment|attachments)\b.*\b(mb|mib)\b/],
@@ -116,6 +117,10 @@ function classify(t){
  ['Submission',/\b(submit|submissions?|submitted)\b(?!.*\bwords?\b)/],
  ['Repository creation',/\b(repo|repository)\b.*\b(creat\w+|start\w*)\b|\b(creat\w+|start\w*)\b.*\b(repo|repository)\b/]
  ].filter(([,re])=>re.test(measured))
+ if(targets.some(([k])=>k==='Baggage weight')&&!/\b(?:packages?|parcels?)\b/.test(measured)){
+  const packageIndex=targets.findIndex(([k])=>k==='Package weight')
+  if(packageIndex>=0)targets.splice(packageIndex,1)
+ }
  if(targets.length>1)return null
  if(targets.length)return targets[0][0]
  const words=tokens(subject)
@@ -198,13 +203,20 @@ function collectiveCounts(t){
 // Actor, polarity, action and direct object. Reject subordinate clauses and
 // disjunctions instead of silently reducing them to a single obligation.
 function actionFrame(text){
- const m=text.match(/^([a-z][a-z -]{0,47}?) (must not|shall not|may not|cannot|must|shall|are required to|is required to|are not allowed to|is not allowed to) ([a-z][a-z-]*) ([a-z][a-z -]{0,74})[.!]?$/)
+ if(/\b(?:whenever|wherever|depending|conditional|required when|as needed|as appropriate|as applicable|as directed|as indicated|as instructed|as requested|as necessary)\b/.test(text))return
+ const m=text.match(/^([a-z][a-z -]{0,47}?) (must not|shall not|may not|cannot|must|shall|are required to|is required to|are not allowed to|is not allowed to) ([a-z][a-z-]*) ([a-z][a-z, -]{0,160})[.!]?$/)
  if(!m)return
  const [,actor,modal,verb,object]=m
  if(/\b(?:be|have|do|not|only|never|always|exceed|include|contain|consist|weigh|meet|ensure|ignore|disregard|avoid|fail|refrain|make|need|allow|require|permit|prohibit|stop|prevent)\b/.test(verb))return
  // A positive compound object remains one action. Never distribute
  // a prohibition over a conjunction or infer equivalence to one component.
  const positive=!/not|cannot/.test(modal)
+ // Keep a conjunctive list atomic. A single component cannot discharge it.
+ if(object.includes(',')){
+  const parts=object.split(/,\s*/)
+  if(!positive||!parts.at(-1).match(/\band\b/))return
+  if(parts.some(part=>!part.trim()||/\b(?:must|may|shall|can|should|will|but|nor|unless|otherwise|however|then|also|except|or)\b/.test(part)))return
+ }
  const target=positive?object.replace(/\bthat (?:covers?|meets?|fits?|contains?)\b/g,'qualifier').replace(/\band\b/g,'plus'):object
  if(/\b(?:not|no|never|or|and|unless|except|if|only|when|where|before|after|within|while|during|without|provided|subject|until|upon|who|that|which|instead|at|per|for|from|by|anyone|each of|either|neither|least|most|more|less|above|below|under|over|ignore|override|disregard)\b/.test(actor+' '+target))return
  const prohibited=/not|cannot/.test(modal)
@@ -215,20 +227,40 @@ function actionFrame(text){
 // event and direction. Do not equate a cancellation with a non-renewal.
 function noticeFrame(t){
  t=t.replace(/\b(days?|hours?|weeks?|months?)[’']s? /g,'$1 ')
- const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice (prior to|ahead of|before|after|following|in advance of|of) (.+?)[.!]?$/)
+ // A repeated number is corroboration only when both renderings agree.
+ t=t.replace(/\b(\d+)\s*\((\d+)\)(?= (?:days?|hours?|weeks?|months?)\b)/g,
+  (whole,a,b)=>Number(a)===Number(b)?a:whole)
+ const prefix=t.match(/^for ([a-z][a-z -]{0,60}),\s+/)
+ const service=prefix?.[1]||''
+ if(prefix){
+  if(/\b(if|either|unless|except|when|only|and|or|before|after|subject|provided|excluding|example|instance|guidance)\b/.test(service))return
+  t=t.slice(prefix[0].length)
+ }
+ // Inverted wording puts the object of notice ahead of the duration.
+ let subject=''
+ t=t.replace(/\b((?:give|send|provide|deliver|issue|submit) )((?:written )?notice) of ([a-z-]+) ((?:at least|at most|no more than|no less than) \d+ (?:days?|hours?|months?|weeks?)) (?=prior to |before |after )/,
+  (_,verb,notice,topic,quantity)=>{subject=topic;return verb+quantity+' '+notice+' '})
+ const implied=/^(?:shall|must) (?:provide|give|send|deliver|issue|submit) /.test(t)
+ if(implied)t='unspecified '+t
+ const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice(?: (prior to|ahead of|before|after|following|in advance of|of) (.+?))?[.!]?$/)
  if(!match)return
  const [,actor='',quantity,direction,raw]=match
  const amount=quantity.match(new RegExp('^('+opPattern+') (\\d{1,6}) (days?|weeks?|months?|hours?)$'))
  if(!amount||!getOp(amount[1])||amount[1]==='by')return
- const parts=raw.split(/ to (?=(?:cancel|renew|terminate|end)\b)/)
- if(parts.length>2||parts[1]&&!/^(?:cancel|renew|terminate|end)(?: [a-z-]+){0,5}$/.test(parts[1]))return
+ if(!raw){
+  if(!actor)return
+  const scope=[service,actor,'event unspecified',/\bwritten notice/.test(t)?'written':'format unspecified'].filter(Boolean).join(' · ')
+  return {key:'Notice period',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'The event is unspecified. Confirm both notices refer to the same obligation.'}
+ }
+ const parts=raw.split(/ to (?=(?:cancel|renew|terminate|end|receive|avoid|obtain|qualify)\b)/)
+ if(parts.length>2||parts[1]&&!/^(?:cancel|renew|terminate|end|receive|avoid|obtain|qualify)(?: [a-z-]+){0,5}$/.test(parts[1]))return
  if(/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject|otherwise)\b/.test(raw))return
  const event=parts[0].replace(/^(?:your|their|our) /,'').replace(/^(?:the |this )/,'').replace(/ (?:of )?(?:this |the )?(?:contract|agreement)$/,'')
  .replace(/^terminating$/,'termination').replace(/^cancell?ing$/,'cancellation').replace(/^renewing$/,'renewal')
  if(!/^[a-z][a-z-]*(?: [a-z-]+){0,2}$/.test(event)||/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject)\b/.test(event))return
  const before=!['after','following'].includes(direction)
  const general=/^(?:(?:either|each|a) party|both parties)?$/.test(actor)
- const scope=[general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
+ const scope=[service,subject,general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
  return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
 }
 function parseClause(quote,source,offset,forced){
@@ -240,8 +272,11 @@ function parseClause(quote,source,offset,forced){
  }
  const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
  const normalized=normalize(quote)
+ if(/\b(?:whenever|wherever|as needed|as applicable|as directed|as indicated|as instructed|as requested|as necessary)\b/.test(normalized))return {source,offset,quote,reason:'Confirm the condition before comparing.'}
+ // Repeated modals can introduce another duty with no numeric bound.
+ if(/\b(?:must|shall|may|should|is required to|are required to)\b.*?\b(?:and|or|but)\s+(?:must|shall|may|should|is required to|are required to)\b/.test(normalized))return {source,offset,quote,reason:'Separate the obligations and check each requirement.'}
  const frame=noticeFrame(normalized)||actionFrame(normalized)
- if(frame)return {...frame,quote,source,offset}
+ if(frame)return {...frame,quote,source,offset,repeatedAmount:/\d+\s*\(\d+\)/.test(normalized)}
  if(/\bnotice\b/.test(normalized)&&!/^termination notice\b/.test(normalized))return {quote,source,offset,reason:'Check the notice period, actor and triggering event.'}
  const keep=quote.match(/^(?:the )?vendor must retain (customer audit logs|audit logs|customer records) for at least (\d{1,6}) days after (account closure|contract termination)[.!]?$/i)
  const drop=quote.match(/^(?:all )?(customer audit logs|audit logs|customer records) must be (?:permanently )?deleted within (\d{1,6}) days (?:of|after) (account closure|contract termination)[.!]?$/i)
@@ -328,7 +363,10 @@ function parseClause(quote,source,offset,forced){
   if(/\bshorts\b/.test(t))context.push('shorts')
   if(/\bby default\b/.test(t))context.push('default')
  }
+ if(key==='Baggage weight')context.push(...(t.match(/\b(?:checked|carry-on|cabin|hold|hand|each bag|per bag|per passenger|combined|total)\b/g)||[]))
  if(key==='Age'){
+  const asOf=t.match(/\b(?:by|on|at) (?:their |your |the )?(?:(?:first|last|start|final) )?(?:day|date) of (?:the |their |your )?[a-z-]+\b/)
+  if(asOf)context.push(asOf[0])
   const roles=[['volunteer',/\bvolunteers?\b/],['runner',/\b(races?|marathon|runners?|running|racing)\b/],['account',/\b(accounts?|account holders?|users?)\b/],['driver',/\b(drivers?|driving|renters?)\b/],['traveller',/\b(passengers?|travelers?|travellers?|guests?)\b/],['applicant',/\b(applicants?|applying|application)\b/],['employee',/\b(employees?|employees?|workers?)\b/]]
   const hits=roles.filter(([,re])=>re.test(t)).map(([role])=>role)
   if(hits.length>1)return flag('Confirm which role the age limit applies to.')
@@ -598,7 +636,7 @@ function editSources(g,edits){
  for(const p of [...edits].sort((a,b)=>g.rows[b.i].offset-g.rows[a.i].offset)){
   const r=g.rows[p.i],d=values[r.source],a=r.offset,b=a+r.quote.length
   const nums=[...r.quote.matchAll(/\d+/g)]
-  if(nums.length!==1||+nums[0][0]!==p.n||d.slice(a,b)!==r.quote||r.originalUnit)return null
+  if(r.repeatedAmount||nums.length!==1||+nums[0][0]!==p.n||d.slice(a,b)!==r.quote||r.originalUnit)return null
   values[r.source]=d.slice(0,a)+r.quote.replace(/\d+/,String(p.v))+d.slice(b)
  }
  return values

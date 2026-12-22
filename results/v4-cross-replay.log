@@ -1,0 +1,14 @@
+1 PASS Video duration [0,10] 
+2 PASS Review [] Confirm the condition, exception or time basis.
+3 PASS Review [] Confirm the condition, exception or time basis.
+4 PASS Age [18,null] applicant by their first date of employment
+5 PASS Review [] Confirm the condition before comparing.
+6 PASS Baggage weight [0,23] each bag
+7 PASS Rental date notice [7,null] cancellation · renters · receive a full refund
+8 PASS Abstract length [0,350] 
+9 PASS Review [] A conditional action or exception changes this limit.
+10 PASS Abstract length [0,250] 
+11 PASS File size [0,20] 
+12 PASS Notice period [48,null] unspecified · event unspecified · format unspecified
+13 PASS Original appointment time notice [48,null] you · notice of event · avoid any charges
+13 / 13
