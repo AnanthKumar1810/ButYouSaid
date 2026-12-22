@@ -1,4 +1,6 @@
 # ButYouSaid
+ 
+**Local audit candidate.** See [case study results](CASE-STUDIES.md). The online release predates these changes. On Windows use Test-Gemini.cmd for a private key prompt.
 
 [Compare two instructions](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) or open ButYouSaid.html directly.
 

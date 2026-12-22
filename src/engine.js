@@ -115,12 +115,26 @@ function unit(t,key){
  return null
 }
 function parseClause(quote,source,offset,forced){
- const modal=quote.match(/^(?:a |the )?([a-z ]{2,64}) is (required|mandatory|prohibited|forbidden|optional|permitted|allowed)[.!]?$/i)
+ const modal=quote.match(/^(?:a |the )?(?:using )?([a-z][a-z -]{1,63}?) is (?:strictly )?(required|mandatory|prohibited|forbidden|optional|permitted|allowed)( for all entries)?[.!]?$/i)
  if(modal&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
-  const name=modal[1].trim().toLowerCase(), modality=modal[2].toLowerCase()
+  const raw=modal[1].trim().toLowerCase(),name=raw.replace(/^working live demo link$/,'live demo link'),modality=modal[2].toLowerCase()
   const bounds=[['eq',/required|mandatory/.test(modality)?1:0]]
-  return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action',unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds}
+  return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action'+(modal[3]||'').toLowerCase(),unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds,assumption:name!==raw?'Both clauses are compared for link presence. The working-link requirement still applies.':''}
  }
+ const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
+ const notice=quote.match(/^(?:either party|both parties) must (?:provide|give) (at least|at most) (\d{1,6}) days[’']? (?:written )?notice before terminating (?:this|the) (?:agreement|contract)[.!]?$/i)
+ if(notice)return limit('Termination notice','days',getOp(notice[1].toLowerCase()),notice[2],'','Assumes both clauses govern the same parties and termination event. Check the written notice requirement.')
+ const keep=quote.match(/^(?:the )?vendor must retain (customer audit logs|audit logs|customer records) for at least (\d{1,6}) days after (account closure|contract termination)[.!]?$/i)
+ const drop=quote.match(/^(?:all )?(customer audit logs|audit logs|customer records) must be (?:permanently )?deleted within (\d{1,6}) days (?:of|after) (account closure|contract termination)[.!]?$/i)
+ if(keep||drop){
+  const [,obj,n,event]=keep||drop
+  return limit('Data retention','days',keep?'gte':'lte',n,(obj+' · '+event).toLowerCase(),'Assumes deletion ends retention for the same records and custodian. Check backup and legal-hold exceptions.')
+ }
+ if(/\baudit logs?\b/i.test(quote))return {source,offset,quote,reason:'Confirm the data set, custodian and retention trigger.'}
+ const file=quote.match(/^uploaded archives? (?:cannot|must not) exceed (\d{1,3})(?:\.(\d{1,3}))? GB[.!]?$/i)
+ if(file)return {...limit('File size','MB','lte',+file[1]*1000+Number((file[2]||'').padEnd(3,'0')),'','Assumes one uploaded archive is one file. Decimal GB uses 1,000 MB.'),originalUnit:'GB'}
+ const mb=quote.match(/^el tamaño máximo de cada archivo es de (\d{1,6}) MB[.!]?$/i)
+ if(mb)return limit('File size','MB','lte',mb[1])
  const spanish=quote.match(/^(?:(?:los equipos )?deben estar compuestos por |equipos de )?(?:un )?mínimo de (\d+) y (?:un )?máximo de (\d+) personas[.!]?$/i)
  if(spanish&&/equipos|compuestos/i.test(quote)){
   const result=parseClause('Team size between '+spanish[1]+' and '+spanish[2]+' members',source,offset)
@@ -128,9 +142,9 @@ function parseClause(quote,source,offset,forced){
  }
  const cap=quote.match(/^(?:los participantes deberán presentarse en )?equipos de hasta (\d+) personas(?: debiendo contar con su propio equipamiento \([^)]*\))?[.!]?$/i)
  if(cap&&/participantes/i.test(quote))return {...parseClause('Team size at most '+cap[1]+' members',source,offset),quote}
- const t=normalize(quote), key=forced||(/^termination notice\b/.test(t)?'Termination notice':classify(t))
+ const t=normalize(quote.replace(/[“”"]/g,' ').replace(/^<img\s[^>]*>\s*/i,'')).replace(/\bmax\.? (?=\d+ members?\b)/,'at most '), key=forced||(/^termination notice\b/.test(t)?'Termination notice':classify(t))
  function flag(reason){return {source,quote,offset,reason}}
- if(/\b(unless|except|if|otherwise|business days?|working days?|should|may optionally|recommended|approximately|about|or more|or less|normally|typically|either|ignore|instead|provided that|depending|not required|optional|weekends?|midnight on)\b/.test(t)||/\bmidnight\b/i.test(quote))return flag('Confirm the condition, exception or time basis.')
+ if(/\b(aim|aims|hope|hopes|strive|target|unless|except|if|otherwise|business days?|working days?|should|may optionally|recommended|approximately|about|or more|or less|normally|typically|either|ignore|instead|provided that|depending|not required|optional|weekends?|midnight on)\b/.test(t)||/\bmidnight\b/i.test(quote))return flag('Confirm the condition, exception or time basis.')
  if(/\b(ignore|disregard|override)\b/.test(t))return flag('Instruction-like text requires review.')
  if(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)\b/i.test(quote))return flag('Use digits for compound numbers.')
  if((key!=='Request rate'||/per (user|account|device|key|token)/.test(t))&&/\b(?:per (?:day|week|month|second)|per user|per account|per person|per device|per event|per request|per file|per member)\b/.test(t))return flag('Confirm the rate or per-person basis.')
@@ -185,6 +199,7 @@ function parseClause(quote,source,offset,forced){
  const allowed={'Team size':['members'],Age:['years'],Attendance:['%'],'File size':['MB','MiB','GB','GiB'],'Book allowance':['books'],'Abstract length':['words'],'Email size':['MB','MiB'],'Email attachments':['MB','MiB'],'Baggage weight':['kg','lb','g'],'Package weight':['kg','lb','g'],'Event history':['days','hours'],'Request rate':['requests/min','requests/hour','requests/day','requests/second'],'Video duration':['minutes','seconds','hours'],'Repository creation':['UTC','IST'],'First response':['seconds','minutes','hours','days','UTC','IST'],Resolution:['seconds','minutes','hours','days','UTC','IST']}
  if(!(allowed[key]||['UTC','IST','hours','minutes','days']).includes(u))return flag('The unit does not match the decision.')
  const context=(t.match(/\b(priority[- ]\d+|p\d+|team [a-z]\b|group [a-z]\b|premium|enterprise|standard|individual|junior|senior|graduate|undergraduate|domestic|international|adult|child|paid tier|free tier|solo|professional|beginner|advanced|student[- ]only)\b/g)||[]).map(x=>x.replace(/priority[- ]/,'p')).sort()
+ if(key==='Payment')context.push(...(t.match(/\b(?:suppliers?|customers?|vendors?|buyers?|merchants?|clients?)\b/g)||[]).map(x=>x.replace(/s$/, '')))
  if(key==='Package weight'&&/individual (?:parcel|package)/.test(t)&&context.includes('individual'))context.splice(context.indexOf('individual'),1)
  if(/\b(team|group) (red|blue|green|alpha|beta|gamma|delta)\b/.test(t))context.push(t.match(/\b(?:team|group) (red|blue|green|alpha|beta|gamma|delta)\b/)[1])
  if(key==='Team size'&&/\b(match|goalkeeper|football|soccer)\b/.test(t))context.push('sport')
@@ -282,7 +297,10 @@ function solve(rows){
    const matches=sources.filter(s=>JSON.stringify(s.endpoints)===JSON.stringify(result.endpoints)).length
    result.status=matches===sources.length?'Equivalent':matches?'One stricter':'Partial overlap'
   }
-  if(lo>hi)result.status='No shared whole minute'
+  if(lo>hi){
+   const {low,high}=result.endpoints
+   result.status=low<high?'No shared whole minute':'No shared value'
+  }
 
  }
  if(repairs.length===2&&lo-hi>=2&&rows.length===2&&rows.every(r=>r.bounds.length===1)){

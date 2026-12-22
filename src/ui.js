@@ -115,6 +115,10 @@ function editSources(g,edits){
 }
 function display(g){
  const box=document.createElement('article');out.append(box)
+ if(g.status==='Inconsistent source'){
+  const bad=g.sources.filter(s=>s.range[1]!=null&&s.range[0]>s.range[1]).map(s=>letter(s.id))
+  const warning=document.createElement('p');warning.textContent='Conflicting limits within document '+bad.join(', ');box.append(warning)
+ }
  if(g.rows.some(r=>r.assumption||r.suggested)){
   const hint=document.createElement('p');hint.className='notice warn';hint.textContent=g.rows.find(r=>r.assumption)?.assumption||'Proposed topic. Confirm the interpretation before using these values.';box.append(hint)
  }
@@ -123,7 +127,7 @@ function display(g){
  box.innerHTML='<div class="split"><h3>'+g.key+'</h3><span class="pill '+(empty?'bad':single?'warn':'ok')+'">'+g.status+'</span></div><p>'+(single?'One source · '+rangeText(g.range,unit):unit==='choice'?(empty?'No action satisfies both rules.':'Allowed together · '+rangeText(g.range,unit)):empty?'No '+(time?'whole minute':'whole number')+' satisfies every checked limit.':'Shared '+(time?'minutes':'values')+' · <b>'+rangeText(g.range,unit)+'</b>')+'</p><div class="cols">'+g.rows.slice(0,3).map(evidence).join('')+'</div>'+g.rows.slice(3).map(evidence).join('')
  if(g.endpoints){
   const e=g.endpoints, note=document.createElement('p');note.className='boundary'
-  note.textContent=(e.low>0||!e.lowInclusive?(e.lowInclusive?'From ':'After ')+fmt(e.low,unit)+' · ':'')+(e.high<1440?(e.highInclusive?'By ':'Before ')+fmt(e.high,unit)+' · ':'')+(empty?'No shared whole minute': 'First selectable minute '+fmt(lo,unit))+' · ○ strict   ● inclusive'
+  note.textContent=(e.low>0||!e.lowInclusive?(e.lowInclusive?'From ':'After ')+fmt(e.low,unit)+' · ':'')+(e.high<1440?(e.highInclusive?'By ':'Before ')+fmt(e.high,unit)+' · ':'')+(empty?(e.low<e.high?'Valid instants exist between the bounds, but no whole minute fits.':'No instant fits both limits.'): 'First selectable minute '+fmt(lo,unit))+' · ○ strict   ● inclusive'
   box.querySelector('.split').after(note)
  }
  if(g.isolated){
@@ -265,7 +269,9 @@ function render(data){
   out.innerHTML+='<details class="notice warn"'+(data.reviews.length<8?' open':'')+'><summary>Review excluded clauses · '+data.reviews.length+'</summary>'+[...groups].sort(([a],[b])=>Number(low(a))-Number(low(b))).map(([reason,items])=>'<details><summary>'+items.length+' · '+escapeHTML(reason)+'</summary>'+items.map(evidence).join('')+'</details>').join('')+'</details>'
  }
  if(!matches)out.innerHTML+='<p>Check that both sources describe the same action and include explicit limits and units.</p>'
+ const reviewPanel=out.querySelector('details.notice')
  data.groups.forEach(display)
+ if(reviewPanel)out.append(reviewPanel)
  const down=document.createElement('button');down.className='pill';down.textContent='Export analysis · JSON'
  down.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='ButYouSaid.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  out.append(down);out.focus({preventScroll:true});out.scrollIntoView({block:'start'})

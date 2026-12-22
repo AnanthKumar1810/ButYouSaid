@@ -38,7 +38,7 @@ function normalizeUnits(q){
 function prepare(r){
  const {quote,source,offset,semantic:s,section}=r
  const review=reason=>({quote,source,offset,semantic:s,reason})
- if(r.modality)return {...r,scope:'action '+section}
+ if(r.modality)return {...r,scope:r.scope+' '+section}
  if(quote.length>900)return review('Split this long clause before checking its scope.')
  if(/\b(during normal business|aim|aims|strive|estimate[ds]?|target|try|usually|average|expected|allow up to|approximately|except|excluding|unless|if|when(?! (?:prompting|uploading|submitting)\b)|only if|provided|optional|recommend|debería|salvo|si|excepto|hábiles|sauf|ouvrables|werktage|sofern)\b/i.test(quote+' '+section))return review('Confirm whether this is conditional, advisory or tied to a calendar.')
  if(/\b(?:no more than|not exceed|no less than)\b/i.test(quote)===false && /\b(?:no|not|never|nicht|ne|sin)\b/i.test(quote)&&r.reason)return review('Check the negation.')
@@ -66,7 +66,7 @@ function prepare(r){
  // A limit following a callback governs the reply, even when the object is a submission.
  const callback=/\b(?:hear back from (?:us|me|our team)|get back to (?:you|the customer)|contact you|call you back)\s+within\s+\d+/i.test(t)
  if(callback&&/\b(?:or|resolve|refund|deliver|return|pay)\b/i.test(t))return review('Separate the callback and the other obligation.')
- let parsed=parseClause(t,source,offset,callback?'First response':undefined)
+ let parsed=r.originalUnit&&r.assumption?{...r}:parseClause(t,source,offset,callback?'First response':undefined)
  // A count of groups is distinct from the limit per group.
  const french=t.match(/^(?:\d+\s+)?(?:équipes?|groupes?) de (\d+) (?:personnes|membres|participants) (maximum|minimum)[.!]?$/i)
  if(french)parsed=parseClause('Team size '+french[2]+' '+french[1]+' members',source,offset)

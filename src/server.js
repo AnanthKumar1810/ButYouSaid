@@ -73,6 +73,11 @@ async function hybrid(docs,env){
  if(candidate?.finishReason && candidate.finishReason!=='STOP')throw Error('Incomplete result')
  const ai=JSON.parse(candidate.content.parts.filter(p=>!p.thought).map(p=>p.text).join(''))
  if(!Array.isArray(ai)||ai.length>192||ai.some(a=>!a||!Number.isInteger(a.source)||!docs[a.source]||!Number.isInteger(a.value)||fields.some(k=>typeof a[k]!=='string')))throw Error('Invalid result')
+ const canonical=q=>q.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim()
+ for(const item of ai){
+  const matches=rows.filter(r=>r.source===item.source&&canonical(r.quote)===canonical(item.quote))
+  if(matches.length===1)item.quote=matches[0].quote
+ }
  const checked=rows.map(r=>{
   const hits=ai.filter(a=>a.source===r.source&&a.quote===r.quote)
   if(!hits.length)return r
