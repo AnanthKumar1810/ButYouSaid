@@ -4,6 +4,8 @@
 
 # ButYouSaid
 
+[Browse the original 11 local commits](https://github.com/AnanthKumar1810/ButYouSaid/commits/development-history/) · [Verify the import](history/README.md)
+
 **Can you follow both sets of instructions?**
 
 Compare two or three documents, see the exact words behind a conflict, and test a change before you make it.
