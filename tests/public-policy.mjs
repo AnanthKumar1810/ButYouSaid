@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import {analyze} from '../worker/index.js'
-const cases=JSON.parse(fs.readFileSync(new URL('public-policy.json',import.meta.url)))
+const cases=JSON.parse(fs.readFileSync(new URL(process.argv[2]||'public-policy.json',import.meta.url)))
 for(const {id,quote,expected,unit} of cases){
  const {groups,reviews}=JSON.parse(JSON.stringify(await analyze([quote])))
  const g=groups[0]

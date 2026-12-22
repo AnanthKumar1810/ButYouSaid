@@ -1,62 +1,78 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
 > test
-> node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs && node tests/real.mjs
+> node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs tests/grammar.mjs && node tests/real.mjs && node tests/case-audit.mjs
 
-✔ 01 strict minutes (17.401371ms)
-✔ 02 contradiction and repairs (10.871579ms)
-✔ 03 exact endpoint (1.35572ms)
-✔ 04 open endpoint (2.516367ms)
-✔ 05 overlap (2.59797ms)
-✔ 06 equivalent (0.953182ms)
-✔ 07 payment (2.57812ms)
-✔ 08 response vs resolution (3.428546ms)
-✔ 09 business days (0.537433ms)
-✔ 10 exception (0.565396ms)
-✔ 11 incorrect quote and value (1.756757ms)
-✔ 12 operator reversal (0.71377ms)
-✔ 13 unicode duplicate locations (4.584244ms)
-✔ 14 instruction-like clause (0.439435ms)
-✔ 15 input limits (11.232271ms)
-✔ 18 internally inconsistent (3.811936ms)
-✔ 19 group repairs (0.566206ms)
-✔ 20 no rules (0.135094ms)
-✔ HTTP root, health and compare (2.34069ms)
-✔ scope, priority, units and date mismatch (0.88625ms)
-✔ written amounts (1.670242ms)
-✔ unit and action disambiguation (1.517805ms)
-✔ exhaustive 2500 operator pairs against independent discrete oracle (44.069761ms)
-✔ compound number needs review (0.603864ms)
-✔ multiple topics, exact date, unrelated targets (0.889015ms)
-✔ service preset and team labels (0.723835ms)
-✔ Evidence verifier rejects mismatched unit and scope (0.413475ms)
-✔ Compare source excerpts as different policies (4.175125ms)
-✔ team subgroups are not treated as total team size (0.161024ms)
-✔ natural bounded ranges and negation (3.350708ms)
-✔ convert duration units before solving and respect strict endpoints (0.417612ms)
-✔ payment anchor is not the delivery deadline (0.536211ms)
-✔ two unrelated speaker roles cannot produce a global pass (0.570983ms)
-✔ file units and quota windows remain distinct (0.599306ms)
-✔ component constraints cannot become team minima or shipping maxima (0.252672ms)
-✔ age constraints keep assignment qualifications (0.335748ms)
-✔ amounts per hour are not per IP caps (0.273604ms)
-✔ larger local clauses remain bounded (7.450159ms)
-✔ preserve scoped limits in mixed policies without unsafe cross-source grouping (0.589502ms)
-✔ Strict and inclusive clocks with identical minute samples (18.648358ms)
-✔ Compromise verified against a third restriction (5.527601ms)
-✔ Modal comparison (0.662532ms)
-✔ T02 family and a non-team counterexample (3.302916ms)
-✔ Termination (0.560398ms)
-✔ Gemini mock validates topic, exact operator and exceptions, handles provider failure (26.337238ms)
-✔ Cloud requests cannot silently degrade to local parsing (0.630714ms)
-ℹ tests 46
+✔ 01 strict minutes (17.134477ms)
+✔ 02 contradiction and repairs (3.707816ms)
+✔ 03 exact endpoint (0.689867ms)
+✔ 04 open endpoint (1.579525ms)
+✔ 05 overlap (0.678901ms)
+✔ 06 equivalent (0.47229ms)
+✔ 07 payment (1.066404ms)
+✔ 08 response vs resolution (0.711189ms)
+✔ 09 business days (0.309054ms)
+✔ 10 exception (0.382585ms)
+✔ 11 incorrect quote and value (1.164801ms)
+✔ 12 operator reversal (0.395635ms)
+✔ 13 unicode duplicate locations (2.379067ms)
+✔ 14 instruction-like clause (0.237968ms)
+✔ 15 input limits (8.474063ms)
+✔ 18 internally inconsistent (3.473293ms)
+✔ 19 group repairs (0.665ms)
+✔ 20 no rules (0.147422ms)
+✔ HTTP root, health and compare (2.010824ms)
+✔ scope, priority, units and date mismatch (1.166985ms)
+✔ written amounts (0.415124ms)
+✔ unit and action disambiguation (0.885442ms)
+✔ exhaustive 2500 operator pairs against independent discrete oracle (33.070121ms)
+✔ compound number needs review (0.36559ms)
+✔ multiple topics, exact date, unrelated targets (0.986033ms)
+✔ service preset and team labels (0.700554ms)
+✔ Evidence verifier rejects mismatched unit and scope (0.483347ms)
+✔ Compare source excerpts as different policies (3.919324ms)
+✔ team subgroups are not treated as total team size (0.177957ms)
+✔ natural bounded ranges and negation (3.239761ms)
+✔ convert duration units before solving and respect strict endpoints (0.577078ms)
+✔ payment anchor is not the delivery deadline (0.387773ms)
+✔ two unrelated speaker roles cannot produce a global pass (0.441925ms)
+✔ file units and quota windows remain distinct (0.645601ms)
+✔ component constraints cannot become team minima or shipping maxima (0.255665ms)
+✔ age constraints keep assignment qualifications (0.368434ms)
+✔ amounts per hour are not per IP caps (0.264859ms)
+✔ larger local clauses remain bounded (6.41665ms)
+✔ preserve scoped limits in mixed policies without unsafe cross-source grouping (0.587524ms)
+✔ Notice paraphrase (7.449904ms)
+✔ Different custodians (1.308327ms)
+✔ Different trigger (0.430357ms)
+✔ Modified count (10.955063ms)
+✔ Different units (1.229589ms)
+✔ Same event with seconds (2.974763ms)
+✔ Advisory variant (0.612201ms)
+✔ Required and banned paraphrase (1.38303ms)
+✔ File paraphrase (0.520052ms)
+✔ Different actor (0.881265ms)
+✔ Synonyms (0.803007ms)
+✔ Contradictory time (0.878061ms)
+✔ Changing amounts and reversing document order changes notice outcome (7.494911ms)
+✔ Action pairs with different wording and same polarity (1.018071ms)
+✔ Distinct roles, actions, exceptions, clocks and triggers do not conflict (1.229269ms)
+✔ Alternate group measures preserve numeric ranges (1.019804ms)
+✔ Strict and inclusive clocks with identical minute samples (16.025028ms)
+✔ Compromise verified against a third restriction (4.50911ms)
+✔ Modal comparison (0.902988ms)
+✔ T02 family and a non-team counterexample (2.336514ms)
+✔ Termination (0.825661ms)
+✔ Gemini mock validates topic, exact operator and exceptions, handles provider failure (19.557997ms)
+✔ Cloud requests cannot silently degrade to local parsing (0.473582ms)
+ℹ tests 62
 ℹ suites 0
-ℹ pass 46
+ℹ pass 62
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 280.008332
+ℹ duration_ms 217.702277
 1 Events PASS Local engine Team size [ 1, 4 ]
 2 Events PASS Local engine Team size [ 1, 4 ]
 3 Events PASS Local engine Team size [ 1, 4 ]
@@ -76,3 +92,8 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 17 Shipping PASS Local engine Package weight [ 0, 70 ]
 18 Mail PASS Local engine Email size [ 0, 20 ]
 19 Event PASS Local engine Team size [ 1, 5 ]
+C01 PASS 3 shared decisions 0 model-backed rows
+C02 PASS 2 shared decisions 0 model-backed rows
+C03 PASS 1 shared decisions 0 model-backed rows
+C04 PASS 1 shared decisions 0 model-backed rows
+C05 PASS 2 shared decisions 0 model-backed rows

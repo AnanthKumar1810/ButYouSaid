@@ -13,5 +13,5 @@ test_length (test_semantic.Semantic.test_length) ... ok
 test_math (test_semantic.Semantic.test_math) ... ok
 test_routing (test_semantic.Semantic.test_routing) ... ok
 test_sections (test_semantic.Semantic.test_sections) ... ok
-Ran 11 tests in 9.046s
+Ran 11 tests in 8.797s
 OK

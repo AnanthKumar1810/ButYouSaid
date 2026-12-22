@@ -116,7 +116,10 @@ function unit(t,key){
 }
 // Normalize measurement phrases without dropping the original evidence or qualifiers.
 function collectiveCounts(t){
- return t.replace(/\b(squads?|crews?)\b/g,w=>w.endsWith('s')?'teams':'team')
+ return t.replace(/\b(\d+)\s*\(\1\)/g,'$1')
+  .replace(/\b(minimum|maximum) number of (?=\d)/g,'$1 of ')
+  .replace(/\b(\d+)\s*-\s*(\d+) (registered|eligible|active) (members?|players?|participants?)\b/g,'between $1 and $2 $3 $4')
+  .replace(/\b(squads?|crews?)\b/g,w=>w.endsWith('s')?'teams':'team')
   .replace(/\b(?:head[ -]?count|number of (?:people|members|players|participants)|roster size) (?:per|in (?:each|a)|of (?:each|a)) (team|group)\b/g,'$1 size')
   .replace(/\b(team|group) (?:head[ -]?count|roster size)\b/g,'$1 size')
   .replace(/\b(\d+) (?:people|members|players|participants) (?:per|on each) (team|group)\b/g,'$1 members per $2')
@@ -129,7 +132,11 @@ function actionFrame(text){
  if(!m)return
  const [,actor,modal,verb,object]=m
  if(/\b(?:be|have|do|not|only|never|always|exceed|include|contain|consist|weigh|meet|ensure|ignore|disregard|avoid|fail|refrain|make|need|allow|require|permit|prohibit|stop|prevent)\b/.test(verb))return
- if(/\b(?:not|no|never|or|and|unless|except|if|only|when|where|before|after|within|while|during|without|provided|subject|until|upon|who|that|which|instead|at|per|for|from|by|anyone|each of|either|neither|least|most|more|less|above|below|under|over|ignore|override|disregard)\b/.test(actor+' '+object))return
+ // A positive compound object remains one action. Never distribute
+ // a prohibition over a conjunction or infer equivalence to one component.
+ const positive=!/not|cannot/.test(modal)
+ const target=positive?object.replace(/\bthat (?:covers?|meets?|fits?|contains?)\b/g,'qualifier').replace(/\band\b/g,'plus'):object
+ if(/\b(?:not|no|never|or|and|unless|except|if|only|when|where|before|after|within|while|during|without|provided|subject|until|upon|who|that|which|instead|at|per|for|from|by|anyone|each of|either|neither|least|most|more|less|above|below|under|over|ignore|override|disregard)\b/.test(actor+' '+target))return
  const prohibited=/not|cannot/.test(modal)
  return {key:verb[0].toUpperCase()+verb.slice(1)+' '+object.trim(),scope:'actor '+actor,contextLabel:actor,unit:'choice',modality:prohibited?'prohibited':'required',bounds:[['eq',prohibited?0:1]]}
 }
@@ -137,17 +144,21 @@ function actionFrame(text){
 // Parse a notice period as a quantity relative to an event. Preserve actor,
 // event and direction. Do not equate a cancellation with a non-renewal.
 function noticeFrame(t){
- const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice (prior to|ahead of|before|after|following|in advance of) (.+?)[.!]?$/)
+ t=t.replace(/\b(days?|hours?|weeks?|months?)[’']s? /g,'$1 ')
+ const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice (prior to|ahead of|before|after|following|in advance of|of) (.+?)[.!]?$/)
  if(!match)return
  const [,actor='',quantity,direction,raw]=match
  const amount=quantity.match(new RegExp('^('+opPattern+') (\\d{1,6}) (days?|weeks?|months?|hours?)$'))
  if(!amount||!getOp(amount[1])||amount[1]==='by')return
- const event=raw.replace(/^(?:the |this )/,'').replace(/ (?:of )?(?:this |the )?(?:contract|agreement)$/,'')
+ const parts=raw.split(/ to (?=(?:cancel|renew|terminate|end)\b)/)
+ if(parts.length>2||parts[1]&&!/^(?:cancel|renew|terminate|end)(?: [a-z-]+){0,5}$/.test(parts[1]))return
+ if(/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject|otherwise)\b/.test(raw))return
+ const event=parts[0].replace(/^(?:your|their|our) /,'').replace(/^(?:the |this )/,'').replace(/ (?:of )?(?:this |the )?(?:contract|agreement)$/,'')
  .replace(/^terminating$/,'termination').replace(/^cancell?ing$/,'cancellation').replace(/^renewing$/,'renewal')
  if(!/^[a-z][a-z-]*(?: [a-z-]+){0,2}$/.test(event)||/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject)\b/.test(event))return
  const before=!['after','following'].includes(direction)
  const general=/^(?:(?:either|each|a) party|both parties)?$/.test(actor)
- const scope=[general?'':actor.replace(/^the /,''),before?'':'after event'].filter(Boolean).join(' · ')
+ const scope=[general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
  return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
 }
 function parseClause(quote,source,offset,forced){
@@ -237,6 +248,7 @@ function parseClause(quote,source,offset,forced){
  const allowed={'Team size':['members'],Age:['years'],Attendance:['%'],'File size':['MB','MiB','GB','GiB'],'Book allowance':['books'],'Abstract length':['words'],'Email size':['MB','MiB'],'Email attachments':['MB','MiB'],'Baggage weight':['kg','lb','g'],'Package weight':['kg','lb','g'],'Event history':['days','hours'],'Request rate':['requests/min','requests/hour','requests/day','requests/second'],'Video duration':['minutes','seconds','hours'],'Repository creation':['UTC','IST'],'First response':['seconds','minutes','hours','days','UTC','IST'],Resolution:['seconds','minutes','hours','days','UTC','IST']}
  if(!(allowed[key]||['UTC','IST','hours','minutes','days']).includes(u))return flag('The unit does not match the decision.')
  const context=(t.match(/\b(priority[- ]\d+|p\d+|team [a-z]\b|group [a-z]\b|premium|enterprise|standard|individual|junior|senior|graduate|undergraduate|domestic|international|adult|child|paid tier|free tier|solo|professional|beginner|advanced|student[- ]only)\b/g)||[]).map(x=>x.replace(/priority[- ]/,'p')).sort()
+ if(key==='Team size')context.push(...(t.match(/\b(?:active|registered|eligible|reserve|substitute)(?= (?:members?|players?|participants?)\b)/g)||[]))
  if(key==='Payment')context.push(...(t.match(/\b(?:suppliers?|customers?|vendors?|buyers?|merchants?|clients?)\b/g)||[]).map(x=>x.replace(/s$/, '')))
  if(key==='Package weight'&&/individual (?:parcel|package)/.test(t)&&context.includes('individual'))context.splice(context.indexOf('individual'),1)
  if(/\b(team|group) (red|blue|green|alpha|beta|gamma|delta)\b/.test(t))context.push(t.match(/\b(?:team|group) (red|blue|green|alpha|beta|gamma|delta)\b/)[1])
