@@ -1,0 +1,26 @@
+name: Import verified local Git history
+on:
+  push:
+    branches: [import-local-history]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'AnanthKumar1810/ButYouSaid' && github.ref == 'refs/heads/import-local-history'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: eab43062fd339956c8a23bc76afe401cfc0e4cf5
+          fetch-depth: 0
+      - name: Verify the archive and create the original history branch
+        run: |
+          set -eu
+          echo '313916cc9bb26610fd0aa7217d5d6fdafbbd306afa8e94603676d46464e1d99c  history/ButYouSaid.bundle' | sha256sum -c -
+          git bundle verify history/ButYouSaid.bundle
+          git fetch history/ButYouSaid.bundle refs/heads/main:refs/heads/imported
+          test "$(git rev-parse imported)" = dbfdfeab83df464c2a7993e8b174f18122d83895
+          test "$(git rev-list --count imported)" = 11
+          git diff --exit-code 4db369f6fc992c7117da1aff4365a2502a8e88d8 imported
+          git push origin refs/heads/imported:refs/heads/development-history
