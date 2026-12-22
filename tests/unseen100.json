@@ -1,0 +1,1006 @@
+[
+  {
+    "id": 1,
+    "domain": "travel",
+    "source": "https://www.royalcaribbean.com/faq/questions/international-age-policy",
+    "quote": "Infants sailing on a cruise must be at least 6 months old as of the first day of the cruise and/or CruiseTour.",
+    "expected": null
+  },
+  {
+    "id": 2,
+    "domain": "sport",
+    "source": "https://maagangaadventure.com/bungee-jumping-rishikesh/",
+    "quote": "Yes, participants must be at least 12 years old and weigh between 40 kg and 110 kg.",
+    "expected": null
+  },
+  {
+    "id": 3,
+    "domain": "sport",
+    "source": "https://www.solangvalleysportscenter.com/bungee-jumping-in-manali/",
+    "quote": "Jumpers must be at least 12 years old and weigh between 40 and 120 kg.",
+    "expected": null
+  },
+  {
+    "id": 4,
+    "domain": "sport",
+    "source": "https://www.jumpinheights.com/how-to-prepare-for-the-highest-bungee-jumping-in-india-a-complete-guide/",
+    "quote": "Participants usually must be at least 12 years old.",
+    "expected": null
+  },
+  {
+    "id": 5,
+    "domain": "hospitality",
+    "source": "https://www.sherbengal.com/policy/",
+    "quote": "All guests must be at least 18 years old to eligible to Check-In to Our Hotels without a guardian.",
+    "expected": null
+  },
+  {
+    "id": 6,
+    "domain": "jobs",
+    "source": "https://carpinteriaca.gov/join-our-lifeguard-team/",
+    "quote": "Qualified applicants must be at least 15 years old to be a pool lifeguard and 16 years old to be a beach lifeguard.",
+    "expected": null
+  },
+  {
+    "id": 7,
+    "domain": "jobs",
+    "source": "https://careereducation.rochester.edu/jobs/high-sierra-pools-lifeguard-2/",
+    "quote": "Must be at least 16 years of age (limited positions are available for 15 years old applicants)",
+    "expected": null
+  },
+  {
+    "id": 8,
+    "domain": "jobs",
+    "source": "https://www.redcross.org/take-a-class/lifeguarding",
+    "quote": "Red Cross lifeguarding students must be at least 15 years old by the last day of class and pass a swimming skills test.",
+    "expected": null
+  },
+  {
+    "id": 9,
+    "domain": "financial",
+    "source": "https://www.airtel.in/finance/credit-card/eligibility",
+    "quote": "You must be at least 18 years of age and not older than 70 years at the time of application.",
+    "expected": null
+  },
+  {
+    "id": 10,
+    "domain": "games",
+    "source": "https://cdn.theesports.club/tournament-rules/Valo_Rulebook-bb9d85f5-4d07-40a0-a7d5-244471cea33f.pdf#page=1",
+    "quote": "Teams must consist of 5 players (+1 optional substitute).",
+    "expected": null
+  },
+  {
+    "id": 11,
+    "domain": "innovation",
+    "source": "https://www.teamscode.org/contests/spring-2026/",
+    "quote": "Teams of up to 4 students will spend 3 hours solving interesting algorithmic problems.",
+    "expected": null
+  },
+  {
+    "id": 12,
+    "domain": "engineering",
+    "source": "https://ws.engr.illinois.edu/sitemanager/getfile.asp?id=7005#page=3",
+    "quote": "All teams must have at least one team member present at every mandatory event.",
+    "expected": null
+  },
+  {
+    "id": 13,
+    "domain": "media",
+    "source": "https://thebonnellfoundation.org/scholarships/application/",
+    "quote": "The video must be no longer than 2 minutes and must also answer the above question.",
+    "expected": null
+  },
+  {
+    "id": 14,
+    "domain": "media",
+    "source": "https://spa.asu.edu/marvinandrews/youtube-instructions",
+    "quote": "The video must be no longer than 2 minutes and must be recorded in one continuous take without any cuts or edits.",
+    "expected": null
+  },
+  {
+    "id": 15,
+    "domain": "media",
+    "source": "https://www.bigbenlawyers.com/big-ben-law-scholarship/",
+    "quote": "Video Presentation The video must be no longer than 5 minutes long and no larger than 20 MB in size.",
+    "expected": null
+  },
+  {
+    "id": 16,
+    "domain": "research",
+    "source": "https://spc.cmb.ac.lk/wp-content/uploads/2026/03/AIRS-2026-Abstracts-Guidelines-for-Authors.pdf#page=1",
+    "quote": "The abstract must not exceed 350 words (excluding keywords).",
+    "expected": null
+  },
+  {
+    "id": 17,
+    "domain": "research",
+    "source": "https://e-conference.unair.ac.id/isoph/scheduled/2025/page/gfap",
+    "quote": "The abstract must not exceed 250–300 words and should be typed in Times New Roman, size 12, single-spaced, and justified.",
+    "expected": null
+  },
+  {
+    "id": 18,
+    "domain": "medicine",
+    "source": "https://event.fourwaves.com/hgrs2026/pages/7834d998-e149-4726-9889-ddd15b3b4cfa",
+    "quote": "Abstracts must not exceed 300 words (excluding references, if included).",
+    "expected": null
+  },
+  {
+    "id": 19,
+    "domain": "medicine",
+    "source": "https://enrs.memberclicks.net/assets/docs/2026Conference/2026%20Peer-Reviewed%20Paper%20and%20Poster%20Guidelines%20Only-%20V2.pdf#page=2",
+    "quote": "Abstract Length:** Abstracts must not exceed 2,500 characters, including spaces, (approximately 300 words).",
+    "expected": null
+  },
+  {
+    "id": 20,
+    "domain": "medicine",
+    "source": "https://www.scitechnol.com/peer-review-pdfs/awards-2020-on-nursing-research-and-evidence-based-practice-FHnr.pdf#page=2",
+    "quote": "Abstracts must not exceed 500 words (excluding the title, author affiliation and biography)",
+    "expected": null
+  },
+  {
+    "id": 21,
+    "domain": "education",
+    "source": "https://support.healthicity.com/hc/en-us/articles/8777870329755-Learner-Upload-Module",
+    "quote": "Each Learner Upload module supports up to three files, with a maximum file size of 250 MB per file.",
+    "expected": null
+  },
+  {
+    "id": 22,
+    "domain": "library",
+    "source": "https://www.arsdcollege.ac.in/faq.aspx",
+    "quote": "Programme students may borrow up to 3 books, while Honours students may borrow up to 4 books, subject to library rules.",
+    "expected": null
+  },
+  {
+    "id": 23,
+    "domain": "library",
+    "source": "https://library.iimk.ac.in/faq",
+    "quote": "PG students may borrow up to 15 books for 30 days.",
+    "expected": null
+  },
+  {
+    "id": 24,
+    "domain": "library",
+    "source": "https://ncasp.ac.in/students-area/library",
+    "quote": "Members of the teaching staff may borrow up to 5 books at a time and they have to return it within one month.",
+    "expected": null
+  },
+  {
+    "id": 25,
+    "domain": "sport safety",
+    "source": "https://cjsskatepark.com/?page_id=1757",
+    "quote": "When using the Vert or the Resi Ramp you must wear a helmet and knee pads at all times and there are no exceptions.",
+    "expected": null
+  },
+  {
+    "id": 26,
+    "domain": "sport safety",
+    "source": "https://skateboardgb.org/wp-content/uploads/2024/10/SBGB-National-Championships-Rules-2024.pdf#page=6",
+    "quote": "skateboarders must wear helmets, if applicable, under their own responsibility or of their legal guardian.",
+    "expected": null
+  },
+  {
+    "id": 27,
+    "domain": "sport safety",
+    "source": "https://primedelux.com/pages/skatepark-reception",
+    "quote": "All under 16’s MUST wear a helmet with the chinstrap done up when using the skate park area.",
+    "expected": null
+  },
+  {
+    "id": 28,
+    "domain": "salon",
+    "source": "https://booksolo.co/belleamecosmetics/termsAndConditions",
+    "quote": "If you wish to cancel your appointment, you must give at least 48 hours notice.",
+    "expected": null
+  },
+  {
+    "id": 29,
+    "domain": "salon",
+    "source": "https://n-attc.co.uk/cancellation-policy",
+    "quote": "The customer must give at least 48 hours notice if they wish to cancel or re-arrange an appointment.",
+    "expected": null
+  },
+  {
+    "id": 30,
+    "domain": "privacy",
+    "source": "https://audact.ai/en/legal/sar",
+    "quote": "We will respond within 30 days (extendable by up to 60 days for complex requests, with notice).",
+    "expected": null
+  },
+  {
+    "id": 31,
+    "domain": "ecommerce",
+    "source": "https://www.newu.in/pages/contact-us",
+    "quote": "IF WE AREN'T AVAILABLE, DROP US AN EMAIL AND WE WILL RESPOND WITHIN 24-48 HOURS.",
+    "expected": null
+  },
+  {
+    "id": 32,
+    "domain": "ecommerce",
+    "source": "https://adornachennai.com/pages/faqs-2",
+    "quote": "We will respond within 24 to 48 hours (excluding Saturday, Sunday & Public Holidays)",
+    "expected": null
+  },
+  {
+    "id": 33,
+    "domain": "ecommerce",
+    "source": "https://www.thedrizlostore.com/pages/cancellation-policy",
+    "quote": "We will respond within 1 hour during business hours (9:00 AM - 6:00 PM IST, Monday-Friday)",
+    "expected": null
+  },
+  {
+    "id": 34,
+    "domain": "banking",
+    "source": "https://www.iicbank.com/faqs/",
+    "quote": "We aim to respond within 2 business days.",
+    "expected": null
+  },
+  {
+    "id": 35,
+    "domain": "banking",
+    "source": "https://templio.co.uk/support",
+    "quote": "We aim to respond within one UK working day.",
+    "expected": null
+  },
+  {
+    "id": 36,
+    "domain": "invoices",
+    "source": "https://docs.publicnow.com/viewDoc?filename=63736%5CEXT%5CE75EB8AB14882EB14A4E1A80BC0B0602717BE66D_B60448204F14B762A6313E81449E48487108CF43.PDF#page=147",
+    "quote": "Invoices are raised in line with contractual terms and are usually payable within 4–10 days.",
+    "expected": null
+  },
+  {
+    "id": 37,
+    "domain": "health",
+    "source": "https://www.ynhhs.org/patients-visitors/preparing/masking-policy",
+    "quote": "Inpatients on isolation for a respiratory illness must wear a mask when being transported to another part of the hospital.",
+    "expected": null
+  },
+  {
+    "id": 38,
+    "domain": "resort",
+    "source": "https://www.pontiacnationals.com/golfcartagreement.pdf#page=1",
+    "quote": "All vehicle operators MUST BE at least 16 years old and have a valid state driver's license.",
+    "expected": null
+  },
+  {
+    "id": 39,
+    "domain": "resort",
+    "source": "https://www.firesafe.sc.gov/weekly/Golf-Cart-Safety-II.pdf#page=1",
+    "quote": "The driver must be at least 16 years old with a valid driver’s license.",
+    "expected": null
+  },
+  {
+    "id": 40,
+    "domain": "resort",
+    "source": "https://www.golfcartrentalbocagrande.com/faq",
+    "quote": "The driver must be at least 18 years old and have a valid driver’s license.",
+    "expected": null
+  },
+  {
+    "id": 41,
+    "domain": "sport",
+    "source": "https://udaipurbungee.com/faqs/",
+    "quote": "Participants must be at least 16 years old to participate in the bungee jumping activity.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      16,
+      null
+    ]
+  },
+  {
+    "id": 42,
+    "domain": "sport",
+    "source": "https://hideawaycampresort.com/blog/best-bungee-jumping-price-in-rishikesh/",
+    "quote": "Participants must be at least 12 years old to take part in bungee jumping.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 43,
+    "domain": "hospitality",
+    "source": "https://ae.makemytrip.global/legal/in/eng/user_agreement.html",
+    "quote": "The primary guest must be at least 18 years old to be able to check into the hotel.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 44,
+    "domain": "hospitality",
+    "source": "https://www.firsthotels.com/booking-conditions",
+    "quote": "You must be at least 18 years old to book a room through First Hotels.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 45,
+    "domain": "jobs",
+    "source": "https://www.mass.gov/info-details/pool-waterfront-safety-application",
+    "quote": "All applicants must be at least 16 years old to be considered for employment",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      16,
+      null
+    ]
+  },
+  {
+    "id": 46,
+    "domain": "jobs",
+    "source": "https://www.governmentjobs.com/careers/carpinteriaca/classspecs/1644765",
+    "quote": "Applicants must be at least 15 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      15,
+      null
+    ]
+  },
+  {
+    "id": 47,
+    "domain": "foster",
+    "source": "https://dss.sd.gov/formsandpubs/docs/ADOPFOSTER/Foster_Care_MythsFact.pdf#page=1",
+    "quote": "Foster parents must be at least 21 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      21,
+      null
+    ]
+  },
+  {
+    "id": 48,
+    "domain": "foster",
+    "source": "https://www.nj.gov/njfosteradopt/foster/requirements/",
+    "quote": "Foster parents must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 49,
+    "domain": "foster",
+    "source": "https://www.arrow.org/downloads/members/texas-foster-parent-forms/Minimum_Standards_2010.pdf#page=199",
+    "quote": "All prospective foster parents must be at least 21 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      21,
+      null
+    ]
+  },
+  {
+    "id": 50,
+    "domain": "financial",
+    "source": "https://www.indusind.bank.in/iblogs/credit-card/eligibility-criteria-for-credit-card/",
+    "quote": "Applicants must be at least 18 years old to apply for a credit card.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 51,
+    "domain": "financial",
+    "source": "https://www.rbl.bank.in/blog/banking/credit-card/know-the-eligibility-criteria-applicable-for-a-credit-card",
+    "quote": "You must be at least 18 years old to apply.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 52,
+    "domain": "resort",
+    "source": "https://www.rubberduckyresort.com/wp-content/uploads/2025/02/Golf-Cart-Rental-Terms-of-Agreement-1.pdf#page=1",
+    "quote": "MUST BE AT LEAST 18 YEARS OF AGE TO OPERATE.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 53,
+    "domain": "resort",
+    "source": "https://www.hodosgolfcartrentals.com/pages/faq",
+    "quote": "Drivers must be at least 21 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      21,
+      null
+    ]
+  },
+  {
+    "id": 54,
+    "domain": "games",
+    "source": "https://www.nse.gg/tournaments/pubg-mobile/rules",
+    "quote": "Teams must consist of at least 4 players",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      4,
+      null
+    ]
+  },
+  {
+    "id": 55,
+    "domain": "innovation",
+    "source": "https://hackathon.odoo.com/event/odoo-x-gitam-visakhapatnam-hackathon-27-43/register",
+    "quote": "Teams of up to 4 members are allowed",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 56,
+    "domain": "engineering",
+    "source": "https://www.naia.org/wp-content/uploads/2026/05/25-26-NCA-College-Rules-REGS.pdf#page=21",
+    "quote": "Teams must have at least 7 members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      7,
+      null
+    ]
+  },
+  {
+    "id": 57,
+    "domain": "engineering",
+    "source": "https://www.ift.org/siteassets/ift/1-advance-your-career/docs/student-competitions/dsdc-2026-2027.pdf#page=3",
+    "quote": "Teams must have at least two (2) and no more than five (5) members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": 58,
+    "domain": "engineering",
+    "source": "https://acustic-panda-creator.github.io/TechNova/register.html",
+    "quote": "Teams must have at least 3 and no more than 6 members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      3,
+      6
+    ]
+  },
+  {
+    "id": 59,
+    "domain": "media",
+    "source": "https://college.mayo.edu/media/mccms/content-assets/academics/office-of-nonclinical-education/Video-Submission-Guidelines.pdf#page=1",
+    "quote": "Your video must be no longer than 2 minutes.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": 60,
+    "domain": "media",
+    "source": "https://www.duderanchfoundation.org/wp-content/uploads/2023/05/National_Day_of_the_Cowgirl_Scholarship_2023.pdf#page=3",
+    "quote": "Video must be no longer than 1 minute.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": 61,
+    "domain": "research",
+    "source": "https://graduateconference.aydin.edu.tr/en/abstract-and-full-text-writing-rules/",
+    "quote": "The abstract must not exceed 500 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      500
+    ]
+  },
+  {
+    "id": 62,
+    "domain": "research",
+    "source": "https://www.ama-assn.org/about/awards/ama-research-challenge-how-prepare-abstract",
+    "quote": "The abstract must not exceed 350 words in length.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      350
+    ]
+  },
+  {
+    "id": 63,
+    "domain": "medicine",
+    "source": "https://www.roswellpark.org/sites/default/files/2025-05/nursingresearchday2025_abstractinstructions.pdf#page=1",
+    "quote": "Abstracts must not exceed 400 words, including headings.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      400
+    ]
+  },
+  {
+    "id": 64,
+    "domain": "design",
+    "source": "https://www.blackauteurfilmfestival.com/baff-logo-contest",
+    "quote": "FILE SIZE MUST NOT EXCEED 5MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": 65,
+    "domain": "design",
+    "source": "https://www.contest360.in/2026/08/my-bharat-youth-hostels-logo-competition-2026.html",
+    "quote": "The file size must not exceed 50 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      50
+    ]
+  },
+  {
+    "id": 66,
+    "domain": "design",
+    "source": "https://beep.com.ph/beep-logo-and-guidelines/",
+    "quote": "File size must not exceed a total of 10MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 67,
+    "domain": "education",
+    "source": "https://uc.powerschool-docs.com/en/schoology/latest/course-materials-assignment-students",
+    "quote": "Maximum file size: 512 MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      512
+    ]
+  },
+  {
+    "id": 68,
+    "domain": "education",
+    "source": "https://helpcentre.clicklms.com/article/256-assignments",
+    "quote": "The maximum file size is 200 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      200
+    ]
+  },
+  {
+    "id": 69,
+    "domain": "education",
+    "source": "https://help.allaraglobal.com/how-do-i-add-training-material-to-a-course",
+    "quote": "The maximum file size is 1024 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      1024
+    ]
+  },
+  {
+    "id": 70,
+    "domain": "education",
+    "source": "https://globis-support.zendesk.com/hc/en-us/articles/360000301001-Submitting-and-Managing-Assignments",
+    "quote": "Maximum file size allowed is 100 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      100
+    ]
+  },
+  {
+    "id": 71,
+    "domain": "shipping",
+    "source": "https://oyosweb.co.zw/newnrz/service/parcel-services",
+    "quote": "Each parcel must not weigh more than 125 kg.",
+    "key": "Package weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      125
+    ]
+  },
+  {
+    "id": 72,
+    "domain": "shipping",
+    "source": "https://www.nationalarchives.gov.fk/jdownloads/Mail%20Stamps%20and%20Telecommunications/MAI-GEN-6-3.%20Establishment%20of%20censorship%20of%20mails%20and%20telegrams%20in%20the%20Colony%20-%20part%20II.pdf#page=53",
+    "quote": "The parcel must not weigh more than 10 lb.",
+    "key": "Package weight",
+    "unit": "lb",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 73,
+    "domain": "airline",
+    "source": "https://www.austrian.com/content/dam/aua/documents/terms-conditions/Austrian_ABB_2025-02-18_EN.pdf#page=5",
+    "quote": "The weight of each bag must not exceed 32 kilograms.",
+    "key": "Baggage weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      32
+    ]
+  },
+  {
+    "id": 74,
+    "domain": "airline",
+    "source": "https://corporate.spicejet.com/airtravelbaggagefaq.aspx",
+    "quote": "However, the weight of each bag must not exceed 32 kg as per the airport baggage restriction.",
+    "key": "Baggage weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      32
+    ]
+  },
+  {
+    "id": 75,
+    "domain": "library",
+    "source": "https://www.snmv.ac.in/wp-content/uploads/2026/09/Hand-book-2026-27.pdf#page=36",
+    "quote": "Each student may borrow up to three books at a time.",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 76,
+    "domain": "education",
+    "source": "https://pvkngcchittoor.ac.in/userfiles/file/Attendance%20Policy.pdf#page=2",
+    "quote": "All students shall maintain a minimum attendance of 75% in each course registered.",
+    "key": "Attendance",
+    "unit": "%",
+    "expected": [
+      75,
+      100
+    ]
+  },
+  {
+    "id": 77,
+    "domain": "education",
+    "source": "https://www.coe.jbascollege.edu.in/",
+    "quote": "A student needs to put in minimum attendance of 75% in every course.",
+    "key": "Attendance",
+    "unit": "%",
+    "expected": [
+      75,
+      100
+    ]
+  },
+  {
+    "id": 78,
+    "domain": "software",
+    "source": "https://www.readycloud.com/static/api-doc/v2/02-apireference-v2-00-rate-limiting.html",
+    "quote": "GET requests: up to 30 requests per minute",
+    "key": "Request rate",
+    "unit": "requests/min",
+    "expected": [
+      0,
+      30
+    ],
+    "scope": "get"
+  },
+  {
+    "id": 79,
+    "domain": "sport safety",
+    "source": "https://indiaskate.com/wp-content/uploads/2024/02/10-SKATEBOARDING-RULEBOOK-2022-compressed.pdf#page=6",
+    "quote": "All park athletes, regardless of their age, must wear a helmet during practice and competition.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 80,
+    "domain": "sport safety",
+    "source": "https://www.twp.freehold.nj.us/370/Skate-Park-Rules-Regulations",
+    "quote": "All users must wear safety equipment, including helmets, knee, and elbow pads.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 81,
+    "domain": "policy",
+    "source": "https://www.narayananursingcollege.com/pdf/INDUCTION%20CUM%20ORIENTATION.pdf#page=2",
+    "quote": "Attendance is mandatory.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 82,
+    "domain": "policy",
+    "source": "https://gsc.edu.in/post/notice/notice-feedback-orientation-for-odd-semester-2026",
+    "quote": "Attendance is mandatory for all students.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 83,
+    "domain": "health",
+    "source": "https://www.prayaghospital.in/visiting-hours",
+    "quote": "All visitors must wear a mask at all times within the hospital premises.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 84,
+    "domain": "health",
+    "source": "https://www.hrh.ca/wp-content/uploads/2020/06/Universal-Masking-at-HRH_2020_06.pdf#page=2",
+    "quote": "You must wear your mask at all times while you are in the hospital.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 85,
+    "domain": "housing",
+    "source": "https://rw-media.s3.amazonaws.com/residential-offices/wp-content/blogs.dir/sites/1141/2017/07/24142951/Ray-White-Tenant-Information-Guide-EMAIL-1.pdf#page=10",
+    "quote": "Your Property Manager must give at least 60 days’ written notice to increase the rent.",
+    "key": "notice",
+    "unit": "days",
+    "expected": [
+      60,
+      null
+    ],
+    "scope": "rent"
+  },
+  {
+    "id": 86,
+    "domain": "privacy",
+    "source": "https://getmailer.co/gdpr/request",
+    "quote": "We will respond within 30 days as required by GDPR.",
+    "key": "First response",
+    "unit": "days",
+    "expected": [
+      0,
+      30
+    ]
+  },
+  {
+    "id": 87,
+    "domain": "ecommerce",
+    "source": "https://mumuso.co.in/pages/contact",
+    "quote": "Fill out the form, and our team will respond within 24 hours.",
+    "key": "First response",
+    "unit": "hours",
+    "expected": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": 88,
+    "domain": "ecommerce",
+    "source": "https://surtika.in/contact",
+    "quote": "Email us with your proposal and we will respond within 24 hours.",
+    "key": "First response",
+    "unit": "hours",
+    "expected": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": 89,
+    "domain": "ecommerce",
+    "source": "https://chillish.shopnx.in/contact-us",
+    "quote": "Our team will respond within 24 hours.",
+    "key": "First response",
+    "unit": "hours",
+    "expected": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": 90,
+    "domain": "ecommerce",
+    "source": "https://87store.in/policies/refund-policy",
+    "quote": "We will respond within 24 hours with return instructions.",
+    "key": "First response",
+    "unit": "hours",
+    "expected": [
+      0,
+      24
+    ]
+  },
+  {
+    "id": 91,
+    "domain": "finance",
+    "source": "https://www.cloudtryx.com/blog/cloudtryx-invoice/payment-terms-for-small-business/",
+    "quote": "Payment is due within 15 days of the invoice date.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      15
+    ],
+    "scope": "invoice"
+  },
+  {
+    "id": 92,
+    "domain": "finance",
+    "source": "https://www.tal.sg/tafep/-/media/tal/tafep/resources/tools-and-templates/files/2025/08-service-providers-bookletfadigitalfinal-2.pdf#page=7",
+    "quote": "Payment is due within 30 days of the invoice date.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      30
+    ],
+    "scope": "invoice"
+  },
+  {
+    "id": 93,
+    "domain": "museum",
+    "source": "https://www.mcgill.ca/redpath/visit/museum-guidelines",
+    "quote": "Visitors must not touch any specimens in the exhibit.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 94,
+    "domain": "hiking",
+    "source": "https://corbettparkindia.com/corbettvisitorguideline",
+    "quote": "Wildlife must not be disturbed, teased, chased, or fed under any circumstances.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 95,
+    "domain": "competition",
+    "source": "https://www.nirmit.space/docs/NIRMIT_2026_Marketing_Maverick_Rules.pdf#page=2",
+    "quote": "Use of offensive, discriminatory, or inappropriate content is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 96,
+    "domain": "competition",
+    "source": "https://bharatnavnirmaan.com/beta26-assets/images/BNN_S2_Rule_Book.pdf?v=1797450615#page=9",
+    "quote": "Copying designs, code or models is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 97,
+    "domain": "competition",
+    "source": "https://cdn.lawctopus.com/wp-content/uploads/2025/09/1st-NMIMS-Judgement-Writing-Competition-2025.pdf#page=12",
+    "quote": "Plagiarism (including unattributed paraphrase) is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 98,
+    "domain": "competition",
+    "source": "https://res.pythiangames.org/uploads/TermsandCondition/Essay_Writing_Competition.pdf#page=4",
+    "quote": "Use of offensive language, plagiarism, or AI-generated content is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 99,
+    "domain": "ocean",
+    "source": "https://vfa.vic.gov.au/recreational-fishing/featured/recreational-fishing-guide/fishing-equipment/marine-fishing-equipment/using-equipment-in-marine-waters",
+    "quote": "You must not use a bait pump as a tool to dig with.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 100,
+    "domain": "ocean",
+    "source": "https://portals.iucn.org/library/sites/library/files/documents/NS-037.pdf#page=57",
+    "quote": "fishing must not involve uses of dynamiting or poisoning.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  }
+]

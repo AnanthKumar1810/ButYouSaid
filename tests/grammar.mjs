@@ -123,3 +123,33 @@ test('restrict calendar, payment and quota comparisons',async()=>{
  ['Each user can make up to 80 requests per minute.','Each account can make up to 200 requests per minute.']
  ])assert.equal((await shared([a,b])).length,0)
 })
+test('qualifying phrases stay attached to the entire list',async()=>{
+ const q='Technicians shall not use oils, sprays, or solvents which might damage painted surfaces.'
+ const [g]=await shared([q,q])
+ assert.deepEqual(g.range,[0,0])
+ assert.equal((await shared([q,q.replace('painted','sealed')])).length,0)
+ assert.equal((await shared([q,q.replace('which might damage painted surfaces','unless approved')])).length,0)
+})
+test('common age threshold preserves its complete purpose',async()=>{
+ const q='Applicants must be at least 22 years old to obtain a day or night permit.'
+ const [g]=await shared([q,q.replace('22','26')])
+ assert.deepEqual(g.range,[26,Infinity])
+ assert.equal((await shared([q,q.replace('night','weekend')])).length,0)
+})
+test('notice purposes, combined actors and times stay distinct',async()=>{
+ for(const [q,from,to] of [
+ ['To reschedule an appointment without paying a fee, clients shall send at least 8 hours notice.','reschedule','cancel'],
+ ['Vendors and brokers must give at least 8 hours notice before the scheduled auction closing time to qualify for a rebate.','auction','sale']
+ ]){
+  const [g]=await shared([q,q.replace('8','36')])
+  assert.equal(g.range[0],36)
+  assert.equal((await shared([q,q.replace(from,to)])).length,0)
+ }
+})
+test('do not discard prerequisites or additional actions',async()=>{
+ for(const q of ['Once we receive payment, we will reply within 6 hours.','Drivers must be at least 20 years old without a supervisor.','You can borrow up to 6 books and reserve up to 4 books.','Videos must not exceed 10 minutes and must include captions.']){
+  const r=await analyze([q])
+  assert.equal(r.groups.length,0)
+  assert.equal(r.reviews.length,1)
+ }
+})

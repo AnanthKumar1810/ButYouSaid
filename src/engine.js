@@ -212,6 +212,15 @@ function noticeFrame(t){
  // A repeated number is corroboration only when both renderings agree.
  t=t.replace(/\b(\d+)\s*\((\d+)\)(?= (?:days?|hours?|weeks?|months?)\b)/g,
   (whole,a,b)=>Number(a)===Number(b)?a:whole)
+ // Keep a leading purpose separate from an actual deadline trigger.
+ const goal=t.match(/^(to [a-z-]+(?: [a-z-]+){1,5} without (?:being [a-z-]+|[a-z-]+ing (?:a |an )?[a-z-]+)), ([a-z -]+ (?:must|shall) .+ notice[.!]?)$/)
+ if(goal&&!/\b(?:if|and|or|except|unless|not|only|when)\b/.test(goal[1])){
+  const base=noticeFrame(goal[2])
+  if(base?.key==='Notice period'){
+   const scope=base.scope.replace('event unspecified',goal[1])
+   return {...base,scope,contextLabel:scope,assumption:'This notice applies only to the stated purpose. Confirm the triggering date.'}
+  }
+ }
  const prefix=t.match(/^for ([a-z][a-z -]{0,60}),\s+/)
  const service=prefix?.[1]||''
  if(prefix){
@@ -233,7 +242,7 @@ function noticeFrame(t){
  }
  const implied=/^(?:shall|must) (?:provide|give|send|deliver|issue|submit) /.test(t)
  if(implied)t='unspecified '+t
- const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice(?: (prior to|ahead of|before|after|following|in advance of|of) (.+?))?[.!]?$/)
+ const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+(?: and [a-z-]+)?) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice(?: (prior to|ahead of|before|after|following|in advance of|of) (.+?))?[.!]?$/)
  if(!match)return
  const [,actor='',quantity,direction,raw]=match
  const amount=quantity.match(new RegExp('^('+opPattern+') (\\d{1,6}) (days?|weeks?|months?|hours?)$'))
@@ -245,13 +254,13 @@ function noticeFrame(t){
  }
  const parts=raw.split(/ to (?=(?:cancel|renew|terminate|end|receive|avoid|obtain|qualify)\b)/)
  if(parts.length>2||parts[1]&&!/^(?:cancel|renew|terminate|end|receive|avoid|obtain|qualify)(?: [a-z-]+){0,5}$/.test(parts[1]))return
- if(/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject|otherwise)\b/.test(raw))return
+ if(/\b(and|or|if|unless|except|when|without|during|only|provided|by|with|subject|otherwise)\b/.test(raw)||/\bfor\b/.test(raw)&&!/^qualify for /.test(parts[1]||""))return
  const event=parts[0].replace(/^(?:your|their|our) /,'').replace(/^(?:the |this )/,'').replace(/ (?:of )?(?:this |the )?(?:contract|agreement)$/,'')
  .replace(/^terminating$/,'termination').replace(/^cancell?ing$/,'cancellation').replace(/^renewing$/,'renewal')
- if(!/^[a-z][a-z-]*(?: [a-z-]+){0,2}$/.test(event)||/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject)\b/.test(event))return
+ if(!/^[a-z][a-z-]*(?: [a-z-]+){0,4}$/.test(event)||/\b(and|or|if|unless|except|when|without|during|only|provided|for|by|with|subject)\b/.test(event))return
  const before=!['after','following'].includes(direction)
  const general=/^(?:(?:either|each|a) party|both parties)?$/.test(actor)
- const scope=[service,subject,general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
+ const scope=[service,subject,parts[1]&&event,general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
  return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
 }
 function parseClause(quote,source,offset,forced){
@@ -263,11 +272,26 @@ function parseClause(quote,source,offset,forced){
  }
  const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
  const normalized=normalize(quote)
+ const review=reason=>({quote,source,offset,reason})
+ // Check structure before operator normalization removes modal verbs.
+ if(/^\s*(?:once|upon|as soon as|provided that)\b/i.test(quote)||/\byears? (?:old|of age)\b.*\bwithout\b/.test(normalized))return review('Confirm the prerequisite or exemption before comparing.')
+ if(/\b(?:and|but|or) [a-z-]+ (?:up to|at least|at most|within|no more than) \d+/.test(normalized))return review('Separate the actions and their limits.')
+ // A coordinated object can share one age threshold. Preserve its
+ // full purpose and actor so it cannot match one option in isolation.
+ const eligible=normalized.match(/^([a-z -]{1,40}) (?:must|shall) be (at least|at most|over|under) (\d{1,3}) years? old (to [a-z-]+ (?:a |an |the )?[a-z-]+ or [a-z-]+ [a-z-]+)[.!]?$/)
+ if(eligible&&!/\b(?:or|and|can|may|should|cannot|must|shall)\b/.test(eligible[1])&&!/\b(?:if|unless|not|only|without|except|when|never|ignore|instead|may|must not|before|after)\b/.test(normalized))return limit('Age','years',getOp(eligible[2]),eligible[3],eligible[1]+' · '+eligible[4])
  if(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekdays?)\b/.test(normalized))return {quote,source,offset,reason:'Check the calendar and working days.'}
  if(/\byears? (?:old|of age)\b.*\b(?:and|plus)\b.*\b(?:years?|months?|licen[cs]e|identification|proof)\b/.test(normalized))return {quote,source,offset,reason:'Check age and the additional qualification separately.'}
  if(/\b(?:whenever|wherever|as needed|as applicable|as directed|as indicated|as instructed|as requested|as necessary)\b/.test(normalized))return {source,offset,quote,reason:'Confirm the condition before comparing.'}
  // Repeated modals can introduce another duty with no numeric bound.
- if(/\b(?:must|shall|may|should|is required to|are required to)\b.*?\b(?:and|or|but)\s+(?:must|shall|may|should|is required to|are required to)\b/.test(normalized))return {source,offset,quote,reason:'Separate the obligations and check each requirement.'}
+ if(/\b(?:must|shall|may|should|is required to|are required to)\b.*?\b(?:and|or|but)\s+(?:must|shall|may|should|is required to|are required to)\b/.test(quote.toLowerCase().replace(/\s+/g,' ')))return {source,offset,quote,reason:'Separate the obligations and check each requirement.'}
+ // Retain a restrictive relative clause on a prohibited list. Never
+ // infer the restriction applies independently to individual items.
+ const relative=normalized.match(/^(.+, .+) ((?:that|which) (?:can|could|may|might) [a-z-]+(?: [a-z-]+){0,9})[.!]?$/)
+ if(relative&&!/\b(?:unless|except|when|if|or|and|not|without|only|must|shall|otherwise|provided|until)\b/.test(relative[2])){
+  const ban=compoundBan(relative[1])
+  if(ban)return {...ban,key:ban.key+' '+relative[2],quote,source,offset}
+ }
  const frame=noticeFrame(normalized)||actionFrame(normalized)||compoundBan(normalized)||continuousDuty(normalized)
  if(frame)return {...frame,quote,source,offset,repeatedAmount:/\d+\s*\(\d+\)/.test(normalized)}
  if(/\bnotice\b/.test(normalized)&&!/^termination notice\b/.test(normalized))return {quote,source,offset,reason:'Check the notice period, actor and triggering event.'}
