@@ -193,3 +193,34 @@ test('vary activity, place, notice purpose and quantitative limits',async()=>{
 test('avoid treating additional qualifications as unconditional limits',async()=>{
  for(const q of ['Applicants must be at least 22 years old and a local resident.','Teams need at least 3 male players on the court.','Riders must wear helmets while riding unless exempt.'])assert.equal((await analyze([q])).groups.length,0)
 })
+test('qualified scopes keep distinct limits apart',async()=>{
+ for(const [a,from,to] of [
+  ['The short film must not exceed 13 minutes (including credits).','credits','titles'],
+  ['Maximum file size for uploads via the mobile app is 77 MB.','mobile','desktop'],
+  ['Rate limiting is enforced at 81 requests per hour per account.','account','device'],
+  ['To postpone a booking, members shall give at least 5 days notice before the event.','postpone','cancel'],
+  ['Visitors must wear eye protection during welding.','welding','painting'],
+  ['Attendance is required for both instructors and trainees.','instructors','staff'],
+  ['Members of Arts and Sciences must be at least 24 years old.','Arts','Music']
+ ]){
+  assert.equal((await shared([a,a])).length,1,a)
+  assert.equal((await shared([a,a.replace(from,to)])).length,0,a)
+ }
+})
+test('postposed writing requirement preserves actor and event',async()=>{
+ const [g]=await shared(['Sellers shall give at least 16 days notice in writing before renewal.','Sellers must give at least 9 days written notice before renewal.'])
+ assert.equal(g.range[0],16)
+ assert.match(g.rows[0].contextLabel,/written/)
+})
+test('unrelated numbers and individual qualifications require review',async()=>{
+ for(const text of ['Visitors must be at least 21 years old for climbs above 1500 metres.','Applicants must be at least 15 years old by May of the intake year.','You can borrow up to 6 books and 7 magazines.','Teams must consist of locals and every player must have played at least 3 matches.']){
+  assert.equal((await analyze([text])).groups.length,0,text)
+ }
+})
+test('Physical measurements cannot become age endpoints', async()=>{
+ for(const u of ['pounds','lbs','kg','cm','inches']){
+  const r=await analyze(['Visitors must be at least 12 years old and under 160 '+u+'.'])
+  assert.equal(r.groups.length,0)
+  assert.equal(r.reviews.length,1)
+ }
+})

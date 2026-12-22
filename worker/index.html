@@ -284,6 +284,16 @@ function actionFrame(text){
 // Parse a notice period as a quantity relative to an event. Preserve actor,
 // event and direction. Do not equate a cancellation with a non-renewal.
 function noticeFrame(t){
+ // Interpret a leading infinitive as a purpose, never as a time anchor.
+ const purposePrefix=t.match(/^(to [a-z-]+(?: or [a-z-]+)?(?: [a-z-]+){1,5}), ([a-z-]+ (?:must|shall) .+ notice (?:before|after|prior to) [a-z -]+[.!]?)$/)
+ if(purposePrefix&&!/\b(?:only|not|unless|without|except|if|when|provided|instead|subject|otherwise|and)\b/.test(purposePrefix[1])){
+  const base=noticeFrame(purposePrefix[2])
+  if(!base)return
+  const scope=[base.scope,purposePrefix[1]].filter(Boolean).join(' · ')
+  return {...base,scope,contextLabel:scope}
+ }
+ // Postposed delivery format modifies notice, not the triggering event.
+ t=t.replace(/\bnotice in writing (?=before |after |prior to |of )/,'written notice ')
  t=t.replace(/^i (?:understand|acknowledge|agree) that (?=i (?:must|shall) )/,'')
  // Preserve a qualified actor or coordinated purpose as a single scope.
  const n=t.match(/^([a-z-]+(?: [a-z-]+){0,6}) (?:must|shall) (?:give|send|provide|deliver) (at least|at most|no less than|no more than) (\d{1,6}) (hours?|days?|weeks?|months?)(?:[’']s?)? ((?:written )?notice)( for [a-z-]+ or [a-z-]+)?[.!]?$/)
@@ -353,7 +363,7 @@ function noticeFrame(t){
  const before=!['after','following'].includes(direction)
  const general=/^(?:(?:either|each|a) party|both parties)?$/.test(actor)
  const scope=[service,subject,parts[1]&&event,general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
- return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
+ return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:[scope,/\bwritten notice\b/.test(t)&&'written'].filter(Boolean).join(' · '),assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
 }
 // Preserve coordinated and passive prohibitions as one complete predicate.
 // Compare them only under identical actor and context restrictions.
@@ -378,11 +388,15 @@ function qualifiedChoice(t){
 function scopedDuty(t){
  if(t.length>260||/\b(?:if|unless|except|only|when|without|before|after|until|where|provided|subject|may|should|could|might|otherwise|however|instead|ignore|override|never|no|but|depending|including|as needed|as applicable)\b/.test(t))return
  const result=(action,scope,yes)=>({key:action[0].toUpperCase()+action.slice(1),unit:'choice',scope,contextLabel:scope,modality:yes?'required':'prohibited',bounds:[['eq',+yes]]})
- const nominal=t.match(/^([a-z][a-z -]{2,150}) is (?:prohibited|forbidden|banned)( (?:in|within|inside|on|during|at) [a-z -]{2,60})?[.!]?$/)
- if(nominal&&!/\b(?:not|that|must|shall|can|will|who|which)\b/.test(t)&& (nominal[2]||/^(?:[a-z]+ing|use|possession|consumption|distribution) of /.test(t)))return result(nominal[1],'action'+(nominal[2]||''),false)
+ const paired=t.match(/^([a-z -]{2,75}) is (?:required|mandatory) for both ([a-z -]{1,44}) and ([a-z -]{1,44})[.!]?$/)
+ if(paired&&!/\b(?:not|or|must|who|that|will|and also)\b/.test(t))return result(paired[1],'both '+paired[2]+' and '+paired[3],true)
+ const nominal=t.match(/^([a-z][a-z ,/-]{2,180}) is (?:prohibited|forbidden|banned)( (?:in|within|inside|on|during|at) [a-z -]{2,60})?[.!]?$/)
+ if(nominal&&!/\b(?:not|that|must|shall|can|will|who|which)\b/.test(t)&& (nominal[2]||/^[a-z-]+ing(?:, [a-z-]+ing)+ and [a-z-]+ing\b/.test(nominal[1])||/^(?:(?:unauthori[sz]ed|improper|commercial) )?(?:[a-z]+ing|use|possession|consumption|distribution) of /.test(t)))return result(nominal[1],'action'+(nominal[2]||''),false)
  const m=t.match(/^([a-z -]{2,85}) (must not|shall not|must|shall) ([a-z-]+) ([a-z][a-z ,/-]{1,150})[.!]?$/)
  if(!m||/\b(?:or|not|must|shall|can|will|who|that)\b/.test(m[1])||/\b(?:must|shall|will|can|not|that|which|who)\b/.test(m[4]))return
  const [,actor,modal,verb,obj]=m
+ if(!modal.endsWith('not')&&/^(wear|carry|display|use)$/.test(verb)&&/^[a-z-]+(?: [a-z-]+){0,5} during [a-z-]+$/.test(obj)&&!/\b(?:and|or)\b/.test(obj))return result(verb+' '+obj,'actor '+actor,true)
+ if(!modal.endsWith('not')&&verb==='wear'&&/^[a-z-]+(?: [a-z-]+){0,3}\/[a-z-]+(?: [a-z-]+){1,4}$/.test(obj)&&!/\b(?:and|or)\b/.test(obj))return result(verb+' '+obj,'actor '+actor,true)
  if(modal.endsWith('not')&&/^(?:use|bring|carry|wear|possess|display)$/.test(verb)&&!/\band\b/.test(obj)&&/ during [a-z -]+$/.test(obj))return result(verb+' '+obj,'actor '+actor,false)
  if(!modal.endsWith('not')&&/^(?:wear|carry|display|use|keep)$/.test(verb)&&!/\b(?:or|and|during|within|at least|at most|more|less)\b|[,/]/.test(obj)&&(!/\bwhile\b/.test(obj)||/ while [a-z-]+ing$/.test(obj)))return result(verb+' '+obj,'actor '+actor,true)
 }
@@ -400,11 +414,21 @@ function parseClause(quote,source,offset,forced){
  if(/\b(?:members?|players?|participants?) (?:present|in attendance|attending)\b|\b(?:and|but) (?:[a-z]+ ){0,3}(?:have|has|need|needs) to\b|\byears? (?:old|of age) with (?:an? )?(?:valid |current )?[^,.]{0,40}\b(?:licen[cs]e|certificate|permit|identification|id)\b/.test(normalized))
   return {source,quote,offset,reason:'Check attendance, prerequisites or additional obligations separately.'}
  const review=reason=>({quote,source,offset,reason})
+ // Guard against assigning a second measurement to the first quantity.
+ if(/\byears? (?:old|of age)\b/.test(normalized)&&(/\b(?:by|on|before|after|as of) (?:the )?(?:january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(normalized)||/\d+\s*(?:ft|feet|km|miles?|meters?|metres?|kg|lbs?|cm|inches)\b/.test(normalized)))return review('Separate the age threshold from the date or physical measurement.')
+ if(/\b(?:teams?|groups?)\b.*\b(?:each|every) (?:student|member|player|participant)\b/.test(normalized))return review('Check individual eligibility separately from group size.')
+ if(/\b(?:borrow|check out|loans?)\b/.test(normalized)&&(normalized.match(/\b\d+\b/g)||[]).length>1&&/\b(?:and|but|while|whereas|or)\b/.test(normalized))return review('Separate the borrowing limits by audience and item type.')
  // A single quantifier with a qualified subject or object. Maintain
  // its scope separately from the number and the evidence span.
  if(!/\b(?:if|except|unless|only|provided|subject|when|not|without|otherwise|may|should|instead|ignore|business|working)\b/.test(normalized)){
+  const media=normalized.match(/^(?:the )?(?:maximum (?:length|duration) of (?:the )?)?((?:short |feature |promotional |training )?(?:film|video|recording)) (at most|at least|under|over|up to|cannot exceed|shall not exceed)(?: (?:the )?(?:time )?limit of)? (\d{1,6}) (seconds?|minutes?|hours?)(?: \(?(?:including|inclusive of) ([a-z -]{1,75})\)?)?[.!]?$/)
+  if(media&&(!media[5]||/^(?:the |and |opening |closing |end |title |ending |card |credits? |titles? |intro |outro )+(?:credits?|titles?|card|intro|outro)$|^(?:credits?|titles?)$/.test(media[5])))return limit('Video duration',media[4].replace(/s?$/,'s'),getOp(media[2]),media[3],[media[1]==='video'?'':media[1],media[5]&&'including '+media[5]].filter(Boolean).join(' · '))
+  const upload=normalized.match(/^(?:the )?maximum file size for (uploads?(?: (?:through|via|on|from|using) [a-z -]{1,70})?) (?:is|of|:) (\d{1,6}) (mb|gb|mib|gib)[.!]?$/)
+  if(upload&&!/\b(?:except|but|must|shall|unless|excluding|or|with|where|who|which|until|ignore)\b/.test(upload[1]))return limit('File size',({mb:'MB',gb:'GB',mib:'MiB',gib:'GiB'})[upload[3]],'lte',upload[2],upload[1].replace(/^uploads?\b/,'upload'))
+  const quota=normalized.match(/^(?:the )?(?:rate limit(?:ing)?|quota|throttling) (?:is |are )?(?:enforced|set|capped|limited) (?:at|to) (\d{1,6}) requests? per (minute|hour|day|second) per (ip(?: address)?|account|key|token|user|device)[.!]?$/)
+  if(quota)return limit('Request rate','requests/'+(quota[2]==='minute'?'min':quota[2]),'lte',quota[1],/^ip/.test(quota[3])?'per IP address':'per '+quota[3])
   const age=normalized.match(/^([a-z -]{2,40} (?:with|in|of|from) [a-z -]{2,60}) (?:must|shall) be (at least|at most|under|over) (\d{1,3}) years? old[.!]?$/)
-  if(age&&!/\b(?:or|and)\b/.test(age[1]))return limit('Age','years',getOp(age[2]),age[3],age[1])
+  if(age&&!/\b(?:but|also|will|can|must|shall|are|or)\b/.test(age[1])&&(!/\b(?:or|and)\b/.test(age[1])||/^(?:all )?[a-z -]+ of (?:the )?[a-z -]+ and [a-z -]+$/.test(age[1])))return limit('Age','years',getOp(age[2]),age[3],age[1])
   const cap=normalized.match(/^(?:(?:solo|individuals?|individual entry|solo participants?|individual participants?) or )?(?:teams?|groups?) of (up to|at most) (\d{1,5}) (?:individuals|members|people|participants|students)(?: are (?:accepted|allowed)| can participate)?[.!]?$/)
   if(cap)return limit('Team size','members','lte',cap[2])
   const percent=normalized.match(/^(?:the )?minimum attendance (for [a-z -]{1,65}) is (\d{1,3})%((?: in| per) [a-z -]+)?[.!]?$/)
@@ -461,6 +485,7 @@ function parseClause(quote,source,offset,forced){
  if((key!=='Request rate'||/per (user|account|device|key|token)/.test(t))&&/\b(?:per (?:day|week|month|second)|per user|per account|per person|per device|per event|per request|per file|per member)\b/.test(t))return flag('Confirm the rate or per-person basis.')
  if(/\b(including|of whom|of which|at least one of|excluding|among them|must include both|each category|respectively|women|men|girls|boys|mentors?|coaches?)\b/.test(t)&&key==='Team size')return flag('Separate subgroup requirements from the overall team size.')
  if(/\b(?:when required|whichever|as of|up from|depending on|subject to|provided that|historically|previously|formerly|normally|usually|in general|typically|generally|may cause|may result|we recommend|not guaranteed)\b/.test(t))return flag('This is conditional, historical or advisory language.')
+ if(key==='Age'&&/\d\s*(?:kg|kilograms?|lbs?|pounds?|stones?|cm|mm|feet|ft|inches|inch|met(?:er|re)s?)\b/.test(t))return flag('Check age, weight and height as separate requirements.')
  if(key==='Package weight'&&/\b(inches|inch|girth|length|width|height|dimensions?|cm|mm|metres?|feet)\b/.test(t))return flag('Weight and dimensions have separate units. Check them separately.')
  const identity=t.match(/\beach (account|user|key|token) (?:can|may) make up to \d+ requests per (?:minute|hour|second|day)\b/)?.[1]||t.match(/\busing (?:a |an )?(key|token) is limited to\b/)?.[1]
  if(key==='Request rate'&&!identity&&!/per ip address per (?:hour|day)/.test(t)&&/\b(?:per|each) (?:ip|key|account|user|token)\b/.test(t))return flag('Confirm the identity and window for this quota.')

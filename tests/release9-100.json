@@ -1,0 +1,1032 @@
+[
+  {
+    "id": 1,
+    "domain": "sky sports",
+    "source": "https://www.paraglidingsanfrancisco.com/faq",
+    "quote": "Tandem passengers must be at least 14 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      14,
+      null
+    ]
+  },
+  {
+    "id": 2,
+    "domain": "sky sports",
+    "source": "https://www.paraglidemaui.com/faqs",
+    "quote": "However, you must be at least 14 years old to fly.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      14,
+      null
+    ]
+  },
+  {
+    "id": 3,
+    "domain": "sky sports",
+    "source": "https://venturilanzarote.com/lanzarote-paragliding-children",
+    "quote": "Children must be at least 6 years old to fly tandem with us.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      6,
+      null
+    ]
+  },
+  {
+    "id": 4,
+    "domain": "workplace",
+    "source": "https://www.heatspring.com/courses/forklift-operator-training/faqs",
+    "quote": "You must be at least 18 years old to drive and operate a forklift.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 5,
+    "domain": "workplace",
+    "source": "https://forkliftcertify.com/a-1_forklift_certification_FAQs_for_individuals.cfm",
+    "quote": "You must be at least 18 years old to be certified.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 6,
+    "domain": "fitness",
+    "source": "https://profitgym.nl/en/question/whats-the-minimum-allowed-age-and-are-there-age-requirements/",
+    "quote": "To subscribe independently, you must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 7,
+    "domain": "fitness",
+    "source": "https://mkt.inshapesolutions.com/media/pdf/In-Shape_Rules_Rev_12.11.26.pdf#page=4",
+    "quote": "Members must be at least 12 years of age.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 8,
+    "domain": "fitness",
+    "source": "https://fitnessspa.in/terms-condition/",
+    "quote": "Age Restrictions: Members must be at least 18 years old to join.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 9,
+    "domain": "fitness",
+    "source": "https://numurkah.ymca.org.au/-/media/recreation/lgas/moira/numurkah-aquatic/docs/numurkah-membership-terms-and-conditions-final.pdf#page=4",
+    "quote": "You must be at least 10 years old to become a member of the Health club.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      10,
+      null
+    ]
+  },
+  {
+    "id": 10,
+    "domain": "fitness",
+    "source": "https://www.leisuredomegym.com/terms-and-conditions",
+    "quote": "For safety and security, you must be at least 14 years old to join as a member.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      14,
+      null
+    ]
+  },
+  {
+    "id": 11,
+    "domain": "fitness",
+    "source": "https://www.bodyzonegym.in/",
+    "quote": "Members must be at least 16 years old to join independently.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      16,
+      null
+    ]
+  },
+  {
+    "id": 12,
+    "domain": "outdoors",
+    "source": "https://cactusjackstrailrides.com/faq/",
+    "quote": "Trail riders must be at least 13 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      13,
+      null
+    ]
+  },
+  {
+    "id": 13,
+    "domain": "outdoors",
+    "source": "https://www.ponylandsandiego.com/riding-faqs.html",
+    "quote": "Trail riders must be at least 6 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      6,
+      null
+    ]
+  },
+  {
+    "id": 14,
+    "domain": "property",
+    "source": "https://www.happyvacationshawaii.com/guests/guest-faq/",
+    "quote": "The primary renter (the person making the reservation and who will be responsible for the lease agreement) must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 15,
+    "domain": "cruise employment",
+    "source": "https://aida.de/careers/en/working-on-board",
+    "quote": "To work on board the AIDA fleet, you must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 16,
+    "domain": "horseback riding",
+    "source": "https://koliequestrian.com/horseback-riding-guidelines/",
+    "quote": "Minimum Age: All riders must be at least 7 years old (strict insurance requirement).",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      7,
+      null
+    ]
+  },
+  {
+    "id": 17,
+    "domain": "horseback riding",
+    "source": "https://www.osagehillsequestriancenter.com/faq/",
+    "quote": "Children must be at least 3 years old to take riding lessons.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      3,
+      null
+    ]
+  },
+  {
+    "id": 18,
+    "domain": "horseback riding",
+    "source": "https://trueheartequine.com/before-you-arrive",
+    "quote": "Trail riders must be at least 5 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      5,
+      null
+    ]
+  },
+  {
+    "id": 19,
+    "domain": "sky sports",
+    "source": "https://paragliding-interlaken.ch/en/summer/air-activities/paragliding/",
+    "quote": "All participants must be at least 6 years old (and meet the 30 kg minimum).",
+    "expected": null
+  },
+  {
+    "id": 20,
+    "domain": "sky sports",
+    "source": "https://www.capeparagliding.co.za/is-tandem-paragliding-safe-cape-town/",
+    "quote": "To fly, you must be at least 14 years old and weigh between 20 kg and 120 kg.",
+    "expected": null
+  },
+  {
+    "id": 21,
+    "domain": "fitness",
+    "source": "https://help.fitnesssf.com/is-there-an-age-requirement-to-join-or-try-the-gym",
+    "quote": "You must be at least 18 years old to join or 14 years old with the consent of a parent/guardian.",
+    "expected": null
+  },
+  {
+    "id": 22,
+    "domain": "outdoors",
+    "source": "https://www.ojaivalleytrailridingcompany.com/policies--faqs.html",
+    "quote": "All Riders MUST be at least 6 years old AND 47 inches tall.",
+    "expected": null
+  },
+  {
+    "id": 23,
+    "domain": "outdoors",
+    "source": "https://www.brazosbluffsranch.com/horseback/guided-ride",
+    "quote": "Riders must be at least 10 years old for the Sunset Ride and at least 8 years old for the Brazos Bluffs Trail Ride.",
+    "expected": null
+  },
+  {
+    "id": 24,
+    "domain": "outdoors",
+    "source": "https://www.moabadventurecenter.com/moab-horseback-riding",
+    "quote": "Riders must be at least 10 years old and under 220 pounds.",
+    "expected": null
+  },
+  {
+    "id": 25,
+    "domain": "outdoors",
+    "source": "https://finavistafarm.weebly.com/faq.html",
+    "quote": "For the trails riders must be at least 10 years old or have 6 months riding experience.",
+    "expected": null
+  },
+  {
+    "id": 26,
+    "domain": "cruise employment",
+    "source": "https://careers.royalcaribbeangroup.com/faq/basic-requirements/",
+    "quote": "You must be at least 18 years old (21 years old for beverage serving positions), fluent in English, and hold a valid passport.",
+    "expected": null
+  },
+  {
+    "id": 27,
+    "domain": "electronics",
+    "source": "https://www.microtask.in/policy/working-policy",
+    "quote": "Eligibility: Users must be at least 18 years old or have reached the age of majority in their jurisdiction.",
+    "expected": null
+  },
+  {
+    "id": 28,
+    "domain": "electronics",
+    "source": "https://appmaster.io/legal/terms",
+    "quote": "You must be at least 13 years old (and have your parent's permission if you are under 18) to use AppMaster.",
+    "expected": null
+  },
+  {
+    "id": 29,
+    "domain": "rowing",
+    "source": "https://www.thesloths.com/events/176824",
+    "quote": "All teams must consist of a minimum of 16 paddlers to a maximum of 20 and may include up to 4 reserves.",
+    "expected": null
+  },
+  {
+    "id": 30,
+    "domain": "medicine",
+    "source": "https://www.escardio.org/events/congresses/esc-congress/call-for-science/abstracts/rules/",
+    "quote": "The abstract text must not exceed 3,000 characters, including spaces, corresponding to a maximum of 35 lines.",
+    "expected": null
+  },
+  {
+    "id": 31,
+    "domain": "publishing",
+    "source": "https://service.whitewall.com/hc/en-us/articles/4411222671249-06-Uploading-the-PDF-files",
+    "quote": "Please note the maximum file size of 250 MB for the cover and 1.5 GB for the content pages.",
+    "expected": null
+  },
+  {
+    "id": 32,
+    "domain": "housing",
+    "source": "https://www.lambeth.gov.uk/community-safety-anti-social-behaviour/anti-social-behaviour-lambeth/our-response-times",
+    "quote": "We aim to respond to these cases within five working days.",
+    "expected": null
+  },
+  {
+    "id": 33,
+    "domain": "housing",
+    "source": "https://www.eastherts.gov.uk/about-east-herts-0/customer-charter",
+    "quote": "We aim to respond to service requests within 5 working days.",
+    "expected": null
+  },
+  {
+    "id": 34,
+    "domain": "housing",
+    "source": "https://www.kingston.gov.uk/sites/default/files/downloads/Housing_Compensation_Policy__2_.pdf#page=8",
+    "quote": "We aim to respond to you within 15 working days.",
+    "expected": null
+  },
+  {
+    "id": 35,
+    "domain": "housing",
+    "source": "https://www.southwark.gov.uk/housing/homeowners/leaseholders/extend-your-lease",
+    "quote": "We aim to respond within 20 working days, but there may be a slight delay.",
+    "expected": null
+  },
+  {
+    "id": 36,
+    "domain": "admissions",
+    "source": "https://pathway2career.com/terms-of-service/",
+    "quote": "We will respond within 5 business days.",
+    "expected": null
+  },
+  {
+    "id": 37,
+    "domain": "admissions",
+    "source": "https://www.delta.edu/contact-us.html",
+    "quote": "Please send us your information and we will respond within 1–2 business days.",
+    "expected": null
+  },
+  {
+    "id": 38,
+    "domain": "admissions",
+    "source": "https://gipsinternational.com/contact",
+    "quote": "Complete the form below and our team will respond within 24 hours on business days.",
+    "expected": null
+  },
+  {
+    "id": 39,
+    "domain": "admissions",
+    "source": "https://www.ambps.com/admissions/process",
+    "quote": "We will respond within 2-3 working days.",
+    "expected": null
+  },
+  {
+    "id": 40,
+    "domain": "admissions",
+    "source": "https://mysorepublicschool.com/admissions.html",
+    "quote": "Send us your query and we will respond within one working day.",
+    "expected": null
+  },
+  {
+    "id": 41,
+    "domain": "rentals",
+    "source": "https://m.myadvo.in/blog/send-legal-notice-to-vacate-premise-by-tenant/",
+    "quote": "A tenant must give at least 21 days' written notice to end the tenancy unless the landlord agrees to a shorter time.",
+    "expected": null
+  },
+  {
+    "id": 42,
+    "domain": "billing",
+    "source": "https://www.invoicesimple.com/blog/how-to-state-invoice-payment-terms-example/",
+    "quote": "Net 30 means payment is due within 30 calendar days of the invoice date, unless the agreement specifies another starting point.",
+    "expected": null
+  },
+  {
+    "id": 43,
+    "domain": "shipping",
+    "source": "https://sellercentral.amazon.in/gp/help/external/G200141510",
+    "quote": "Boxes must not exceed the standard weight limit of 30 kg, unless they contain one single oversized item that exceeds 30 kg.",
+    "expected": null
+  },
+  {
+    "id": 44,
+    "domain": "shipping",
+    "source": "https://www.pitneybowes.com/content/dam/support/product-documentation/connect-plus/en-uk/sendpro-p-series-shipping-op-guide-en-uk.pdf#page=16",
+    "quote": "For UK deliveries, a parcel must not exceed either of the following specifications: 1.5m length and 3m length and girth combined, or 28 KG.",
+    "expected": null
+  },
+  {
+    "id": 45,
+    "domain": "insurance",
+    "source": "https://www.zurichkotak.com/docs/default-source/footer-docs/grievance-redressal-policy053ab1d8ab7a60adacbfff0000d284de.pdf#page=3",
+    "quote": "KGI shall send a written acknowledgement to a complainant within 3 working days of the receipt of the grievance.",
+    "expected": null
+  },
+  {
+    "id": 46,
+    "domain": "insurance",
+    "source": "https://policynation.com/grievance-redressal",
+    "quote": "The grievance will be formally acknowledged within 2 working days of its receipt.",
+    "expected": null
+  },
+  {
+    "id": 47,
+    "domain": "insurance",
+    "source": "https://content.sbigeneral.in/uploads/0782a5d4c6f54362823c9322be2fecdb.pdf#page=12",
+    "quote": "A Complainant will be acknowledged within 3 working days.",
+    "expected": null
+  },
+  {
+    "id": 48,
+    "domain": "grants",
+    "source": "https://spbsrfproceedings.com/index.php/spbsrf/about/submissions",
+    "quote": "Abstract length: The abstract must not exceed 500 words, excluding the title, author details, keywords, and other declarations.",
+    "expected": null
+  },
+  {
+    "id": 49,
+    "domain": "grants",
+    "source": "https://www.morgan.edu/office-of-undergraduate-research/events-and-presentations/spring-into-research-week-v/abstract-submission-instructions-spring-into-research/sample-abstract",
+    "quote": "Abstracts must not exceed 250 words, excluding title, authors, and institutions.",
+    "expected": null
+  },
+  {
+    "id": 50,
+    "domain": "horseback riding",
+    "source": "https://www.wilstem.com/horseback-riding",
+    "quote": "Guests must be at least 7 years old, be a minimum of 50\" tall, and weigh between 70-250 lbs.",
+    "expected": null
+  },
+  {
+    "id": 51,
+    "domain": "swimming",
+    "source": "https://www.cortlandcountyny.gov/DocumentCenter/View/620/Lifeguard-#page=1",
+    "quote": "Must be at least 16 years old (15 years old if a supervisory Lifeguard is present).",
+    "expected": null
+  },
+  {
+    "id": 52,
+    "domain": "cinema",
+    "source": "https://lviffest.com/rules-of-submission/",
+    "quote": "Music videos must not exceed 10 minutes, and the submitted web series episode must not exceed 40 minutes.",
+    "expected": null
+  },
+  {
+    "id": 53,
+    "domain": "coding",
+    "source": "https://codeforces.com/blog/entry/153131",
+    "quote": "Teams of up to 4 members will have 3 hours to solve ~12 problems.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 54,
+    "domain": "coding",
+    "source": "https://yuktiviat.in/YUKTI%202026%20BOOKLET%20.pdf#page=17",
+    "quote": "may compete individually or in teams of up to 2 members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": 55,
+    "domain": "rowing",
+    "source": "https://www.bedford.gov.uk/RF26.pdf/download?inline=#page=6",
+    "quote": "Teams must consist of a minimum of 11 and a maximum of 15 crew members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      11,
+      15
+    ]
+  },
+  {
+    "id": 56,
+    "domain": "rowing",
+    "source": "https://hkcdba.org/wp-content/uploads/2024/06/2024-IDBR_Team-Managers-meeting-20240611.pdf#page=59",
+    "quote": "🔶 Teams must consist of at least 8 and not more than 9 paddlers of either gender.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      8,
+      9
+    ]
+  },
+  {
+    "id": 57,
+    "domain": "chess",
+    "source": "https://franklin2017.s3.amazonaws.com/4/ckeditor/South%20Fla%202025-2026%20GP%20Flyer%5B11%5D_z1K5hbclJN.pdf#page=1",
+    "quote": "TEAMS MUST CONSIST OF AT LEAST 3 PLAYERS (TOP 4 SCORES COUNT).",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      3,
+      null
+    ]
+  },
+  {
+    "id": 58,
+    "domain": "chess",
+    "source": "https://www.cairncommunitygames.ie/events/chess",
+    "quote": "Teams must consist of 5 players, numbered 1 to 5 in strength order.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      5,
+      5
+    ]
+  },
+  {
+    "id": 59,
+    "domain": "anthropology",
+    "source": "https://hrcak.srce.hr/upute/obrazac_clanak_en_Journal_of_Bioanthropology.pdf#page=1",
+    "quote": "The Abstract must not exceed 250 words and should not contain references or abbreviations.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 60,
+    "domain": "anthropology",
+    "source": "https://nerp.lsmuni.lt/instructions-to-authors/",
+    "quote": "A structured abstract must not exceed 250 words and should describe the new and important aspects of the article.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 61,
+    "domain": "anthropology",
+    "source": "https://www.prehistoire.org/offres/file_inline_src/515/515_pj_190522_095811.pdf#page=13",
+    "quote": "For general reviews and updates, the abstract must not exceed 250 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 62,
+    "domain": "psychology",
+    "source": "https://psychosisaustralia.com.au/wp-content/uploads/2024/10/Abstract-Guidelines.pdf#page=1",
+    "quote": "Lightning Presentations: Abstract must not exceed 300 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      300
+    ]
+  },
+  {
+    "id": 63,
+    "domain": "grants",
+    "source": "https://med.pdn.ac.lk/PeMSARC2022/Guidelines%20on%20abstract%20submission%20new.pdf#page=5",
+    "quote": "The body of the abstract MUST NOT exceed 250 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 64,
+    "domain": "grants",
+    "source": "https://professional.diabetes.org/sites/default/files/media/jdfwh_applicationinstructions_7-24.pdf#page=13",
+    "quote": "The scientific abstract must not exceed 250 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 65,
+    "domain": "grants",
+    "source": "https://www.samrc.ac.za/sites/default/files/attachments/2025-02/24th_HFSP_Awardees_Meeting-SUBMISSION_GUIDELINES.pdf#page=2",
+    "quote": "Abstract length: The abstract must not exceed 450 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      450
+    ]
+  },
+  {
+    "id": 66,
+    "domain": "theatre",
+    "source": "https://www.valenciaendanza.com/en/event/endanza-2027-audition-video-16/register",
+    "quote": "The video must be no longer than 15 minutes and must be sent in MP4 format via WeTransfer.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      15
+    ]
+  },
+  {
+    "id": 67,
+    "domain": "theatre",
+    "source": "https://itf.schooltheatre.org/college_auditions.cfm",
+    "quote": "The video must be no longer than two (2) minutes in total.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": 68,
+    "domain": "film contest",
+    "source": "https://www.parklanefilmfest.com/venue",
+    "quote": "Your film must not exceed 8 minutes in length including the credits.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      8
+    ]
+  },
+  {
+    "id": 69,
+    "domain": "education",
+    "source": "https://braininstitute.ca/programs-opportunities/nerve-program/obi-nerve-program-application",
+    "quote": "The video must not exceed one minute.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": 70,
+    "domain": "education",
+    "source": "https://nrcs.org/wp-content/uploads/2022/12/Application-Guideline_Englishi.pdf#page=6",
+    "quote": "Video must not exceed 2 minutes length.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": 71,
+    "domain": "education",
+    "source": "https://film.smartygrants.com.au/audiblefilmvic20/258460/download.pdf#page=10",
+    "quote": "Your video must not exceed 3 minutes.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 72,
+    "domain": "cinema",
+    "source": "https://ottcinemaaward.com/rules-regulations",
+    "quote": "Documentary Films: Must not exceed 40 minutes in duration.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      40
+    ]
+  },
+  {
+    "id": 73,
+    "domain": "cinema",
+    "source": "https://cdn.festival-cannes.com/media/uploads/2024/11/reglement_courts-metrages_2025_en.pdf#page=1",
+    "quote": "the duration of films must not exceed 15 minutes, including credits.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      15
+    ]
+  },
+  {
+    "id": 74,
+    "domain": "cinema",
+    "source": "https://www.annauniv.edu/pdf/Ignita24_Brochure.pdf#page=14",
+    "quote": "Films must not exceed 8 minutes, including credits.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      8
+    ]
+  },
+  {
+    "id": 75,
+    "domain": "education",
+    "source": "https://www.datocms-assets.com/115063/1702429822-sample-full-application-snow-fellowship-2023.pdf#page=5",
+    "quote": "Your video must not exceed 120 seconds in length.",
+    "key": "Video duration",
+    "unit": "seconds",
+    "expected": [
+      0,
+      120
+    ]
+  },
+  {
+    "id": 76,
+    "domain": "insurance",
+    "source": "https://assignmentcenter.uspto.gov/assets/documents/upload_documents_info.pdf#page=1",
+    "quote": "Single file size must not exceed 10MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 77,
+    "domain": "publishing",
+    "source": "https://www.unicornbooks.in/contact/submit_manuscript.phtml",
+    "quote": "Maximum file size: 8 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      8
+    ]
+  },
+  {
+    "id": 78,
+    "domain": "publishing",
+    "source": "https://sagebookpublishing.com/submissions-form/",
+    "quote": "Maximum file size: 516MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      516
+    ]
+  },
+  {
+    "id": 79,
+    "domain": "publishing",
+    "source": "https://fraternityquestpublishers.com/submit-manuscript/",
+    "quote": "Maximum file size is 10MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 80,
+    "domain": "publishing",
+    "source": "https://www.editorialteseo.com/en/pre-publication-form-teseo/",
+    "quote": "Maximum file size: 25MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      25
+    ]
+  },
+  {
+    "id": 81,
+    "domain": "publishing",
+    "source": "https://publisio.com/call-for-papers/",
+    "quote": "Maximum file size: 50 MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      50
+    ]
+  },
+  {
+    "id": 82,
+    "domain": "ice hockey",
+    "source": "https://ihnsw.com.au/wp-content/uploads/2024/04/2024-Handbook-V2-14-3-2024.pdf#page=19",
+    "quote": "All Players must wear, as a minimum, a visor as a facial protection.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 83,
+    "domain": "laboratory",
+    "source": "https://www.chemistry.msu.edu/safety/teaching-laboratory-safety/safety-goggles.aspx",
+    "quote": "You must wear approved safety goggles at all times in the lab.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 84,
+    "domain": "laboratory",
+    "source": "https://www.ehs.ufl.edu/departments/research-safety-services/lab-safety/hazard-mitigation/ppe/",
+    "quote": "Yes, all personnel entering a lab must wear eye protection.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 85,
+    "domain": "laboratory",
+    "source": "https://amsec.wwu.edu/files/2020-08/AMSEC%20LabSafetyTrainingv4.pdf#page=32",
+    "quote": "Visitors must wear appropriate eye protection as well.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 86,
+    "domain": "orientation",
+    "source": "https://www.cdgi.edu.in/pdf/rulebook.pdf#page=24",
+    "quote": "It is mandatory for all staff members, both new and old to attend the Orientation Program",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 87,
+    "domain": "climbing",
+    "source": "https://scl.cornell.edu/sub/coe/lindseth-climbing-center/rock-climbing-resources/top-rope-overview",
+    "quote": "The climber and belayer must wear a harness designed specifically for rock climbing.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 88,
+    "domain": "climbing",
+    "source": "https://climbingiitk.github.io/comp2025.html",
+    "quote": "Climbers must wear the given safety harness.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 89,
+    "domain": "campus",
+    "source": "https://pcacs.ac.in/wp-content/uploads/2021/06/Student-Handbook.pdf#page=23",
+    "quote": "Smoking is prohibited inside any building operated by the PCACS (including corridors, foyers, toilets and entrances etc).",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 90,
+    "domain": "campus",
+    "source": "https://www.csudh.edu/breathe-freely/faqs/",
+    "quote": "The use, sale, distribution, or advertising of tobacco products is prohibited on the campus.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 91,
+    "domain": "exams",
+    "source": "https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/exam-policies/calculator-policy?SFMC_cid=EM1265032-",
+    "quote": "Students must not use calculator memories to take test materials out of the room.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 92,
+    "domain": "exams",
+    "source": "https://stmarys.ac/wp-content/uploads/2026/04/Candidate-Exam-Handbook.pdf#page=7",
+    "quote": "You must not use correcting pens, fluid or tape, erasable pens, blotting paper.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 93,
+    "domain": "exams",
+    "source": "https://help.cambridgeinternational.org/hc/en-gb/articles/115004303689-What-can-students-use-in-the-examination-room",
+    "quote": "Students must not use any form of correcting medium, including fluid, correcting pens and correcting tape.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 94,
+    "domain": "trails",
+    "source": "https://appalachiantrail.org/experience/hike-the-trail/essential-skills/camping-shelters/camping-regulations/",
+    "quote": "Sleeping with food or hanging in shelters is prohibited on NPS APPA land.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 95,
+    "domain": "trails",
+    "source": "https://spitiwildlifedivision.in/mountain-manners/",
+    "quote": "Flash photography near animals, nests, dens is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 96,
+    "domain": "trails",
+    "source": "https://www.bonbeno.com/guides/camping-with-your-dog-india/",
+    "quote": "Commercial use of firewood is prohibited outright for hotels and other business establishments.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 97,
+    "domain": "education",
+    "source": "https://www.drttit.edu.in/Images/Academic/Exam-section/2022-Scheme-Regulations.pdf#page=21",
+    "quote": "However, a student shall obtain a minimum attendance of 85% in each of the courses registered.",
+    "key": "Attendance",
+    "unit": "%",
+    "expected": [
+      85,
+      100
+    ]
+  },
+  {
+    "id": 98,
+    "domain": "orientation",
+    "source": "https://www.simmcpgdm.org/student-life/rules-regulations-1.html",
+    "quote": "90 % attendance is mandatory.",
+    "key": "Attendance",
+    "unit": "%",
+    "expected": [
+      90,
+      100
+    ]
+  },
+  {
+    "id": 99,
+    "domain": "billing",
+    "source": "https://www.finflowtrack.com/blog/invoice-payment-terms",
+    "quote": "Payment is due within 15 calendar days of the invoice date.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      15
+    ]
+  },
+  {
+    "id": 100,
+    "domain": "shipping",
+    "source": "https://londoncargo.co.uk/the-parcel-guidance/",
+    "quote": "Each box must not exceed 30 kg.",
+    "key": "Package weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      30
+    ]
+  }
+]
