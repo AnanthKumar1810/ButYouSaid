@@ -1,0 +1,101 @@
+1 extracted Age [15,null] 
+2 extracted Age [10,null] volunteer
+3 extracted Age [12,null] volunteer warehouse
+4 missed  [] The decision is unclear or outside the supported categories.
+5 extracted Age [21,null] traveller
+6 extracted Age [21,null] traveller
+7 extracted Age [19,null] traveller
+8 extracted Age [18,null] volunteer
+9 extracted Age [19,null] 
+10 extracted Team size [3,5] 
+11 missed  [] Resolve alternatives or relative dates first.
+12 missed  [] Resolve alternatives or relative dates first.
+13 missed  [] Specify a supported unit for this limit.
+14 missed  [] Resolve alternatives or relative dates first.
+15 extracted Team size [1,3] 
+16 extracted Abstract length [0,200] 
+17 extracted Abstract length [0,400] 
+18 extracted Abstract length [0,400] 
+19 extracted Video duration [0,60] 
+20 extracted Video duration [0,60] 
+21 extracted Video duration [0,1] 
+22 extracted File size [0,5] 
+23 extracted File size [0,4] 
+24 extracted File size [0,5] 
+25 missed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+26 extracted Book allowance [0,3] students
+27 extracted Book allowance [0,5] students
+28 missed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+29 reviewed  [] Resolve alternatives or relative dates first.
+30 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+31 reviewed  [] Use an explicit inclusive range.
+32 incorrect Age [18,null] traveller
+33 incorrect Age [18,null] 
+34 reviewed  [] Check age and the additional qualification separately.
+35 incorrect Age [21,null] volunteer
+36 incorrect Age [18,null] 
+37 reviewed  [] Separate subgroup requirements from the overall team size.
+38 reviewed  [] Separate subgroup requirements from the overall team size.
+39 incorrect Team size [4,null] 
+40 reviewed  [] Check attendance, prerequisites or additional obligations separately.
+41 reviewed  [] Resolve alternatives or relative dates first.
+42 reviewed  [] A conditional action or exception changes this limit.
+43 reviewed  [] Review the negation before comparing.
+44 reviewed  [] Separate the obligations and check each requirement.
+45 reviewed  [] Use whole numbers and explicit bounds.
+46 reviewed  [] The decision is unclear or outside the supported categories.
+47 reviewed  [] Confirm the condition, exception or time basis.
+48 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+49 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+50 reviewed  [] Separate the obligations and check each requirement.
+51 reviewed  [] Separate the actions and their limits.
+52 reviewed  [] Confirm the prerequisite or exemption before comparing.
+53 reviewed  [] Confirm the condition, exception or time basis.
+54 reviewed  [] This is conditional, historical or advisory language.
+55 reviewed  [] Confirm the condition, exception or time basis.
+56 reviewed  [] Confirm the prerequisite or exemption before comparing.
+57 reviewed  [] Confirm the condition, exception or time basis.
+58 reviewed  [] Confirm the condition, exception or time basis.
+59 reviewed  [] Confirm the condition, exception or time basis.
+60 reviewed  [] Confirm the condition, exception or time basis.
+61 reviewed  [] Confirm the condition, exception or time basis.
+62 reviewed  [] Check whether this is guidance rather than a binding limit.
+63 reviewed  [] Confirm the condition, exception or time basis.
+64 reviewed  [] Check the notice period, actor and triggering event.
+65 reviewed  [] This is conditional, historical or advisory language.
+66 reviewed  [] Separate the obligations and check each requirement.
+67 reviewed  [] The decision is unclear or outside the supported categories.
+68 reviewed  [] Confirm the condition, exception or time basis.
+69 reviewed  [] The decision is unclear or outside the supported categories.
+70 reviewed  [] The decision is unclear or outside the supported categories.
+71 reviewed  [] Confirm the rate or per-person basis.
+72 reviewed  [] The decision is unclear or outside the supported categories.
+73 extracted First response [0,7] 
+74 extracted First response [0,24] 
+75 missed  [] Resolve alternatives or relative dates first.
+76 extracted Payment [0,10] invoice date
+77 missed  [] Check the notice period, actor and triggering event.
+78 missed  [] Check the notice period, actor and triggering event.
+79 missed  [] Check the notice period, actor and triggering event.
+80 missed  [] The decision is unclear or outside the supported categories.
+81 extracted Wear a helmet [1,1] actor each rider · at all times while riding during the race
+82 missed  [] The decision is unclear or outside the supported categories.
+83 extracted Wear clean clothing to prevent contaminations [1,1] actor all personnel
+84 missed  [] The decision is unclear or outside the supported categories.
+85 missed  [] The decision is unclear or outside the supported categories.
+86 missed  [] The decision is unclear or outside the supported categories.
+87 extracted Smoking, eating, drinking or sleeping in the library [0,0] action
+88 missed  [] The decision is unclear or outside the supported categories.
+89 extracted Smoking, eating, or drinking inside the library [0,0] action
+90 extracted Misuse of the internet or unauthorized access [0,0] action
+91 extracted Damaging the books, defacing the pages of library book in ink or pencil [0,0] action
+92 missed  [] The decision is unclear or outside the supported categories.
+93 extracted Feeding wildlife [0,0] action
+94 missed  [] The decision is unclear or outside the supported categories.
+95 missed  [] The decision is unclear or outside the supported categories.
+96 extracted Unauthorized use of this material [0,0] action
+97 missed  [] The decision is unclear or outside the supported categories.
+98 extracted Share their password with other people or disclose it to anyone else, inside or outside of etch [0,0] actor staff
+99 extracted Share their passwords with anyone, including colleagues, supervisors, or it support staff [0,0] actor employees
+100 missed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+{ extracted: 34, missed: 22, reviewed: 39, incorrect: 5 }

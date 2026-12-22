@@ -131,6 +131,10 @@ function classify(t){
 const wordNums='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
 function normalize(t){
  return t.toLowerCase().trim()
+ .replace(/\bkilograms?\b/g,'kg')
+ .replace(/\b(?:must|shall) not weigh more than\b/g,'weigh at most')
+ .replace(/\bmaximum (file size|weight|duration|length)(?: (?:allowed|permitted))?\s*(?:is|:|of)\s*(?=\d)/g,'$1 at most ')
+ .replace(/\bmust not exceed a total of (?=\d)/g,'at most ')
  .replace(/\b(\d+)\.0+(?=\s*(?:mb|gb|mib|gib|kg)\b)/g,'$1')
  .replace(/\b(?:total )?size of (?:an? |the )?(email|message)\b/g,'$1 size')
  .replace(/\bminimum attendance of (?=\d+%)/g,'attendance at least ')
@@ -310,6 +314,15 @@ function noticeFrame(t){
    return {...base,scope,contextLabel:scope,assumption:'Both purposes are evaluated together.'}
   }
  }
+ // Keep the actor and the purpose of an advance notice. No event date is inferred.
+ const intended=t.match(/^([a-z-]+(?: [a-z-]+){0,3}) (?:must|shall) (?:give|send|provide|deliver|issue|submit) ((?:at least|at most|no less than|no more than) \d{1,6} (?:days?|weeks?|months?|hours?)) ((?:written )?notice) to ([a-z-]+(?: [a-z-]+){1,5})[.!]?$/)
+ if(intended&&!/\b(?:and|or|unless|when|if|only|except|not|without|subject|otherwise|before|after|with|provided|should|may|by)\b/.test(t)){
+  const base=noticeFrame('they must give '+intended[2]+' '+intended[3])
+  if(base){
+   const scope=[service,intended[1],intended[3],'to '+intended[4]].filter(Boolean).join(' · ')
+   return {...base,scope,contextLabel:scope,assumption:'Confirm the intended action or recipient and the triggering date.'}
+  }
+ }
  const implied=/^(?:shall|must) (?:provide|give|send|deliver|issue|submit) /.test(t)
  if(implied)t='unspecified '+t
  const match=t.match(/^(?:((?:the |a |an |either |each |both )?[a-z-]+(?: and [a-z-]+)?) (?:shall|must|will|is required to|are required to) (?:provide|give|send|deliver|issue|submit) )?(.+?) (?:of )?(?:prior |advance )?(?:written )?notice(?: (prior to|ahead of|before|after|following|in advance of|of) (.+?))?[.!]?$/)
@@ -333,15 +346,37 @@ function noticeFrame(t){
  const scope=[service,subject,parts[1]&&event,general?'':actor.replace(/^the /,''),direction==='of'?'notice of event':before?'':'after event',parts[1]].filter(Boolean).join(' · ')
  return {key:event[0].toUpperCase()+event.slice(1)+' notice',unit:amount[3].replace(/s?$/,'s'),bounds:[[getOp(amount[1]),+amount[2]]],scope,contextLabel:scope,assumption:'Compare notice periods only for the same parties and event. Check delivery and writing requirements.'}
 }
+// Preserve coordinated and passive prohibitions as one complete predicate.
+// Compare them only under identical actor and context restrictions.
+function qualifiedChoice(t){
+ if(t.length>300||/\b(?:unless|if|except|excluding|when|where|until|provided|only|subject|otherwise|however|without|before|after|ignore|disregard|override|never|should|may|might|optional|recommended|as needed|as applicable)\b/.test(t))return
+ const choice=(action,scope,required=false)=>({
+  key:action[0].toUpperCase()+action.slice(1),scope,contextLabel:scope,
+  modality:required?'required':'prohibited',unit:'choice',bounds:[['eq',+required]]
+ })
+ const nominal=t.match(/^([a-z][a-z, -]{1,140}(?: \(including [a-z -]{1,60}\))?) is (?:strictly )?(?:prohibited|forbidden|banned)[.!]?$/)
+ if(nominal&&/(?:, | or | \(including )/.test(nominal[1])&&!/\b(?:not|no|but|and|must|shall|during|for|by|with|at|within|while|to|that)\b/.test(nominal[1]))return choice(nominal[1],'action')
+ const passive=t.match(/^([a-z -]{1,50}) (?:must|shall) not be ([a-z -]+(?:, [a-z -]+)*,? or [a-z -]+?)( under any circumstances)?[.!]?$/)
+ if(passive&&!/\b(?:and|but|no|during|while|for|by|to|with|that)\b/.test(t)&&passive[2].split(/,? or |, /).every(v=>/^[a-z-]+(?:ed|en)$/.test(v)))return choice('Be '+passive[2],'subject '+passive[1]+(passive[3]||''))
+ const duty=t.match(/^([a-z -]{1,55})(, regardless of [a-z -]{1,40},)? (?:must|shall) ([a-z -]{2,70}?) (during [a-z-]+ and [a-z-]+|at all times (?:within|inside|outside|while) [a-z -]+)[.!]?$/)
+ if(duty&&!/\b(?:or|but|not|no|that|who|must be|shall be|under|above|including|depending)\b/.test(t)){
+  const base=actionFrame(duty[1]+' must '+duty[3])
+  if(base?.modality==='required')return choice(duty[3],base.scope+(duty[2]||'')+' · '+duty[4],true)
+ }
+}
 function parseClause(quote,source,offset,forced){
- const modal=quote.match(/^(?:a |the )?(?:using )?([a-z][a-z -]{1,63}?) is (?:strictly )?(required|mandatory|prohibited|forbidden|optional|permitted|allowed)( for all entries)?[.!]?$/i)
- if(modal&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
-  const raw=modal[1].trim().toLowerCase(),name=raw.replace(/^working live demo link$/,'live demo link'),modality=modal[2].toLowerCase()
+ const qualified=qualifiedChoice(quote.toLowerCase().trim())
+ if(qualified)return {...qualified,source,quote,offset}
+ const modal=quote.match(/^(?:a |the )?(?:using )?([a-z][a-z -]{1,63}?) is (?:strictly )?(required|mandatory|prohibited|forbidden|optional|permitted|allowed)( for all [a-z-]+(?: [a-z-]+){0,2})?[.!]?$/i)
+ if(modal&&!/\b(?:except|unless|if|but|when|without|only|and|or|until|not|during)\b/i.test(modal[3]||'')&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
+  const raw=modal[1].trim().toLowerCase(),name=raw.replace(/^working live demo link$/,'live demo link'),modality=({mandatory:'required',forbidden:'prohibited'})[modal[2].toLowerCase()]||modal[2].toLowerCase()
   const bounds=[['eq',/required|mandatory/.test(modality)?1:0]]
-  return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action'+(modal[3]||'').toLowerCase(),unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds,assumption:name!==raw?'Both clauses are compared for link presence. The working-link requirement still applies.':''}
+  return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action'+(modal[3]||'').toLowerCase(),contextLabel:modal[3]?.trim(),unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds,assumption:name!==raw?'Both clauses are compared for link presence. The working-link requirement still applies.':''}
  }
  const limit=(key,unit,op,n,scope='',assumption='')=>({source,quote,offset,key,unit,scope,contextLabel:scope,bounds:[[op,+n]],assumption})
  const normalized=normalize(quote)
+ if(/\b(?:members?|players?|participants?) (?:present|in attendance|attending)\b|\b(?:and|but) (?:[a-z]+ ){0,3}(?:have|has|need|needs) to\b|\byears? (?:old|of age) with (?:an? )?(?:valid |current )?[^,.]{0,40}\b(?:licen[cs]e|certificate|permit|identification|id)\b/.test(normalized))
+  return {source,quote,offset,reason:'Check attendance, prerequisites or additional obligations separately.'}
  const review=reason=>({quote,source,offset,reason})
  // Check structure before operator normalization removes modal verbs.
  if(/^\s*(?:once|upon|as soon as|provided that)\b/i.test(quote)||/\byears? (?:old|of age)\b.*\bwithout\b/.test(normalized))return review('Confirm the prerequisite or exemption before comparing.')
@@ -478,6 +513,8 @@ function parseClause(quote,source,offset,forced){
  if(key==='Request rate'&&/per ip address/.test(t))context.push('per IP address')
  const dates=t.match(/\b(?:\d{4}-\d\d-\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}(?:,? \d{4})?|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: \d{4})?)\b/g)||[]
  if(clock(u)&&/\b\d{1,2}\/\d{1,2}|\b\d{1,2}-\d{1,2}\b(?!-\d)/.test(t.replace(/\d{4}-\d\d-\d\d/g,'')))return flag('Use the same explicit date format for each clock rule.')
+ if(key==='File size'&&/\b(?:combined|total|aggregate)\b/.test(quote.toLowerCase()))context.push('total')
+ if(key==='Request rate')context.push(...(t.match(/\b(?:get|put|patch|post|delete|head|options)(?= requests?\b)/g)||[]))
  if(key==='Request rate'&&identity)context.push('per '+identity)
  if(key==='Age'&&/^for [a-z -]+, /.test(t))context.push(t.split(',')[0])
  if(key==='Payment'&&/\b(?:invoice date|date of (?:the )?invoice)\b/.test(t))context.push('invoice date')

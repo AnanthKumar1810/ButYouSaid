@@ -153,3 +153,34 @@ test('do not discard prerequisites or additional actions',async()=>{
   assert.equal(r.reviews.length,1)
  }
 })
+test('scoped prohibitions and mandatory duties remain atomic',async()=>{
+ for(const text of ['Distributing games, media or photos is forbidden.', 'Records must not be altered, deleted, or copied under any circumstances.', 'Disclosure (including unpublished work) is prohibited.']){
+  const [g]=await shared([text,text])
+  assert.deepEqual(g.range,[0,0])
+  assert.equal((await shared([text,text.slice(0,-1)+' unless authorised.'])).length,0)
+ }
+ for(const q of ['Workers must wear boots during repairs and inspections.','Staff must display badges at all times within the building.','Training is mandatory for all employees.']){
+  const [g]=await shared([q,q])
+  assert.deepEqual(g.range,[1,1])
+  assert.equal((await shared([q,q.replace(/repairs|building|employees/,'visitors')])).length,0)
+ }
+})
+test('preserve API method, notice purpose and quantity scope',async()=>{
+ for(const [a,b] of [
+ ['POST requests: up to 45 requests per minute','GET requests: up to 45 requests per minute'],
+ ['The service provider shall send at least 9 days written notice to change the tariff.','The service provider shall send at least 9 days written notice to change the schedule.'],
+ ['Maximum file size permitted is 78 MB.','File size must not exceed a total of 78 MB.']
+ ]){
+  for(const q of [a,b])assert.equal((await shared([q,q])).length,1)
+  assert.equal((await shared([a,b])).length,0)
+ }
+ for(const n of [3,17,54]){
+  const [g]=await shared(['Packages shall not weigh more than '+n+' kilograms.', 'A package must not exceed '+(n+1)+' kg.'])
+  assert.deepEqual(g.range,[0,n])
+ }
+})
+test('attendance, licenses and separate deadlines stay unresolved',async()=>{
+ for(const q of ['Teams must have at least two players present for roll call.','Applicants must be at least 25 years old with a valid work permit.','You may borrow up to six books and you have to return them within ten days.','Attendance is mandatory for all except guests.']){
+  assert.equal((await analyze([q])).groups.length,0)
+ }
+})
