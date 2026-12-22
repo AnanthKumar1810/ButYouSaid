@@ -1,4 +1,6 @@
 # ButYouSaid
+
+[Verify the 11 original local commits](history/README.md) · [Download Git bundle](history/ButYouSaid.bundle)
  
 See [the release audit](RELEASE-10.md) for the latest results. CASE-STUDIES.md and AUDIT.md document earlier builds. On Windows use Test-Gemini.cmd for a private key prompt.
 
