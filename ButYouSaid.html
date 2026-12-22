@@ -1,0 +1,716 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ButYouSaid · Compare instructions</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box} :root{--ink:#241e3b;--muted:#68647c;--purple:#6741d7;--edge:#dfdce9;--green:#13705c;--red:#ac354c}
+body{margin:0;background:linear-gradient(180deg,#f4f1ff,#faf9fe 550px);min-height:100vh;color:var(--ink);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#ffffffed;border-bottom:1px solid var(--edge)}
+nav,main{width:min(1080px,91%);margin:auto}
+nav,.brand,.tools,.hero,.samples,#examples,.actions,.note,footer,.top,.bottom,.split,.checks,.trackhead,.inputbar{display:flex;align-items:center;gap:12px}
+nav,.hero,.actions,footer,.top,.bottom,.split,.trackhead{justify-content:space-between}
+nav{height:74px}.brand{color:inherit;text-decoration:none;font-weight:800;font-size:23px;letter-spacing:-1.1px;gap:9px}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:10px;transition:.15s}
+button:hover{background:#f0edff;color:var(--purple)}button:disabled{opacity:.54;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ac96f7;outline-offset:2px}
+.tools button:last-child{border-color:var(--edge)}i{display:inline-flex;flex-shrink:0}.hero{padding:38px 0 32px}.art{width:29%;margin-right:2%}
+.eyebrow{font-size:11px;letter-spacing:1.85px;color:var(--purple);font-weight:750;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.eyebrow span{width:23px;height:2px;background:currentColor}
+h1{font-size:clamp(40px,5.2vw,68px);line-height:1.05;letter-spacing:-.055em;margin:13px 0 14px;font-weight:720}
+em{font-family:Georgia,serif;font-weight:400;color:var(--purple);letter-spacing:-.05em}
+p{margin:8px 0}.hero p{color:var(--muted);font-size:17px;max-width:620px}
+.samples{margin:10px 0 19px;gap:16px;flex-wrap:wrap}.samples strong{font-size:13px}#examples{gap:8px;flex-wrap:wrap}
+#examples button,.pill{background:#fff;border:1px solid var(--edge);border-radius:40px;padding:7px 14px;font-size:13px}
+#examples button.active,#examples button:hover{color:#5630c5;border-color:#c0aff9;background:#eee9ff}
+#editors,.cols{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:18px}
+.card,article,dialog{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 5px 14px #2c155706,0 2px 3px #2c155703;min-width:0}
+.card:focus-within{border-color:#ad96ef}.top,.bottom{padding:14px 19px}.top{border-bottom:1px solid #eeecf4}.top label,.doc{display:flex;align-items:center;gap:10px;font-weight:680}
+.badge{display:inline-grid;place-items:center;color:#5938b7;background:#ece5ff;font-size:14px;font-weight:700;width:30px;height:30px;border-radius:8px;flex-shrink:0}
+.c1{background:#d6f5e9;color:#12674e}.c2{background:#fff0c8;color:#8b5815}
+.top button,.bottom button{font-size:13px;color:var(--muted);padding:5px 6px}.bottom{color:var(--muted);font-size:12px;padding-block:10px}
+textarea{resize:vertical;display:block;width:100%;padding:21px;border:0;background:transparent;line-height:1.75;font-size:16px;height:177px;min-height:115px}
+textarea:focus-visible{outline:0}textarea::placeholder{color:#87839b}
+.actions{margin-top:20px;flex-wrap:wrap}#add{color:#574689;padding-left:2px}
+.primary{background:var(--purple);color:white;padding:14px 23px;gap:16px;font-size:15px;box-shadow:0 4px 10px #512acb25;border-radius:12px}.primary:hover{color:white;background:#5030b6}
+.note,footer,small,.muted{color:var(--muted);font-size:13px}.note{gap:6px;margin:14px 0 0;justify-content:flex-end}.note i{transform:scale(.85)}
+footer{margin:48px 0 0;padding:20px 0 30px;border-top:1px solid var(--edge);font-size:12px}footer span:first-child{font-weight:700}
+dialog{max-width:min(540px,93%);padding:26px;color:inherit}dialog::backdrop{background:#241e3b66}#close{float:right}
+#results{margin-top:34px;outline:none;scroll-margin:20px}h2,h3{line-height:1.2;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:30px}h3{font-size:22px}
+article{padding:24px;margin:16px 0;overflow-wrap:anywhere}.pill{display:inline-flex;font-weight:650}.ok{color:var(--green);background:#e1f8ef}.bad{color:var(--red);background:#fff0f2}.warn{color:#774913;background:#fff5da}.notice{padding:14px;border-radius:12px;margin:14px 0}
+.split,.checks,.inputbar{flex-wrap:wrap}.checks{gap:7px}.checks button,.inputbar button{font-size:13px;padding:7px 11px;border-color:var(--edge);background:white}
+blockquote{margin:10px 0;border-left:3px solid #ccbef6;padding-left:12px}mark{background:#f1ecff;color:inherit}
+.sim{background:#f8f7fd;padding:18px;border:1px solid #ebe8f5;border-radius:14px;margin:18px 0}
+.track{height:9px;border-radius:6px;position:relative;background:#e6e3ee;margin:8px 0 15px}
+.track span{position:absolute;background:#a38ae9;height:100%;border-radius:5px;min-width:2px}.track .t1{background:#60c4a4}.track .t2{background:#e4b548}
+.track b{position:absolute;top:-4px;bottom:-4px;background:#251f3b;width:2px}
+input[type=range]{width:100%;accent-color:var(--purple);margin:10px 0;cursor:pointer}
+.inputbar{margin-top:10px}.inputbar input{padding:7px 9px;border:1px solid #c8c1de;border-radius:7px;width:132px;background:white}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}.evidence{margin:15px 0;padding:15px;border:1px solid var(--edge);border-radius:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.art{display:none}.hero{padding:29px 0 18px}.hero p{font-size:15px}#editors,.cols{grid-auto-flow:row;grid-template-columns:1fr;gap:12px}.samples{gap:8px}.brand{font-size:18px;gap:5px}.brand svg{width:29px}.tools{gap:0}.tools button,#examples button{font-size:12px;padding:6px 8px;gap:4px}.tools button i{display:none}#examples{gap:5px}.top{padding:10px 13px}.bottom{padding:6px 12px}textarea{height:120px;padding:12px 15px;line-height:1.5}.primary{width:100%}.actions{gap:6px;margin-top:10px}.note{align-items:flex-start}article{padding:15px}.sim{padding:10px}.trackhead{font-size:13px}nav{height:60px}footer{flex-wrap:wrap}.checks button{max-width:100%}}
+.note{flex-wrap:wrap}#provider{color:#5538af}#provider input{accent-color:var(--purple)}.trackhead small{overflow-wrap:anywhere} @media(max-width:420px){.brand{font-size:17px}.tools button{font-size:11px;padding:5px}.note{justify-content:flex-start}.primary{padding-inline:10px}}
+.track .pin{box-sizing:border-box;position:absolute;height:12px;width:12px;top:-2px;transform:translateX(-50%);border-radius:50%;border:2px solid #41316b;background:#41316b;z-index:1}.track .open{background:white}.track b{z-index:2}.boundary{color:#514090;font-size:14px}.track em{position:absolute;top:-6px;border-top:2px dashed #5c497e}.preview .track span{animation:grow .32s ease-out;transform-origin:left}.preview{outline:2px solid #2b9673}@keyframes grow{from{transform:scaleX(.5)}}@media(prefers-reduced-motion:reduce){.preview .track span{animation:none}}
+.locate{font-size:12px;color:#5736b5;padding:5px 0}.evidence,.notice,.split h3{overflow-wrap:anywhere;min-width:0}.notice button{max-width:100%;white-space:normal}.notice details{margin:10px 0}
+.checks input,.checks select{font:inherit;border:1px solid #c8c2df;background:white;border-radius:7px;padding:5px;max-width:105px}
+</style></head>
+<body><header><nav><a href="/" class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#6848da" d="M3 5h23q5 0 5 5v13q0 5-5 5H13l-9 7V28Q0 28 0 23V10q0-5 3-5"/><path fill="#b5f4d9" stroke="#292043" stroke-width="1.5" d="M15 15h19q4 0 4 4v10q0 4-4 4v5l-7-5H15q-4 0-4-4V19q0-4 4-4Z"/><path d="M18 22h4v5m5-5h4v5" stroke="#292043" stroke-width="2.8" fill="none"/></svg>ButYouSaid</a><div class="tools"><button id="help"><i data-icon="help"></i>How it works</button><button id="reset"><i data-icon="undo"></i>Reset</button></div></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow"><span></span> Document comparison</div><h1>Do the rules <em>agree?</em></h1><p>Compare instructions side by side, spot conflicts and test what works for both.</p></div>
+<svg class="art" viewBox="0 0 330 160" aria-hidden="true">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle r="1.2" cx="5" cy="5" fill="#cfc6f4"/></pattern></defs>
+<rect x="8" y="14" width="310" height="135" fill="url(#grid)"/>
+<path d="M15 108C-4 61 148 90 248 99S334 47 290 45" stroke="#9281d6" stroke-dasharray="5 5" fill="none" stroke-width="1.6"/>
+<g transform="translate(65 30) rotate(-13 46 52)" stroke="#493983" stroke-width="1.8">
+<rect width="91" height="110" x="-4" y="4" rx="9" fill="#9982ea"/><rect width="91" height="110" rx="9" fill="#e9e2ff"/><path d="M16 20h25M16 37h59M16 67h50M16 79h60M16 91h32" stroke-linecap="round" stroke-width="3"/><rect x="14" y="45" width="62" height="13" rx="2" fill="#b59cff" stroke="none"/><path d="M16 51h54"/></g>
+<g transform="translate(168 21) rotate(11 46 52)" stroke="#30284b" stroke-width="1.8">
+<rect width="91" height="110" x="4" y="4" rx="9" fill="#85d3bb"/><rect width="91" height="110" rx="9" fill="#f7fffc"/><path d="M16 20h25M16 37h59M16 67h50M16 79h60M16 91h32" stroke-linecap="round" stroke-width="3"/><rect x="14" y="45" width="62" height="13" rx="2" fill="#88ecc5" stroke="none"/><path d="M16 51h54"/></g>
+<circle cx="161" cy="84" r="25" fill="#6948d6" stroke="#322752" stroke-width="2"/><path d="M148 79h25l-7-7m7 17h-25l7 7" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M42 19l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM282 104l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#ffdb83" stroke="#473475" stroke-width="1.5"/></svg>
+</section>
+<section id="workspace"><div class="samples"><strong>Try an example</strong><div id="examples"></div></div>
+<div id="editors"></div><div class="actions"><button id="add"><i data-icon="plus"></i>Add document</button><button class="primary" id="compare">Compare instructions <i data-icon="arrow"></i></button></div>
+<div class="note"><i data-icon="lock"></i><span id="privacy">On device · Your text stays in this browser.</span><label id="provider" hidden><input id="semantic" type="checkbox"> Use local MiniLM</label></div></section>
+<div id="message" role="status"></div><section id="results" hidden tabindex="-1"></section>
+<footer><span>ButYouSaid</span><span>Check the source wording before acting on a result.</span></footer></main>
+<dialog id="guide"><button id="close">Close ×</button><h2>How it works</h2><p><b>1. Paste comparable clauses.</b> Use one sentence per limit and include the actor, action, unit and boundary. You can import plain text or Markdown. Use the same actor and context across documents. Only paste non-sensitive material.</p><p><b>2. Check the evidence.</b> A small on-device text classifier groups supported English instructions. A parser checks numbers and comparison language. Start the Python app for local multilingual topic matching, PDF text and English OCR. A cosine score measures topic similarity. It is not a probability. Review the match and the original wording. No external inference service is used.</p><p><b>3. Try a value.</b> The solver intersects whole-number ranges. Move the slider to see each result. Times use whole minutes on the same day in IST or UTC. “Between” includes both ends.</p><p><b>Scope.</b> Try team sizes, age, response deadlines, payments, file sizes, attendance and clock times. Use the same units and unambiguous conditions. Review unclear, unrelated or omitted clauses yourself. Results cover recognized checks only.</p></dialog>
+<script>const {offlineCheck,solvePreview}=(()=>{
+// Fit a small nearest-centroid text classifier to in-domain paraphrases.
+// Only classify the action. Never infer a boundary from model confidence.
+const corpus = {
+ 'Team size':'team members students|group size in participants|members per team|teams contain people|team of students|group must have participants|team size players|team entrants|people per group',
+ 'Repository creation':'repo created|create github repository|repository creation|start new repo|repository must be created',
+ 'Submission':'submit entry|submission deadline|submit project|submissions close|project submitted|entries due',
+ 'First response':'first reply support tickets|first response ticket|respond to complaint|reply ticket|customer response time|initial response',
+ 'Resolution':'resolve complaints|final resolution ticket|resolution time|resolve tickets|resolve complaints tickets resolution|resolve complaint|ticket resolved',
+ 'Delivery':'deliver project|delivery deadline|product delivered|complete delivery',
+ 'Payment':'invoice payable|payment due|pay invoice|invoices paid|payment terms',
+ 'Age':'age years|years old|aged|applicants age',
+ 'Video duration':'demo video length|video duration|recording length|video last',
+ 'Attendance':'attendance percentage|attendance required|class attendance',
+ 'Request rate':'api requests per minute|request rate limit',
+ 'File size':'maximum file size|upload file size|files size',
+ 'Registration':'registration deadline|register by|registration closes|registration opens'
+}
+const tokens=t=>[...new Set((t.toLowerCase().match(/[a-z]+/g)||[]).map(w=>w.replace(/s$/,'')).filter(w=>w.length>2&&!/^(the|and|are|per|have|with|must|each|new|time|for|within|contain|deadline|size|length)$/.test(w)))]
+const vectors=Object.entries(corpus).map(([key,s])=>{
+ const v=Object.create(null)
+ for(const p of s.split('|'))for(const w of tokens(p))v[w]=(v[w]||0)+1
+ return [key,v,Math.hypot(...Object.values(v))]
+})
+function classify(t){
+ // Explicit action words take precedence over nouns naming the actor.
+ // A reference event is not a second obligation.
+ const subject=t.replace(/\b(?:of|after|following|from|since) (?:the )?(?:(?:invoice|order|project|ticket) )?(?:receipt|delivery|submission|payment|registration|approval|purchase|opening|issue)\b/g,'')
+ // A purpose phrase like “for a response” does not specify a response deadline.
+ const measured=subject.replace(/\bfor (?:a|an|the) (?:reply|response|resolution)\b/g,'')
+ const targets=[
+ ['Book allowance',/\b(?:borrow|check out|loans?)\b.*\bbooks?\b/],
+ ['Abstract length',/\babstracts?\b.*\bwords?\b/],
+ ['Request rate',/\brequests?\s*(?:per (?:ip address )?per |per |\/\s*)(?:hour|minute|day|second)\b/],
+ ['First response',/\b(respond|response|reply|replies|acknowledge)\b/],
+ ['Resolution',/\b(resolve|resolution|resolved)\b/],
+ ['Delivery',/\b(deliver|delivered|delivery)\b/],
+ ['Payment',/\b(pay|payment|payable|paid)\b/],
+ ['Age',/\b(years? old|aged?|years? of age)\b/],
+ ['Event history',/\b(events?|records?)\b.*\b(going back|history|lookback)\b/],
+ ['Package weight',/\b(weight|weighs?|packages?|parcels?)\b.*\b(lb|lbs|pounds?|kg|g)\b/],
+ ['Email size',/\b(email|message) size\b/],
+ ['Email attachments',/^(?!.*\b(?:email|message) size\b).*\b(gmail|e-?mail|attachment|attachments)\b.*\b(mb|mib)\b/],
+ ['Video duration',/\b(videos?|recordings?|shorts)\b/],
+ ['File size',/\bfiles?\b|\bupload\b(?=.*\b(?:mb|mib)\b)/],
+ ['Attendance',/\battendance\b/],
+ ['Submission',/\b(submit|submissions?|submitted)\b(?!.*\bwords?\b)/],
+ ['Repository creation',/\b(repo|repository)\b.*\b(creat\w+|start\w*)\b|\b(creat\w+|start\w*)\b.*\b(repo|repository)\b/]
+ ].filter(([,re])=>re.test(measured))
+ if(targets.length>1)return null
+ if(targets.length)return targets[0][0]
+ const words=tokens(subject)
+ const scores=vectors.map(([k,v,n])=>[k,words.reduce((a,w)=>a+(v[w]||0),0)/n]).sort((a,b)=>b[1]-a[1])
+ if(scores[0][1]<.15 || scores[1][1]>.76*scores[0][1])return null
+ return scores[0][0]
+}
+const wordNums='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
+function normalize(t){
+ return t.toLowerCase().trim()
+ .replace(/^\d{1,2}[.)]\s+(?=[a-z])/,'')
+ .replace(/(\d)(kg|lbs?|gb|gib|mb|mib|kb|kib)\b/g,'$1 $2')
+ .replace(/\b(\d{1,3}),(\d{3})(?=\s+requests?\b)/g,'$1$2')
+ .replace(/\b(?:an? )?maximum weight (?:of (?:each |a |an )?(?:individual )?(?:parcel|package|item) )?(?:(?:we(?: can|’ll|'ll| will)? (?:accept|take|send)|allowed) )?(?:is|of|:)\s*/g,'weight at most ')
+ .replace(/\b(hourly|daily|per minute) limit\s*:\s*/g,'$1 limit is ')
+ .replace(/\b(?:the )?maximum (?:allowed |permitted )?weight of (?:a|an|one) (parcel|package|item) (?:lodged|accepted|sent|posted|shipped|dropped off) (?:at|by|via|through) [a-z -]{1,40} is (?=\d)/g,'$1 weight at most ')
+ .replace(/\bno longer than\b/g,'at most')
+ .replace(/\b(\d+) (words?|members?|players?|minutes?|seconds?|days?|hours?|books?) or (?:fewer|less)\b/g,'at most $1 $2')
+ .replace(/\b(?:solo|individually|alone) or in teams of\b/g,'in teams of')
+ .replace(/\bfile or folder\b/g,'file')
+ .replace(/\b(?:a |the )?maximum (?:file )?size (?:of|is)\s*/g,'file size at most ')
+ .replace(/\b(weigh|weighs|weighing) no more than\b/g,'weight at most')
+ .replace(/\b(at least|up to|maximum of) (\d+) books? (?:for|per) 1 library cards?\b/g,'$1 $2 books per library card')
+ .replace(/\bmust not exceed\b/g,'at most')
+ .replace(/\b(?:minimum|maximum) age (?:of|is) (\d+)(?= years)/g,(s,v)=>s.startsWith('minimum')?'age at least '+v:'age at most '+v)
+ .replace(/[–—]/g,'-').replace(/\b(noon|midnight)\b/g,m=>m==='noon'?'12:00 pm':'12:00 am')
+ .replace(/\b[a-z]+\b/g,w=>wordNums.includes(w)?wordNums.indexOf(w):w).replace(/(\d)\s*([ap])\.?m\.?/g,'$1 $2m').replace(/\s+/g,' ').trim()
+ .replace(/\b(?:must|shall|may) not (?:have|include|contain) more than\b/g,'at most')
+ .replace(/\b(maximum|minimum) (team|group) size (?:is|of|:)\s*/g,'$2 size $1 ')
+ .replace(/\b(\d+)(%?) or (above|higher|greater|below|lower)\b/g,(_,v,unit,dir)=>(['lower','below'].includes(dir)?'at most ':'at least ')+v+unit)
+ .replace(/\b(?:must have|must contain|shall contain|must consist of) (\d+) (members?|students?|players?|participants?)\b/g,'exactly $1 $2')
+ .replace(/\b(\d+)\s*(?:-|to)\s*(\d+)\s+(members?|students?|players?|participants?|years?|seconds?|minutes?|hours?|days?)\b/g,'between $1 and $2 $3')
+}
+const signs={gte:'≥',gt:'>',lte:'≤',lt:'<',eq:'='}
+const phrases={
+ lte:'maximum weight is|maximum weight for|limit is|no more than|no later than|not more than|at most|up to|a maximum of|maximum of|maximum|within|at or before|on or before|shall not exceed|must not exceed|cannot exceed|not exceed|capped at|limited to|by|<=|≤',
+ gte:'no fewer than|no less than|not less than|no earlier than|at least|a minimum of|minimum of|minimum|on or after|at or after|>=|≥',
+ gt:'more than|greater than|older than|strictly after|after|above|over|>',
+ lt:'less than|fewer than|younger than|strictly before|before|below|under|<',
+ eq:'exactly|equal to|must equal|='
+}
+const opPattern=Object.values(phrases).join('|')
+const getOp=s=>Object.keys(phrases).find(k=>phrases[k].split('|').includes(s))
+function unit(t,key){
+ if(key==='Request rate'){
+  const period=t.replace('per ip address per','per').match(/\brequests?\s*(?:per|\/)\s*(minute|hour|day|second)\b/)?.[1]
+  if(period)return ['requests/'+(period==='minute'?'min':period),1]
+ }
+ if(key==='Abstract length')return ['words',1]
+ if(key==='Book allowance')return ['books',1]
+ if(/\bgib\b/.test(t))return ['GiB',1]
+ if(/\bgb\b/.test(t))return ['GB',1]
+ if(/%|percent\b/.test(t))return ['%',1]
+ if(/requests? (per|\/) minute/.test(t))return ['requests/min',1]
+ if(/\b(members?|students?|participants?|people|players?|entrants?)\b/.test(t)&&key==='Team size')return ['members',1]
+ if(/\b(years?|aged?)\b/.test(t)&&key==='Age')return ['years',1]
+ if(/\b(lbs?|pounds?)\b/.test(t))return ['lb',1]
+ if(['Package weight','Baggage weight'].includes(key)&&/\b\d+\s+g\b/.test(t))return ['g',1]
+ if(/\bkg\b/.test(t))return ['kg',1]
+ if(/\bmib\b/.test(t))return ['MiB',1]
+ if(/\bmb\b/.test(t))return ['MB',1]
+ if(/\b(seconds?|secs?)\b/.test(t))return ['seconds',1]
+ if(/\b(minutes?|mins?)\b/.test(t))return ['minutes',1]
+ if(/\b(hours?|hrs?)\b/.test(t))return ['hours',1]
+ if(/\b(days?)\b/.test(t))return ['days',1]
+ if(key==='Team size'&&/\b(team|group) size\b/.test(t))return ['members',1]
+ return null
+}
+function parseClause(quote,source,offset,forced){
+ const modal=quote.match(/^(?:a |the )?([a-z ]{2,64}) is (required|mandatory|prohibited|forbidden|optional|permitted|allowed)[.!]?$/i)
+ if(modal&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
+  const name=modal[1].trim().toLowerCase(), modality=modal[2].toLowerCase()
+  const bounds=[['eq',/required|mandatory/.test(modality)?1:0]]
+  return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action',unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds}
+ }
+ const spanish=quote.match(/^(?:(?:los equipos )?deben estar compuestos por |equipos de )?(?:un )?mínimo de (\d+) y (?:un )?máximo de (\d+) personas[.!]?$/i)
+ if(spanish&&/equipos|compuestos/i.test(quote)){
+  const result=parseClause('Team size between '+spanish[1]+' and '+spanish[2]+' members',source,offset)
+  return {...result,quote,assumption:!(/equipos/i.test(quote))?'Assuming the people form a team. Confirm the missing subject.':''}
+ }
+ const cap=quote.match(/^(?:los participantes deberán presentarse en )?equipos de hasta (\d+) personas(?: debiendo contar con su propio equipamiento \([^)]*\))?[.!]?$/i)
+ if(cap&&/participantes/i.test(quote))return {...parseClause('Team size at most '+cap[1]+' members',source,offset),quote}
+ const t=normalize(quote), key=forced||(/^termination notice\b/.test(t)?'Termination notice':classify(t))
+ function flag(reason){return {source,quote,offset,reason}}
+ if(/\b(unless|except|if|otherwise|business days?|working days?|should|may optionally|recommended|approximately|about|or more|or less|normally|typically|either|ignore|instead|provided that|depending|not required|optional|weekends?|midnight on)\b/.test(t)||/\bmidnight\b/i.test(quote))return flag('Confirm the condition, exception or time basis.')
+ if(/\b(ignore|disregard|override)\b/.test(t))return flag('Instruction-like text requires review.')
+ if(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)\b/i.test(quote))return flag('Use digits for compound numbers.')
+ if((key!=='Request rate'||/per (user|account|device|key|token)/.test(t))&&/\b(?:per (?:day|week|month|second)|per user|per account|per person|per device|per event|per request|per file|per member)\b/.test(t))return flag('Confirm the rate or per-person basis.')
+ if(/\b(including|of whom|of which|at least one of|excluding|among them|must include both|each category|respectively|women|men|girls|boys|mentors?|coaches?)\b/.test(t)&&key==='Team size')return flag('Separate subgroup requirements from the overall team size.')
+ if(/\b(?:when required|whichever|as of|up from|depending on|subject to|provided that|historically|previously|formerly|normally|usually|in general|typically|generally|may cause|may result|we recommend|not guaranteed)\b/.test(t))return flag('This is conditional, historical or advisory language.')
+ if(key==='Package weight'&&/\b(inches|inch|girth|length|width|height|dimensions?|cm|mm|metres?|feet)\b/.test(t))return flag('Weight and dimensions have separate units. Check them separately.')
+ if(key==='Request rate'&&!/per ip address per (?:hour|day)/.test(t)&&/\b(?:per|each) (?:ip|key|account|user|token)\b/.test(t))return flag('Confirm the identity and window for this quota.')
+ if(/\b(please use|you’ll need to use|you need to use|you can also|compress|for example|e\.g\.|example:|we suggest|might be|tip:)\b/.test(t))return flag('Check whether this is guidance rather than a binding limit.')
+ if(/\b(?:and|or) (?:an? |the )?(?:maximum|minimum|at least|at most|over|under|up to)\b/.test(t)&&new Set([...t.matchAll(/\b\d+ (members?|days?|words?|years?|minutes?|books?|kg|lb|gb|mb|players?|students?|participants?|seconds?|hours?)\b/g)].map(m=>m[1].replace(/s$/,''))).size>1)return flag('Check each measured attribute separately.')
+ if(!key)return flag('The decision is unclear or outside the supported categories.')
+ if(/\b(not|never)\b/.test(t.replace(/not (more than|less than|exceed)/g,'')))return flag('Review the negation before comparing.')
+ if(/\b(first (reply|response)|respond)\b/.test(t)&&/\b(resol\w+)\b/.test(t))return flag('Separate the response and resolution clauses.')
+ if(/\b(or|alternatively|approximately|tomorrow|yesterday|today)\b/.test(t.replace(/\b(on|at) or (after|before)\b|(?:alone|individually) or in teams\b|such as [a-z.]+ or [a-z.]+/g,'')))return flag('Resolve alternatives or relative dates first.')
+ if(/\b(content id|blocked|warning|conditional|subject to|depending on|applies only|excluding|exempt|larger than .*must use)\b/.test(t))return flag('A conditional action or exception changes this limit.')
+ const bounds=[]
+ let u
+ const times=[...t.matchAll(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b|\b(\d{1,2}):(\d\d)\b/g)]
+ if(times.length){
+  if(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)\b/.test(t))return flag('Use a shared explicit calendar date.')
+  if(times.length!==1)return flag('Use one clock boundary per sentence.')
+  if(/:\d\d:\d\d|\b(hours?|days?|minutes?|members?|students?|years?)\b/.test(t))return flag('Use one whole-minute time and no other limits per clause.')
+  const m=times[0], h=+(m[1]??m[4]), min=+(m[2]??m[5]??0)
+  if(min>59||h>23||(m[3]&&(!h||h>12)))return flag('Invalid clock value.')
+  const before=t.slice(0,m.index).trim().replace(/\b(after|before) (?:the )?(?:kickoff|start|closing time) at$/,'$1')
+  const op=getOp(before.match(new RegExp('(?:^|\\s)('+opPattern+')$'))?.[1])
+  if(!op)return flag('Confirm whether this time is inclusive.')
+  const zone=t.match(/\b(ist|utc|gmt|pst|est|cet)\b/)?.[1]
+  if((t.match(/\b(ist|utc|gmt|pst|est|cet)\b/g)||[]).length!==1||!zone || !['ist','gmt','utc'].includes(zone))return flag('Specify IST or UTC explicitly in each time clause.')
+  u=(zone==='gmt'?'UTC':zone.toUpperCase())
+  bounds.push([op,(m[3]?h%12+(m[3]==='pm'?12:0):h)*60+min])
+ }else{
+  const d=unit(t,key)
+  if(!d)return flag('Specify a supported unit for this limit.')
+  u=d[0]
+  if(/\d[.,]\d|-\d+\s*(members|days|students)|\b(twenty|thirty|forty|hundred|thousand)\b/i.test(t)||/\b\d+[- ]\d+\s*(years|members)/.test(t)&&!/\bbetween|from\b/.test(t))return flag('Use whole numbers and explicit bounds.')
+  // Separate a number of groups from the number of people within each group.
+  const measure=key==='Team size'?t.replace(/\b(?:by )?\d+ (?:teams|groups),? each (?:with|of)\b/,''):t
+  const range=measure.match(/\b(?:between|from)\s+(\d+)\s+(?:and|to)\s+(\d+)/)
+  if(range)bounds.push(['gte',+range[1]],['lte',+range[2]])
+  else{
+   const re=new RegExp('(?:^|\\s|:)('+opPattern+')\\s*(?:of\\s+|:\\s*)?(\\d+)','g')
+   for(const m of measure.matchAll(re)){
+    if(m[1]==='by'&&!['Delivery','Payment','Registration','Submission'].includes(key))continue
+    bounds.push([getOp(m[1]),+m[2]])
+   }
+  }
+  const numeric=measure.replace(/\b(priority[- ]\d+|p\d+)\b/g,'').match(/\d+/g)||[]
+  if(/\b\d+(\s+|-)(?:or|to)\b/.test(t)&&!range)return flag('Use an explicit inclusive range.')
+  if(!bounds.length||numeric.length!==bounds.length||bounds.some(([,v])=>v>1000000))return flag('Check the value and comparison phrase. Try “at least” or “at most”.')
+  if(new Set((t.replace(/\bon (?:the )?day of (?:the )?(?:event|race|competition|marathon)\b/g,'').match(/\b(hours?|days?|seconds?|minutes?|years?)\b/g)||[]).map(w=>w.replace(/s$/,''))).size>1)return flag('Separate different units into individual clauses.')
+ }
+ const allowed={'Team size':['members'],Age:['years'],Attendance:['%'],'File size':['MB','MiB','GB','GiB'],'Book allowance':['books'],'Abstract length':['words'],'Email size':['MB','MiB'],'Email attachments':['MB','MiB'],'Baggage weight':['kg','lb','g'],'Package weight':['kg','lb','g'],'Event history':['days','hours'],'Request rate':['requests/min','requests/hour','requests/day','requests/second'],'Video duration':['minutes','seconds','hours'],'Repository creation':['UTC','IST'],'First response':['seconds','minutes','hours','days','UTC','IST'],Resolution:['seconds','minutes','hours','days','UTC','IST']}
+ if(!(allowed[key]||['UTC','IST','hours','minutes','days']).includes(u))return flag('The unit does not match the decision.')
+ const context=(t.match(/\b(priority[- ]\d+|p\d+|team [a-z]\b|group [a-z]\b|premium|enterprise|standard|individual|junior|senior|graduate|undergraduate|domestic|international|adult|child|paid tier|free tier|solo|professional|beginner|advanced|student[- ]only)\b/g)||[]).map(x=>x.replace(/priority[- ]/,'p')).sort()
+ if(key==='Package weight'&&/individual (?:parcel|package)/.test(t)&&context.includes('individual'))context.splice(context.indexOf('individual'),1)
+ if(/\b(team|group) (red|blue|green|alpha|beta|gamma|delta)\b/.test(t))context.push(t.match(/\b(?:team|group) (red|blue|green|alpha|beta|gamma|delta)\b/)[1])
+ if(key==='Team size'&&/\b(match|goalkeeper|football|soccer)\b/.test(t))context.push('sport')
+ if(key==='Email attachments')context.push(...(t.match(/\b(gmail|outlook|personal|workspace|business|exchange)\b/g)||[]))
+ if(key==='Video duration'){
+  if(/\bshorts\b/.test(t))context.push('shorts')
+  if(/\bby default\b/.test(t))context.push('default')
+ }
+ if(key==='Age'){
+  const roles=[['volunteer',/\bvolunteers?\b/],['runner',/\b(races?|marathon|runners?|running|racing)\b/],['account',/\b(accounts?|account holders?|users?)\b/],['driver',/\b(drivers?|driving|renters?)\b/],['traveller',/\b(passengers?|travelers?|travellers?|guests?)\b/],['applicant',/\b(applicants?|applying|application)\b/],['employee',/\b(employees?|employees?|workers?)\b/]]
+  const hits=roles.filter(([,re])=>re.test(t)).map(([role])=>role)
+  if(hits.length>1)return flag('Confirm which role the age limit applies to.')
+  context.push(...hits)
+  if(hits.includes('volunteer')){
+   const role=t.match(/\b(?:regular operations|client interaction|client[- ]facing|food distribution|warehouse|front desk|drivers?|delivery|kitchen|outreach|fundraising|special events?|administrative|weekend|school|student)\b/g)
+   if(role)context.push(...role)
+   else if(/\bvolunteers? (?:in|for|at|who|involving|working|assigned|supporting|with)\b/.test(t))return flag('Confirm the specific volunteer assignment before comparing.')
+  }
+  if(/\bvirtual\b/.test(t))context.push('virtual')
+  if(/\bon (?:the )?(?:date|day)\b/.test(t))context.push('event date')
+ }
+ if(key==='Book allowance')context.push(...(t.match(/\b(students?|faculty|staff|visitors?|alumni|library card)\b/g)||[]))
+ if(key==='Request rate')context.push(...(t.match(/\b(anonymous|authenticated|unauthenticated|rolling|fixed|demo)\b/g)||[]))
+ if(key==='Package weight'&&/\bpacket\b/.test(t)){
+  context.push('packet')
+  if(/\blight packet\b/.test(t))context.push('light')
+  if(/\bu\.s\.a\./.test(t))context.push('US')
+ }
+ if(key==='Video duration')context.push(...(t.match(/\b(android|ios|desktop|mobile|subscribers?|paid|premium)\b/g)||[]))
+ if(key==='Request rate'&&/per ip address/.test(t))context.push('per IP address')
+ const dates=t.match(/\b(?:\d{4}-\d\d-\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}(?:,? \d{4})?|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: \d{4})?)\b/g)||[]
+ if(clock(u)&&/\b\d{1,2}\/\d{1,2}|\b\d{1,2}-\d{1,2}\b(?!-\d)/.test(t.replace(/\d{4}-\d\d-\d\d/g,'')))return flag('Use the same explicit date format for each clock rule.')
+ const anchor=t.match(/\b(?:from|after|following|since|of) (?:the )?((?:ticket |invoice |project |order )?(?:creation|receipt|approval|payment|registration|submission|delivery|issue|purchase|opening))\b/)?.[1]
+ const scope=[...new Set([...context,...dates,anchor].filter(Boolean))].sort().join(' ')
+ return {source,quote,offset,key,unit:u,scope,contextLabel:scope,bounds}
+}
+function scan(docs){
+ const rows=[]
+ docs.forEach((s,i)=>{
+  for(const m of s.matchAll(/[^;\n]+?(?:[.!?](?=\s|$)|(?=[;\n]|$))/g)){
+   const q=m[0].trim()
+   if(q&&/[\d%]|\b(must|shall|cannot|require\w*|least|most|before|after|within|minimum|maximum|between|noon|mandatory|prohibited|forbidden|optional|allowed|permitted|exactly)\b/i.test(normalize(q)))
+    rows.push(parseClause(q,i,m.index+m[0].indexOf(q)))
+  }
+ })
+ return rows
+}
+const clock=u=>u==='IST'||u==='UTC'
+function domain(u){return [u==='members'?1:0,clock(u)?1439:u==='choice'?1:u==='%'?100:Infinity]}
+function limits(rows,u){
+ let [lo,hi]=domain(u)
+ for(const r of rows)for(const [op,n] of r.bounds){
+  if(['gt','gte','eq'].includes(op))lo=Math.max(lo,n+(op==='gt'?1:0))
+  if(['lt','lte','eq'].includes(op))hi=Math.min(hi,n-(op==='lt'?1:0))
+ }
+ return [lo,hi]
+}
+function inRange(x,[a,b]){return x>=a&&x<=b}
+function solve(rows){
+ const {unit,key}=rows[0]
+ const sources=[...new Set(rows.map(r=>r.source))].map(id=>({id,range:limits(rows.filter(r=>r.source===id),unit)}))
+ const [lo,hi]=limits(rows,unit)
+ const internal=sources.some(s=>s.range[0]>s.range[1])
+ const same=sources.filter(s=>s.range[0]===lo&&s.range[1]===hi)
+ const status=internal?'Inconsistent source':lo>hi?'No shared value':sources.length<2?'Single source':same.length===sources.length?'Equivalent':same.length?'One stricter':'Partial overlap'
+ const [min,max]=domain(unit)
+ const points=[...new Set(sources.flatMap(s=>s.range.flatMap(x=>[x,x-1,x+1])).filter(x=>Number.isFinite(x)&&x>=min&&x<=max))]
+ const witnesses=points.filter(x=>sources.some(s=>inRange(x,s.range))&&!sources.every(s=>inRange(x,s.range))).sort((a,b)=>a-b)
+ if(clock(unit)&&witnesses.length){
+  const mid=Math.floor((witnesses[0]+witnesses.at(-1))/2)
+  if(sources.some(s=>inRange(mid,s.range))&&!sources.every(s=>inRange(mid,s.range)))witnesses.unshift(mid)
+ }
+ const repairs=[]
+ if(unit!=="choice"&&lo>hi&&!internal&&!clock(unit)&&!rows.some(r=>r.originalUnit)){
+  rows.forEach((r,i)=>r.bounds.forEach(([op,n],j)=>{
+   const v=op.startsWith('g')?hi-(op==='gt'):op.startsWith('l')?lo+(op==='lt'):null
+   if(v===null||v<min||v>max||v===n)return
+   const alt=structuredClone(rows)
+   alt[i].bounds[j][1]=v
+   const range=limits(alt,unit)
+   if(range[0]<=range[1])repairs.push({i,j,n,v,range,source:r.source})
+  }))
+ }
+ const result={unit,key,rows,sources,range:[lo,hi],status,witnesses,repairs}
+ if(clock(unit)){
+  const endpoints=list=>{
+   const b=list.flatMap(r=>r.bounds)
+   const low=Math.max(0,...b.filter(([op])=>op!=='lt'&&op!=='lte').map(x=>x[1]))
+   const high=Math.min(1440,...b.filter(([op])=>op!=='gt'&&op!=='gte').map(x=>x[1]))
+   return {low,high,lowInclusive:!b.some(([op,n])=>op==='gt'&&n===low),highInclusive:high<1440&&!b.some(([op,n])=>op==='lt'&&n===high)}
+  }
+  result.endpoints=endpoints(rows)
+  for(const s of sources)s.endpoints=endpoints(rows.filter(r=>r.source===s.id))
+  if(sources.length>1&&!internal&&lo<=hi){
+   const matches=sources.filter(s=>JSON.stringify(s.endpoints)===JSON.stringify(result.endpoints)).length
+   result.status=matches===sources.length?'Equivalent':matches?'One stricter':'Partial overlap'
+  }
+  if(lo>hi)result.status='No shared whole minute'
+
+ }
+ if(repairs.length===2&&lo-hi>=2&&rows.length===2&&rows.every(r=>r.bounds.length===1)){
+  const mid=Math.floor((lo+hi)/2), alt=structuredClone(rows)
+  const edits=repairs.map(p=>{
+   const op=rows[p.i].bounds[p.j][0],v=mid+(op==='lt'?1:op==='gt'?-1:0)
+   alt[p.i].bounds[p.j][1]=v
+   return {...p,v}
+  })
+  if(inRange(mid,limits(alt,unit)))result.compromise={mid,edits}
+ }
+ return result
+}
+function assemble(rows,mode){
+ const reviews=rows.filter(r=>r.reason), groups=[]
+ const good=rows.filter(r=>!r.reason)
+ for(const key of new Set(good.map(r=>r.key))){
+  let batch=good.filter(r=>r.key===key)
+  if(batch.some(r=>r.section)){
+   const subgroups=new Map()
+   for(const r of batch){
+    const k=r.scope
+    if(!subgroups.has(k))subgroups.set(k,[])
+    subgroups.get(k).push({...r,section:''})
+   }
+   for(const subset of subgroups.values()){
+    const result=assemble(subset,mode)
+    groups.push(...result.groups)
+    reviews.push(...result.reviews)
+   }
+   continue
+  }
+  const scales=[{hours:3600,minutes:60,seconds:1},{kg:1000,g:1},{GB:1000,MB:1},{GiB:1024,MiB:1}]
+  const scale=scales.find(s=>batch.every(r=>s[r.unit]))||{}
+  if(new Set(batch.map(r=>r.scope)).size===1&&batch.every(r=>scale[r.unit])&&new Set(batch.map(r=>r.unit)).size>1){
+   const unit=batch.reduce((a,b)=>scale[a.unit]<scale[b.unit]?a:b).unit
+   batch=batch.map(r=>({...r,originalUnit:r.unit,unit,bounds:r.bounds.map(([op,n])=>[op,n*scale[r.unit]/scale[unit]])}))
+  }
+  if(new Set(batch.map(r=>r.unit+'|'+r.scope)).size>1){
+   // Multiple independent policies within a single document remain separate.
+   if(new Set(batch.map(r=>r.source)).size===1){
+    for(const scope of new Set(batch.map(r=>r.scope+'|'+r.unit)))
+     groups.push(solve(batch.filter(r=>r.scope+'|'+r.unit===scope)))
+    continue
+   }
+   // Preserve within-document findings when a source contains several distinct policies.
+   // Do not pair the limits across sources without a common scope.
+   if(batch.some(a=>batch.some(b=>a.source===b.source&&(a.scope!==b.scope||a.unit!==b.unit)))){
+    const buckets=new Map()
+    for(const r of batch){
+     const id=JSON.stringify([r.source,r.scope,r.unit])
+     if(!buckets.has(id))buckets.set(id,[])
+     buckets.get(id).push(r)
+    }
+    for(const list of buckets.values())groups.push({...solve(list),isolated:true})
+    continue
+   }
+   reviews.push(...batch.map(r=>({...r,reason:'The units, dates, time basis or affected groups differ. Confirm they refer to the same decision.'})))
+   continue
+  }
+  groups.push(solve(batch))
+ }
+ return {mode,reviews,groups:groups.sort((a,b)=>b.sources.length-a.sources.length),count:rows.length}
+}
+
+return {solvePreview:rows=>JSON.parse(JSON.stringify(solve(rows))),offlineCheck:docs=>{const rows=scan(docs);if(rows.length>96)throw new RangeError("Use at most 96 clauses.");return JSON.parse(JSON.stringify(assemble(rows,"On device")))}}
+})();
+const $=s=>document.querySelector(s)
+const paths={help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1 M12 17h.01',undo:'M3 4v6h6 M3 10a9 9 0 1 1 2 8',plus:'M12 4v16M4 12h16',arrow:'M3 12h18m-7-7 7 7-7 7',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2',team:'M15 21v-2a6 5 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4q6 3 0 7M18 15q4 1 4 6',deal:'M3 7h18v13H3z M8 7V4h8v3M3 12h18M12 11v3',upload:'M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6'}
+const icon=k=>'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('i').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const letter=i=>'ABC'[i]
+const badge=i=>'<span class="badge c'+i+'">'+letter(i)+'</span>'
+const presets=[
+ ['Larpathon','clock','Create the GitHub repository after 11:45 AM IST on 22 December 2026.\nSubmit by 6:00 PM IST on 22 December 2026.','Create the GitHub repository after 12:00 PM IST on 22 December 2026.\nSubmit by 4:30 PM IST on 22 December 2026.'],
+ ['Team size','team','Every team must have at least 5 members.\nA live demo link is required.','Teams may have at most 3 participants.\nA live demo link is prohibited.'],
+ ['Service agreement','deal','For priority-one tickets, the support team must send its first reply within 8 elapsed hours of ticket creation.\nInvoices must be paid within 45 days.','For priority-one tickets, support must respond within 2 hours of ticket creation.\nPayment due within 15 days.']]
+const out=$('#results'), go=$('#compare'), notice=$('#message'), add=$('#add')
+let cloud=false,localService=false,active,controller,epoch=0
+const docs=()=>Array.from(document.querySelectorAll('textarea'),e=>e.value)
+function invalidate(){
+ controller?.abort();controller=null;epoch++;out.hidden=true;out.replaceChildren();notice.textContent=''
+ go.innerHTML='Compare instructions '+icon('arrow')
+ go.disabled=docs().some(t=>!t.trim())
+ document.querySelectorAll('#examples button').forEach((b,i)=>{b.classList.toggle('active',i===active);b.setAttribute('aria-pressed',i===active)})
+}
+function edit(values,selected=-1){
+ active=selected
+ $('#editors').innerHTML=values.map((_,i)=>'<div class="card"><div class="top"><label for="d'+i+'">'+badge(i)+'Document '+letter(i)+'</label><button class="upload">'+icon('upload')+' Import</button><input type="file" hidden accept=".txt,.md'+(!localService?'':',.pdf,.png,.jpg,.jpeg')+'" ></div><textarea id="d'+i+'" maxlength="60000" placeholder="Paste your '+['first','second','third'][i]+' instruction here…"></textarea><div class="bottom"><span></span><button class="clear">'+(i===2?'Remove':'Clear')+'</button></div></div>').join('')
+ document.querySelectorAll('.card').forEach((el,i)=>{
+  const a=el.querySelector('textarea'),file=el.querySelector('input'),count=el.querySelector('.bottom span')
+  a.value=values[i]
+  function update(){count.textContent=a.value.length.toLocaleString()+' / 60,000'}
+  update()
+  a.onpaste=e=>{
+   const pasted=e.clipboardData.getData('text')
+   if(a.value.length-a.selectionEnd+a.selectionStart+pasted.length>60000){e.preventDefault();invalidate();notice.textContent='Paste cancelled. Shorten this excerpt to 60,000 characters.'}
+  }
+  a.oninput=()=>{active=-1;update();invalidate()}
+  el.querySelector('.clear').onclick=()=>{if(i===2)return edit(docs().slice(0,2));a.value='';a.oninput();a.focus()}
+  el.querySelector('.upload').onclick=()=>file.click()
+  file.onchange=async()=>{
+   const f=file.files[0];if(!f)return
+   const ver=epoch
+   try{
+    let t,info=''
+    if(/\.(txt|md)$/i.test(f.name)){
+     if(f.size>240000)throw Error('Text file too large.')
+     t=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+    }else{
+     if(!localService||!semantic.checked||f.size>20971520)throw Error('Enable local MiniLM and select a PDF or image up to 20 MiB.')
+     notice.textContent='Reading on this computer…'
+     const res=await fetch('/api/extract',{method:'POST',body:f})
+     const data=await res.json()
+     if(!res.ok)throw Error(data.error)
+     t=data.text
+     info=data.ocrPages.length?'OCR on pages '+data.ocrPages.join(', ')+'. Check every number before comparing.':'PDF imported. Check line breaks and tables.'
+    }
+    if(ver!==epoch)return
+    if(t.length>60000||t.includes('\0'))throw Error('Use at most 60,000 characters of readable text.')
+    a.value=t;a.oninput();notice.textContent=info
+   }catch(err){if(ver===epoch)notice.textContent=err.message}
+   file.value=''
+  }
+ })
+ add.hidden=values.length===3;invalidate()
+}
+presets.forEach(([name,k,...texts],i)=>{
+ const b=document.createElement('button');b.innerHTML=icon(k)+name;b.onclick=()=>edit(texts,i);$('#examples').append(b)
+})
+add.onclick=()=>{edit([...docs(),'']);$('#d2').focus()}
+$('#reset').onclick=()=>{edit(['','']);$('#d0').focus()}
+$('#help').onclick=()=>$('#guide').showModal()
+$('#close').onclick=()=>$('#guide').close()
+edit(presets[0].slice(2),0)
+const semantic=$('#semantic')
+semantic.checked=false
+semantic.onchange=()=>{
+ invalidate()
+ $('#privacy').textContent=semantic.checked&&cloud?'Cloud mode sends both or all three texts to Google Gemini. Use public text only.':semantic.checked?'Local MiniLM · Runs on this computer.':'On device · Your text stays in this browser.'
+}
+if(false)fetch('/api/health').then(r=>r.json()).then(h=>{cloud=!!h.cloud;localService=!!h.semantic;$('#provider').hidden=!cloud&&!localService;if(cloud)$('#provider').lastChild.textContent=' Send to Gemini';if(h.semantic){document.querySelectorAll('[type=file]').forEach(f=>f.accept+=',.pdf,.png,.jpg,.jpeg');semantic.checked=true;semantic.onchange()}}).catch(()=>{})
+const signs={lt:'<',lte:'≤',eq:'=',gte:'≥',gt:'>'}
+const clock=u=>['IST','UTC'].includes(u)
+function fmt(x,u){
+ if(u==='choice')return x?'Do it':'Skip it'
+ if(x==null)return '∞'
+ if(!clock(u))return x+(u==='%'?'':' ')+(x===1&&u.endsWith('s')?u.slice(0,-1):u)
+ const h=Math.floor(x/60)
+ return (h%12||12)+':'+String(x%60).padStart(2,'0')+(h>=12?' PM ':' AM ')+u
+}
+function rangeText([a,b],u){
+ if(b===null)return 'From '+fmt(a,u)
+ return a>b?'None':a===b?fmt(a,u):fmt(a,u)+' – '+fmt(b,u)
+}
+function evidence(r){
+ const doc=docs()[r.source]||'',a=r.offset,b=a+r.quote.length
+ const valid=Number.isInteger(a)&&doc.slice(a,b)===r.quote
+ const context=valid?escapeHTML(doc.slice(Math.max(0,a-60),a))+'<mark>'+escapeHTML(r.quote)+'</mark>'+escapeHTML(doc.slice(b,b+60)):'Unverified text'
+ const locate=valid?'<button class="locate" data-src="'+r.source+'" data-start="'+a+'" data-end="'+b+'">Locate in '+letter(r.source)+'</button>':''
+ const label=r.suggested?'Gemini topic · Check interpretation':r.corroborated?'Gemini + parser':r.routed? 'MiniLM matched · '+r.semantic.score:'Local parser'
+
+ return '<div class="evidence"><div class="doc">'+badge(r.source)+(r.reason?'Review required':escapeHTML(r.key)+(r.contextLabel?' · '+escapeHTML(r.contextLabel):''))+'</div><blockquote>'+context+'</blockquote>'+(r.reason?escapeHTML(r.reason):'<b>'+escapeHTML(r.modality||r.bounds.map(([op,n])=>signs[op]+' '+fmt(n,r.unit)).join(' and '))+'</b><p class="muted">'+label+' · Solver checked'+(r.originalUnit&&r.unit!==r.originalUnit?' · Converted from '+escapeHTML(r.originalUnit):'')+'</p>')+locate+'</div>'
+}
+out.addEventListener('click',e=>{
+ const d=e.target.closest('.locate')?.dataset
+ if(d){const field=$('#d'+d.src);field.focus();field.setSelectionRange(+d.start,+d.end);field.scrollIntoView({block:'center',behavior:'smooth'})}
+})
+function marker(bounds,pct){
+ return bounds.map(([op,n])=>'<i class="pin '+(['lt','gt'].includes(op)?'open':'')+'" style="left:'+pct(n)+'%"></i>').join('')
+}
+function editSources(g,edits){
+ const values=docs()
+ for(const p of [...edits].sort((a,b)=>g.rows[b.i].offset-g.rows[a.i].offset)){
+  const r=g.rows[p.i],d=values[r.source],a=r.offset,b=a+r.quote.length
+  const nums=[...r.quote.matchAll(/\d+/g)]
+  if(nums.length!==1||+nums[0][0]!==p.n||d.slice(a,b)!==r.quote||r.originalUnit)return null
+  values[r.source]=d.slice(0,a)+r.quote.replace(/\d+/,String(p.v))+d.slice(b)
+ }
+ return values
+}
+function display(g){
+ const box=document.createElement('article');out.append(box)
+ if(g.rows.some(r=>r.assumption||r.suggested)){
+  const hint=document.createElement('p');hint.className='notice warn';hint.textContent=g.rows.find(r=>r.assumption)?.assumption||'Proposed topic. Confirm the interpretation before using these values.';box.append(hint)
+ }
+ const unit=g.unit, time=clock(unit), [lo,hi]=g.range, empty=hi!==null&&lo>hi
+ const single=g.sources.length===1
+ box.innerHTML='<div class="split"><h3>'+g.key+'</h3><span class="pill '+(empty?'bad':single?'warn':'ok')+'">'+g.status+'</span></div><p>'+(single?'One source · '+rangeText(g.range,unit):unit==='choice'?(empty?'No action satisfies both rules.':'Allowed together · '+rangeText(g.range,unit)):empty?'No '+(time?'whole minute':'whole number')+' satisfies every checked limit.':'Shared '+(time?'minutes':'values')+' · <b>'+rangeText(g.range,unit)+'</b>')+'</p><div class="cols">'+g.rows.slice(0,3).map(evidence).join('')+'</div>'+g.rows.slice(3).map(evidence).join('')
+ if(g.endpoints){
+  const e=g.endpoints, note=document.createElement('p');note.className='boundary'
+  note.textContent=(e.low>0||!e.lowInclusive?(e.lowInclusive?'From ':'After ')+fmt(e.low,unit)+' · ':'')+(e.high<1440?(e.highInclusive?'By ':'Before ')+fmt(e.high,unit)+' · ':'')+(empty?'No shared whole minute': 'First selectable minute '+fmt(lo,unit))+' · ○ strict   ● inclusive'
+  box.querySelector('.split').after(note)
+ }
+ if(g.isolated){
+  const info=document.createElement('p')
+  info.className='notice warn'
+  info.textContent='Multiple contexts or units found. This limit is shown separately. Select matching excerpts to compare.'
+  box.append(info)
+ }else if(g.sources.length<docs().length){
+  const missing=docs().map((_,i)=>i).filter(i=>!g.sources.some(s=>s.id===i)).map(letter)
+  const note=document.createElement('p');note.className='notice warn';note.textContent='No checked limit for this decision in '+missing.join(', ')+'. Only the listed sources are tested.';box.append(note)
+ }
+ if(unit==='choice'){
+  const bar=document.createElement('div');bar.className='checks';box.append(bar)
+  const answer=document.createElement('p');box.append(answer)
+  for(const v of [1,0]){
+   const btn=document.createElement('button');btn.textContent=fmt(v,unit)
+   btn.onclick=()=>answer.textContent=btn.textContent+' · '+g.sources.map(s=>letter(s.id)+' '+(v>=s.range[0]&&v<=s.range[1]?'Pass':'Fail')).join(' · ')
+   bar.append(btn);if(v)btn.click()
+  }
+  return
+ }
+ if(single||g.status==='Inconsistent source')return
+ const thresholds=g.rows.flatMap(r=>r.bounds.map(b=>b[1]))
+ const maxT=Math.max(...thresholds), minT=Math.min(...thresholds)
+ const min=time?Math.max(0,minT-20):unit==='members'?1:0
+ const max=time?Math.min(1439,maxT+20):unit==='%'?100:Math.max(min+1,maxT+Math.max(2,Math.ceil(maxT*.3)))
+ let x=time&&g.witnesses.length?g.witnesses[0]:(g.witnesses.find(v=>thresholds.includes(v))??g.witnesses[0]??lo)
+ const sim=document.createElement('div');sim.className='sim';box.append(sim)
+ sim.innerHTML='<div class="split"><b>Test a decision</b><strong aria-live="polite"></strong></div><div class="tracks"></div><input aria-label="Decision slider" type="range" min="'+min+'" max="'+max+'"><div class="inputbar"><input aria-label="Exact decision" '+(time?'type="time"':'type="number" step="1" min="'+min+'" max="'+(unit==='%'?100:Math.max(max,1000000))+'"')+'><span>'+unit+'</span></div>'
+ const slider=sim.querySelector('[type=range]'),value=sim.querySelector('.inputbar input')
+ let preview=null
+ function move(n){
+  const live=preview||g
+  const [lo,hi]=live.range,empty=hi!==null&&lo>hi
+
+  if(!Number.isInteger(n)||n<(time?0:min)||n>(time?1439:unit==='%'?100:Math.max(max,1000000))){value.setCustomValidity('Enter a valid whole value.');value.reportValidity();return}
+  value.setCustomValidity('');x=n
+  slider.min=Math.min(min,n);slider.max=Math.max(max,n);slider.value=n;slider.setAttribute('aria-valuetext',fmt(n,unit))
+  value.value=time?String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'):n
+  const pct=v=>100*(Math.min(+slider.max,Math.max(+slider.min,v))-(+slider.min))/(+slider.max-slider.min)
+  let passed=0
+  sim.querySelector('.tracks').innerHTML=live.sources.map(({id,range:[a,b]})=>{
+   const yes=x>=a&&(b===null||x<=b);passed+=Number(yes)
+   const [l,h]=g.sources.find(s=>s.id===id).range
+   const ghost=preview?'<em style="left:'+pct(l)+'%;width:'+(pct(h??+slider.max)-pct(l))+'%"></em>':''
+   const dots=marker(live.rows.filter(r=>r.source===id).flatMap(r=>r.bounds),pct)
+   return '<div class="trackhead"><span>Document '+letter(id)+'</span><span class="pill '+(yes?'ok':'bad')+'">'+(yes?'Pass':'Fail')+'</span></div><div class="track">'+ghost+dots+(a<=(b??Infinity)?'<span class="t'+id+'" style="left:'+pct(a)+'%;width:'+(pct(b??+slider.max)-pct(a))+'%"></span>':'')+'<b style="left:'+pct(n)+'%"></b></div>'
+  }).join('')
+  if(!empty)sim.querySelector('.tracks').insertAdjacentHTML('beforeend','<div class="trackhead"><b>Shared range</b><small>'+rangeText(live.range,unit)+'</small></div><div class="track"><span style="background:#6741d7;left:'+pct(lo)+'%;width:'+(pct(hi??+slider.max)-pct(lo))+'%"></span><b style="left:'+pct(n)+'%"></b></div>')
+  sim.querySelector('strong').textContent=(preview?'Preview · ':'')+fmt(x,unit)+' · '+passed+'/'+g.sources.length+' pass'
+ }
+ slider.oninput=()=>move(+slider.value)
+ value.onchange=()=>move(time?value.valueAsNumber/60000:value.valueAsNumber)
+ const shortcut=(name,n)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>move(n);sim.querySelector('.inputbar').append(b)}
+ if(g.witnesses.length)shortcut('Show disagreement',g.witnesses[0])
+ if(g.witnesses.length>1&&empty)shortcut('Try other source',g.witnesses.at(-1))
+ if(!empty)shortcut('Try shared value',lo)
+ move(x)
+ if(g.repairs.length){
+  if(g.rows.length===2 && g.rows.every(r=>r.bounds.length===1)){
+   const gap=document.createElement('p')
+   gap.textContent='Gap between valid ranges · '+fmt(lo-hi,unit)
+   box.append(gap)
+  }
+  const d=document.createElement('div');box.append(d)
+  d.innerHTML='<b>Preview a change</b><p class="muted">Each option satisfies the other checked limits. Original text stays unchanged.</p><div class="checks"></div><div role="status"></div>'
+  function option(name,edits){
+   const b=document.createElement('button');b.textContent=name
+   b.onclick=()=>{
+    const rows=structuredClone(g.rows)
+    for(const p of edits)rows[p.i].bounds[p.j][1]=p.v
+    box.querySelector('.scenario')?.replaceChildren()
+    preview=solvePreview(rows)
+    sim.classList.add('preview');move(preview.range[0])
+    const status=d.lastChild;status.className='notice ok'
+    status.textContent='Hypothetical shared range · '+rangeText(preview.range,unit)+' · Dashed lines show the original. '
+    const undo=document.createElement('button');undo.textContent='Undo'
+    undo.onclick=()=>{preview=null;sim.classList.remove('preview');move(x);status.replaceChildren();status.className=''}
+    status.append(undo)
+    const values=editSources(g,edits)
+    if(values){
+     const apply=document.createElement('button');apply.textContent='Apply to source and recheck'
+     apply.onclick=()=>{edit(values);go.click()};status.append(apply)
+    }
+   }
+   d.querySelector('.checks').append(b)
+  }
+  for(const p of g.repairs)option(letter(p.source)+' · '+signs[g.rows[p.i].bounds[p.j][0]]+' '+p.n+' → '+p.v,[p])
+  if(g.compromise)option('Compromise · '+fmt(g.compromise.mid,unit),g.compromise.edits)
+ }
+ // Manual changes are scenarios only. Never replace the verified evidence or export.
+ if(!time&&g.rows.every(r=>!r.originalUnit)){
+  const inspect=document.createElement('details')
+  inspect.innerHTML='<summary>Test a different interpretation</summary><p>These changes affect the simulation only. The source, calculation and export stay unchanged.</p>'
+  const copy=structuredClone(g.rows)
+  copy.forEach((r,i)=>r.bounds.forEach(([op,n],j)=>{
+   const row=document.createElement('label');row.className='checks';row.textContent='Document '+letter(r.source)+' · '+unit+' '
+   const select=document.createElement('select'), number=document.createElement('input')
+   select.setAttribute('aria-label','Comparison for '+letter(r.source))
+   for(const [key,symbol] of Object.entries(signs))select.add(new Option(symbol,key,false,key===op))
+   number.type='number';number.min=0;number.max=1000000;number.value=n;number.required=true
+   number.setAttribute('aria-label','Boundary for '+letter(r.source))
+   number.onchange=select.onchange=()=>{if(number.reportValidity())copy[i].bounds[j]=[select.value,+number.value]}
+   row.append(select,number);inspect.append(row)
+  }))
+  const run=document.createElement('button');run.textContent='Simulate changes'
+  const cancel=document.createElement('button');cancel.textContent='Restore original'
+  const info=document.createElement('p');info.className='scenario'
+  run.onclick=()=>{
+   if([...inspect.querySelectorAll('input')].some(n=>!n.reportValidity()))return
+   const prior=box.querySelector('[role=status]');if(prior){prior.replaceChildren();prior.className=''}
+   preview=solvePreview(copy);sim.classList.add('preview');move(x)
+   info.textContent='Manual scenario · '+preview.status+' · '+rangeText(preview.range,unit)
+   sim.scrollIntoView({block:'center'})
+  }
+  cancel.onclick=()=>{preview=null;sim.classList.remove('preview');move(x);info.textContent='Original simulation restored.'}
+  inspect.append(run,cancel,info);box.append(inspect)
+ }
+ const trace=document.createElement('details')
+ trace.innerHTML='<summary>See the original calculation</summary>'+g.sources.map(s=>'<p>Document '+letter(s.id)+' allows '+rangeText(s.range,unit)+'</p>').join('')+'<p>'+(empty?'The highest minimum exceeds the lowest maximum.':'Intersecting these ranges gives '+rangeText(g.range,unit)+'.')+(time?' Times use whole-minute precision.':'')+'</p>'
+ box.append(trace)
+ const details=document.createElement('details')
+ const draft='Could you clarify which '+g.key.toLowerCase()+' requirement applies? '+g.rows.map(r=>'Document '+letter(r.source)+' says “'+r.quote+'”').join(' ')+(empty?' I cannot find a shared value under these limits.':' I read the shared range as '+rangeText(g.range,unit)+'. Is that correct?')
+ details.innerHTML='<summary>Clarification draft</summary><p>'+escapeHTML(draft)+'</p><button class="pill">Copy clarification</button>'
+ const copy=details.querySelector('button')
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(draft);copy.textContent='Copied'}catch{copy.textContent='Select the draft above to copy'}}
+ box.append(details)
+}
+function render(data){
+ out.hidden=false
+ const matches=data.groups.filter(g=>g.sources.length>1).length
+ out.innerHTML='<div class="split"><h2>'+(matches?matches+' shared decision'+(matches===1?'':'s'):'No confirmed match')+'</h2><span class="pill">'+escapeHTML(data.model?data.mode+' · '+data.model:data.mode)+'</span></div><p class="muted">'+data.count+' candidate clauses · '+data.reviews.length+' review items · Results apply only to the checked wording.</p>'
+ if(data.reviews.length&&matches)out.innerHTML+='<div class="notice warn"><b>Partial result.</b> Some clauses could not be checked. Slider results cover only the cited bounds.</div>'
+ if(data.warning)out.innerHTML+='<div class="notice warn">'+escapeHTML(data.warning)+'</div>'
+ if(data.reviews.length){
+  const groups=new Map()
+  for(const r of data.reviews){if(!groups.has(r.reason))groups.set(r.reason,[]);groups.get(r.reason).push(r)}
+  const low=r=>/unclear|supported unit|comparison phrase/.test(r)
+  out.innerHTML+='<details class="notice warn"'+(data.reviews.length<8?' open':'')+'><summary>Review excluded clauses · '+data.reviews.length+'</summary>'+[...groups].sort(([a],[b])=>Number(low(a))-Number(low(b))).map(([reason,items])=>'<details><summary>'+items.length+' · '+escapeHTML(reason)+'</summary>'+items.map(evidence).join('')+'</details>').join('')+'</details>'
+ }
+ if(!matches)out.innerHTML+='<p>Check that both sources describe the same action and include explicit limits and units.</p>'
+ data.groups.forEach(display)
+ const down=document.createElement('button');down.className='pill';down.textContent='Export analysis · JSON'
+ down.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='ButYouSaid.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ out.append(down);out.focus({preventScroll:true});out.scrollIntoView({block:'start'})
+}
+go.onclick=async()=>{
+ if(controller){invalidate();return}
+ invalidate();const id=epoch
+ controller=new AbortController();go.textContent='Cancel analysis';notice.textContent='Comparing the supplied clauses…'
+ const current=controller;const timeout=setTimeout(()=>current.abort(),90000)
+ try{
+  if(!semantic.checked){
+   const result=offlineCheck(docs())
+   notice.textContent='';render(result);return
+  }
+  const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json',...(cloud?{'x-bys-cloud':'yes'}:{})},body:JSON.stringify({docs:docs()}),signal:controller.signal})
+  const data=await r.json()
+  if(epoch!==id)return
+  if(!r.ok)throw Error(data.error||'Check your input.')
+  notice.textContent='';render(data)
+ }catch(error){if(epoch===id){
+  notice.textContent=error.message+' '
+  if(semantic.checked){const fallback=document.createElement('button');fallback.textContent='Run in browser';fallback.onclick=()=>{semantic.checked=false;semantic.onchange();go.click()};notice.append(fallback)}
+ }}
+ finally{clearTimeout(timeout);if(epoch===id){controller=null;go.innerHTML='Compare instructions '+icon('arrow')}}
+}
+</script></body></html>

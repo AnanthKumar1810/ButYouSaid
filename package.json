@@ -1,0 +1,11 @@
+{
+  "name": "butyousaid-semantic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/compile.mjs",
+    "dev": "python main.py",
+    "test": "node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs && node tests/real.mjs",
+    "test:live": "node tests/live.mjs"
+  }
+}

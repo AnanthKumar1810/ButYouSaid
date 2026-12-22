@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "id": "T01",
+      "url": "https://www.losandes.com.ar/hackathon-industrias-creativas-e-inclusion-financiera",
+      "quote": "Los participantes deberán presentarse en equipos de hasta 6 personas debiendo contar con su propio equipamiento (PC, tablet, etc.).",
+      "expected": [
+        "Team size",
+        "members",
+        1,
+        6
+      ]
+    },
+    {
+      "id": "T02",
+      "url": "https://ecosistemaraucania.cl/innspira/",
+      "quote": "Deben estar compuestos por un mínimo de 2 y un máximo de 5 personas.",
+      "expected": [
+        "Team size",
+        "members",
+        2,
+        5
+      ]
+    },
+    {
+      "id": "T03",
+      "url": "https://rmresidential.ca/contact-us",
+      "quote": "We will get back to you within 2 business days.",
+      "expected": null
+    },
+    {
+      "id": "T04",
+      "url": "https://probation.sbcounty.gov/about-us/join-the-team/volunteer-opportunities/volunteers-in-probation/",
+      "quote": "Must be at least 21 years old",
+      "expected": [
+        "Age",
+        "years",
+        21,
+        null
+      ]
+    },
+    {
+      "id": "T05",
+      "url": "https://assets.montgomerycountymd.gov/files/Volunteer_Handbook_2025.pdf#page=4",
+      "quote": "Must be at least 21 years old.",
+      "expected": [
+        "Age",
+        "years",
+        21,
+        null
+      ]
+    },
+    {
+      "id": "T06",
+      "url": "https://www.cms.gov/files/document/asp-data-collection-system-certifier-user-guide.pdf#page=29",
+      "quote": "Maximum file size is 10 MB.",
+      "expected": [
+        "File size",
+        "MB",
+        0,
+        10
+      ]
+    },
+    {
+      "id": "T07",
+      "url": "https://www.tdhca.texas.gov/sites/default/files/pmcdocs/23-CMTS-Training-Handout.pdf#page=13",
+      "quote": "Maximum file size is 10 MB",
+      "expected": [
+        "File size",
+        "MB",
+        0,
+        10
+      ]
+    },
+    {
+      "id": "T08",
+      "url": "https://lafabricaderenca.cl/wp-content/uploads/2022/05/Bases_DMR.pdf.pdf#page=4",
+      "quote": "máximo de 5 personas por equipo.",
+      "expected": [
+        "Team size",
+        "members",
+        1,
+        5
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      1,
+      2,
+      "One stricter",
+      2,
+      5
+    ],
+    [
+      4,
+      5,
+      "Equivalent",
+      21,
+      null
+    ],
+    [
+      6,
+      7,
+      "Equivalent",
+      0,
+      10
+    ],
+    [
+      1,
+      8,
+      "One stricter",
+      1,
+      5
+    ]
+  ]
+}

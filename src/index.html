@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ButYouSaid · Compare instructions</title><link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body><header><nav><a href="/" class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#6848da" d="M3 5h23q5 0 5 5v13q0 5-5 5H13l-9 7V28Q0 28 0 23V10q0-5 3-5"/><path fill="#b5f4d9" stroke="#292043" stroke-width="1.5" d="M15 15h19q4 0 4 4v10q0 4-4 4v5l-7-5H15q-4 0-4-4V19q0-4 4-4Z"/><path d="M18 22h4v5m5-5h4v5" stroke="#292043" stroke-width="2.8" fill="none"/></svg>ButYouSaid</a><div class="tools"><button id="help"><i data-icon="help"></i>How it works</button><button id="reset"><i data-icon="undo"></i>Reset</button></div></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow"><span></span> Document comparison</div><h1>Do the rules <em>agree?</em></h1><p>Compare instructions side by side, spot conflicts and test what works for both.</p></div>
+<svg class="art" viewBox="0 0 330 160" aria-hidden="true">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle r="1.2" cx="5" cy="5" fill="#cfc6f4"/></pattern></defs>
+<rect x="8" y="14" width="310" height="135" fill="url(#grid)"/>
+<path d="M15 108C-4 61 148 90 248 99S334 47 290 45" stroke="#9281d6" stroke-dasharray="5 5" fill="none" stroke-width="1.6"/>
+<g transform="translate(65 30) rotate(-13 46 52)" stroke="#493983" stroke-width="1.8">
+<rect width="91" height="110" x="-4" y="4" rx="9" fill="#9982ea"/><rect width="91" height="110" rx="9" fill="#e9e2ff"/><path d="M16 20h25M16 37h59M16 67h50M16 79h60M16 91h32" stroke-linecap="round" stroke-width="3"/><rect x="14" y="45" width="62" height="13" rx="2" fill="#b59cff" stroke="none"/><path d="M16 51h54"/></g>
+<g transform="translate(168 21) rotate(11 46 52)" stroke="#30284b" stroke-width="1.8">
+<rect width="91" height="110" x="4" y="4" rx="9" fill="#85d3bb"/><rect width="91" height="110" rx="9" fill="#f7fffc"/><path d="M16 20h25M16 37h59M16 67h50M16 79h60M16 91h32" stroke-linecap="round" stroke-width="3"/><rect x="14" y="45" width="62" height="13" rx="2" fill="#88ecc5" stroke="none"/><path d="M16 51h54"/></g>
+<circle cx="161" cy="84" r="25" fill="#6948d6" stroke="#322752" stroke-width="2"/><path d="M148 79h25l-7-7m7 17h-25l7 7" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M42 19l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM282 104l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#ffdb83" stroke="#473475" stroke-width="1.5"/></svg>
+</section>
+<section id="workspace"><div class="samples"><strong>Try an example</strong><div id="examples"></div></div>
+<div id="editors"></div><div class="actions"><button id="add"><i data-icon="plus"></i>Add document</button><button class="primary" id="compare">Compare instructions <i data-icon="arrow"></i></button></div>
+<div class="note"><i data-icon="lock"></i><span id="privacy">On device · Your text stays in this browser.</span><label id="provider" hidden><input id="semantic" type="checkbox"> Use local MiniLM</label></div></section>
+<div id="message" role="status"></div><section id="results" hidden tabindex="-1"></section>
+<footer><span>ButYouSaid</span><span>Check the source wording before acting on a result.</span></footer></main>
+<dialog id="guide"><button id="close">Close ×</button><h2>How it works</h2><p><b>1. Paste comparable clauses.</b> Use one sentence per limit and include the actor, action, unit and boundary. You can import plain text or Markdown. Use the same actor and context across documents. Only paste non-sensitive material.</p><p><b>2. Check the evidence.</b> A small on-device text classifier groups supported English instructions. A parser checks numbers and comparison language. Start the Python app for local multilingual topic matching, PDF text and English OCR. A cosine score measures topic similarity. It is not a probability. Review the match and the original wording. No external inference service is used.</p><p><b>3. Try a value.</b> The solver intersects whole-number ranges. Move the slider to see each result. Times use whole minutes on the same day in IST or UTC. “Between” includes both ends.</p><p><b>Scope.</b> Try team sizes, age, response deadlines, payments, file sizes, attendance and clock times. Use the same units and unambiguous conditions. Review unclear, unrelated or omitted clauses yourself. Results cover recognized checks only.</p></dialog>
+<script>/*CLIENT*/</script></body></html>

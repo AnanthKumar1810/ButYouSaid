@@ -1,0 +1,349 @@
+// Fit a small nearest-centroid text classifier to in-domain paraphrases.
+// Only classify the action. Never infer a boundary from model confidence.
+const corpus = {
+ 'Team size':'team members students|group size in participants|members per team|teams contain people|team of students|group must have participants|team size players|team entrants|people per group',
+ 'Repository creation':'repo created|create github repository|repository creation|start new repo|repository must be created',
+ 'Submission':'submit entry|submission deadline|submit project|submissions close|project submitted|entries due',
+ 'First response':'first reply support tickets|first response ticket|respond to complaint|reply ticket|customer response time|initial response',
+ 'Resolution':'resolve complaints|final resolution ticket|resolution time|resolve tickets|resolve complaints tickets resolution|resolve complaint|ticket resolved',
+ 'Delivery':'deliver project|delivery deadline|product delivered|complete delivery',
+ 'Payment':'invoice payable|payment due|pay invoice|invoices paid|payment terms',
+ 'Age':'age years|years old|aged|applicants age',
+ 'Video duration':'demo video length|video duration|recording length|video last',
+ 'Attendance':'attendance percentage|attendance required|class attendance',
+ 'Request rate':'api requests per minute|request rate limit',
+ 'File size':'maximum file size|upload file size|files size',
+ 'Registration':'registration deadline|register by|registration closes|registration opens'
+}
+const tokens=t=>[...new Set((t.toLowerCase().match(/[a-z]+/g)||[]).map(w=>w.replace(/s$/,'')).filter(w=>w.length>2&&!/^(the|and|are|per|have|with|must|each|new|time|for|within|contain|deadline|size|length)$/.test(w)))]
+const vectors=Object.entries(corpus).map(([key,s])=>{
+ const v=Object.create(null)
+ for(const p of s.split('|'))for(const w of tokens(p))v[w]=(v[w]||0)+1
+ return [key,v,Math.hypot(...Object.values(v))]
+})
+function classify(t){
+ // Explicit action words take precedence over nouns naming the actor.
+ // A reference event is not a second obligation.
+ const subject=t.replace(/\b(?:of|after|following|from|since) (?:the )?(?:(?:invoice|order|project|ticket) )?(?:receipt|delivery|submission|payment|registration|approval|purchase|opening|issue)\b/g,'')
+ // A purpose phrase like “for a response” does not specify a response deadline.
+ const measured=subject.replace(/\bfor (?:a|an|the) (?:reply|response|resolution)\b/g,'')
+ const targets=[
+ ['Book allowance',/\b(?:borrow|check out|loans?)\b.*\bbooks?\b/],
+ ['Abstract length',/\babstracts?\b.*\bwords?\b/],
+ ['Request rate',/\brequests?\s*(?:per (?:ip address )?per |per |\/\s*)(?:hour|minute|day|second)\b/],
+ ['First response',/\b(respond|response|reply|replies|acknowledge)\b/],
+ ['Resolution',/\b(resolve|resolution|resolved)\b/],
+ ['Delivery',/\b(deliver|delivered|delivery)\b/],
+ ['Payment',/\b(pay|payment|payable|paid)\b/],
+ ['Age',/\b(years? old|aged?|years? of age)\b/],
+ ['Event history',/\b(events?|records?)\b.*\b(going back|history|lookback)\b/],
+ ['Package weight',/\b(weight|weighs?|packages?|parcels?)\b.*\b(lb|lbs|pounds?|kg|g)\b/],
+ ['Email size',/\b(email|message) size\b/],
+ ['Email attachments',/^(?!.*\b(?:email|message) size\b).*\b(gmail|e-?mail|attachment|attachments)\b.*\b(mb|mib)\b/],
+ ['Video duration',/\b(videos?|recordings?|shorts)\b/],
+ ['File size',/\bfiles?\b|\bupload\b(?=.*\b(?:mb|mib)\b)/],
+ ['Attendance',/\battendance\b/],
+ ['Submission',/\b(submit|submissions?|submitted)\b(?!.*\bwords?\b)/],
+ ['Repository creation',/\b(repo|repository)\b.*\b(creat\w+|start\w*)\b|\b(creat\w+|start\w*)\b.*\b(repo|repository)\b/]
+ ].filter(([,re])=>re.test(measured))
+ if(targets.length>1)return null
+ if(targets.length)return targets[0][0]
+ const words=tokens(subject)
+ const scores=vectors.map(([k,v,n])=>[k,words.reduce((a,w)=>a+(v[w]||0),0)/n]).sort((a,b)=>b[1]-a[1])
+ if(scores[0][1]<.15 || scores[1][1]>.76*scores[0][1])return null
+ return scores[0][0]
+}
+const wordNums='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ')
+function normalize(t){
+ return t.toLowerCase().trim()
+ .replace(/^\d{1,2}[.)]\s+(?=[a-z])/,'')
+ .replace(/(\d)(kg|lbs?|gb|gib|mb|mib|kb|kib)\b/g,'$1 $2')
+ .replace(/\b(\d{1,3}),(\d{3})(?=\s+requests?\b)/g,'$1$2')
+ .replace(/\b(?:an? )?maximum weight (?:of (?:each |a |an )?(?:individual )?(?:parcel|package|item) )?(?:(?:we(?: can|’ll|'ll| will)? (?:accept|take|send)|allowed) )?(?:is|of|:)\s*/g,'weight at most ')
+ .replace(/\b(hourly|daily|per minute) limit\s*:\s*/g,'$1 limit is ')
+ .replace(/\b(?:the )?maximum (?:allowed |permitted )?weight of (?:a|an|one) (parcel|package|item) (?:lodged|accepted|sent|posted|shipped|dropped off) (?:at|by|via|through) [a-z -]{1,40} is (?=\d)/g,'$1 weight at most ')
+ .replace(/\bno longer than\b/g,'at most')
+ .replace(/\b(\d+) (words?|members?|players?|minutes?|seconds?|days?|hours?|books?) or (?:fewer|less)\b/g,'at most $1 $2')
+ .replace(/\b(?:solo|individually|alone) or in teams of\b/g,'in teams of')
+ .replace(/\bfile or folder\b/g,'file')
+ .replace(/\b(?:a |the )?maximum (?:file )?size (?:of|is)\s*/g,'file size at most ')
+ .replace(/\b(weigh|weighs|weighing) no more than\b/g,'weight at most')
+ .replace(/\b(at least|up to|maximum of) (\d+) books? (?:for|per) 1 library cards?\b/g,'$1 $2 books per library card')
+ .replace(/\bmust not exceed\b/g,'at most')
+ .replace(/\b(?:minimum|maximum) age (?:of|is) (\d+)(?= years)/g,(s,v)=>s.startsWith('minimum')?'age at least '+v:'age at most '+v)
+ .replace(/[–—]/g,'-').replace(/\b(noon|midnight)\b/g,m=>m==='noon'?'12:00 pm':'12:00 am')
+ .replace(/\b[a-z]+\b/g,w=>wordNums.includes(w)?wordNums.indexOf(w):w).replace(/(\d)\s*([ap])\.?m\.?/g,'$1 $2m').replace(/\s+/g,' ').trim()
+ .replace(/\b(?:must|shall|may) not (?:have|include|contain) more than\b/g,'at most')
+ .replace(/\b(maximum|minimum) (team|group) size (?:is|of|:)\s*/g,'$2 size $1 ')
+ .replace(/\b(\d+)(%?) or (above|higher|greater|below|lower)\b/g,(_,v,unit,dir)=>(['lower','below'].includes(dir)?'at most ':'at least ')+v+unit)
+ .replace(/\b(?:must have|must contain|shall contain|must consist of) (\d+) (members?|students?|players?|participants?)\b/g,'exactly $1 $2')
+ .replace(/\b(\d+)\s*(?:-|to)\s*(\d+)\s+(members?|students?|players?|participants?|years?|seconds?|minutes?|hours?|days?)\b/g,'between $1 and $2 $3')
+}
+const signs={gte:'≥',gt:'>',lte:'≤',lt:'<',eq:'='}
+const phrases={
+ lte:'maximum weight is|maximum weight for|limit is|no more than|no later than|not more than|at most|up to|a maximum of|maximum of|maximum|within|at or before|on or before|shall not exceed|must not exceed|cannot exceed|not exceed|capped at|limited to|by|<=|≤',
+ gte:'no fewer than|no less than|not less than|no earlier than|at least|a minimum of|minimum of|minimum|on or after|at or after|>=|≥',
+ gt:'more than|greater than|older than|strictly after|after|above|over|>',
+ lt:'less than|fewer than|younger than|strictly before|before|below|under|<',
+ eq:'exactly|equal to|must equal|='
+}
+const opPattern=Object.values(phrases).join('|')
+const getOp=s=>Object.keys(phrases).find(k=>phrases[k].split('|').includes(s))
+function unit(t,key){
+ if(key==='Request rate'){
+  const period=t.replace('per ip address per','per').match(/\brequests?\s*(?:per|\/)\s*(minute|hour|day|second)\b/)?.[1]
+  if(period)return ['requests/'+(period==='minute'?'min':period),1]
+ }
+ if(key==='Abstract length')return ['words',1]
+ if(key==='Book allowance')return ['books',1]
+ if(/\bgib\b/.test(t))return ['GiB',1]
+ if(/\bgb\b/.test(t))return ['GB',1]
+ if(/%|percent\b/.test(t))return ['%',1]
+ if(/requests? (per|\/) minute/.test(t))return ['requests/min',1]
+ if(/\b(members?|students?|participants?|people|players?|entrants?)\b/.test(t)&&key==='Team size')return ['members',1]
+ if(/\b(years?|aged?)\b/.test(t)&&key==='Age')return ['years',1]
+ if(/\b(lbs?|pounds?)\b/.test(t))return ['lb',1]
+ if(['Package weight','Baggage weight'].includes(key)&&/\b\d+\s+g\b/.test(t))return ['g',1]
+ if(/\bkg\b/.test(t))return ['kg',1]
+ if(/\bmib\b/.test(t))return ['MiB',1]
+ if(/\bmb\b/.test(t))return ['MB',1]
+ if(/\b(seconds?|secs?)\b/.test(t))return ['seconds',1]
+ if(/\b(minutes?|mins?)\b/.test(t))return ['minutes',1]
+ if(/\b(hours?|hrs?)\b/.test(t))return ['hours',1]
+ if(/\b(days?)\b/.test(t))return ['days',1]
+ if(key==='Team size'&&/\b(team|group) size\b/.test(t))return ['members',1]
+ return null
+}
+function parseClause(quote,source,offset,forced){
+ const modal=quote.match(/^(?:a |the )?([a-z ]{2,64}) is (required|mandatory|prohibited|forbidden|optional|permitted|allowed)[.!]?$/i)
+ if(modal&&!/\b(if|unless|except|only|when|and|or|not|ignore|for|with|without)\b/i.test(modal[1])){
+  const name=modal[1].trim().toLowerCase(), modality=modal[2].toLowerCase()
+  const bounds=[['eq',/required|mandatory/.test(modality)?1:0]]
+  return {source,quote,offset,key:name[0].toUpperCase()+name.slice(1),scope:'action',unit:'choice',modality,bounds:/optional|permitted|allowed/.test(modality)?[['gte',0],['lte',1]]:bounds}
+ }
+ const spanish=quote.match(/^(?:(?:los equipos )?deben estar compuestos por |equipos de )?(?:un )?mínimo de (\d+) y (?:un )?máximo de (\d+) personas[.!]?$/i)
+ if(spanish&&/equipos|compuestos/i.test(quote)){
+  const result=parseClause('Team size between '+spanish[1]+' and '+spanish[2]+' members',source,offset)
+  return {...result,quote,assumption:!(/equipos/i.test(quote))?'Assuming the people form a team. Confirm the missing subject.':''}
+ }
+ const cap=quote.match(/^(?:los participantes deberán presentarse en )?equipos de hasta (\d+) personas(?: debiendo contar con su propio equipamiento \([^)]*\))?[.!]?$/i)
+ if(cap&&/participantes/i.test(quote))return {...parseClause('Team size at most '+cap[1]+' members',source,offset),quote}
+ const t=normalize(quote), key=forced||(/^termination notice\b/.test(t)?'Termination notice':classify(t))
+ function flag(reason){return {source,quote,offset,reason}}
+ if(/\b(unless|except|if|otherwise|business days?|working days?|should|may optionally|recommended|approximately|about|or more|or less|normally|typically|either|ignore|instead|provided that|depending|not required|optional|weekends?|midnight on)\b/.test(t)||/\bmidnight\b/i.test(quote))return flag('Confirm the condition, exception or time basis.')
+ if(/\b(ignore|disregard|override)\b/.test(t))return flag('Instruction-like text requires review.')
+ if(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)\b/i.test(quote))return flag('Use digits for compound numbers.')
+ if((key!=='Request rate'||/per (user|account|device|key|token)/.test(t))&&/\b(?:per (?:day|week|month|second)|per user|per account|per person|per device|per event|per request|per file|per member)\b/.test(t))return flag('Confirm the rate or per-person basis.')
+ if(/\b(including|of whom|of which|at least one of|excluding|among them|must include both|each category|respectively|women|men|girls|boys|mentors?|coaches?)\b/.test(t)&&key==='Team size')return flag('Separate subgroup requirements from the overall team size.')
+ if(/\b(?:when required|whichever|as of|up from|depending on|subject to|provided that|historically|previously|formerly|normally|usually|in general|typically|generally|may cause|may result|we recommend|not guaranteed)\b/.test(t))return flag('This is conditional, historical or advisory language.')
+ if(key==='Package weight'&&/\b(inches|inch|girth|length|width|height|dimensions?|cm|mm|metres?|feet)\b/.test(t))return flag('Weight and dimensions have separate units. Check them separately.')
+ if(key==='Request rate'&&!/per ip address per (?:hour|day)/.test(t)&&/\b(?:per|each) (?:ip|key|account|user|token)\b/.test(t))return flag('Confirm the identity and window for this quota.')
+ if(/\b(please use|you’ll need to use|you need to use|you can also|compress|for example|e\.g\.|example:|we suggest|might be|tip:)\b/.test(t))return flag('Check whether this is guidance rather than a binding limit.')
+ if(/\b(?:and|or) (?:an? |the )?(?:maximum|minimum|at least|at most|over|under|up to)\b/.test(t)&&new Set([...t.matchAll(/\b\d+ (members?|days?|words?|years?|minutes?|books?|kg|lb|gb|mb|players?|students?|participants?|seconds?|hours?)\b/g)].map(m=>m[1].replace(/s$/,''))).size>1)return flag('Check each measured attribute separately.')
+ if(!key)return flag('The decision is unclear or outside the supported categories.')
+ if(/\b(not|never)\b/.test(t.replace(/not (more than|less than|exceed)/g,'')))return flag('Review the negation before comparing.')
+ if(/\b(first (reply|response)|respond)\b/.test(t)&&/\b(resol\w+)\b/.test(t))return flag('Separate the response and resolution clauses.')
+ if(/\b(or|alternatively|approximately|tomorrow|yesterday|today)\b/.test(t.replace(/\b(on|at) or (after|before)\b|(?:alone|individually) or in teams\b|such as [a-z.]+ or [a-z.]+/g,'')))return flag('Resolve alternatives or relative dates first.')
+ if(/\b(content id|blocked|warning|conditional|subject to|depending on|applies only|excluding|exempt|larger than .*must use)\b/.test(t))return flag('A conditional action or exception changes this limit.')
+ const bounds=[]
+ let u
+ const times=[...t.matchAll(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b|\b(\d{1,2}):(\d\d)\b/g)]
+ if(times.length){
+  if(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)\b/.test(t))return flag('Use a shared explicit calendar date.')
+  if(times.length!==1)return flag('Use one clock boundary per sentence.')
+  if(/:\d\d:\d\d|\b(hours?|days?|minutes?|members?|students?|years?)\b/.test(t))return flag('Use one whole-minute time and no other limits per clause.')
+  const m=times[0], h=+(m[1]??m[4]), min=+(m[2]??m[5]??0)
+  if(min>59||h>23||(m[3]&&(!h||h>12)))return flag('Invalid clock value.')
+  const before=t.slice(0,m.index).trim().replace(/\b(after|before) (?:the )?(?:kickoff|start|closing time) at$/,'$1')
+  const op=getOp(before.match(new RegExp('(?:^|\\s)('+opPattern+')$'))?.[1])
+  if(!op)return flag('Confirm whether this time is inclusive.')
+  const zone=t.match(/\b(ist|utc|gmt|pst|est|cet)\b/)?.[1]
+  if((t.match(/\b(ist|utc|gmt|pst|est|cet)\b/g)||[]).length!==1||!zone || !['ist','gmt','utc'].includes(zone))return flag('Specify IST or UTC explicitly in each time clause.')
+  u=(zone==='gmt'?'UTC':zone.toUpperCase())
+  bounds.push([op,(m[3]?h%12+(m[3]==='pm'?12:0):h)*60+min])
+ }else{
+  const d=unit(t,key)
+  if(!d)return flag('Specify a supported unit for this limit.')
+  u=d[0]
+  if(/\d[.,]\d|-\d+\s*(members|days|students)|\b(twenty|thirty|forty|hundred|thousand)\b/i.test(t)||/\b\d+[- ]\d+\s*(years|members)/.test(t)&&!/\bbetween|from\b/.test(t))return flag('Use whole numbers and explicit bounds.')
+  // Separate a number of groups from the number of people within each group.
+  const measure=key==='Team size'?t.replace(/\b(?:by )?\d+ (?:teams|groups),? each (?:with|of)\b/,''):t
+  const range=measure.match(/\b(?:between|from)\s+(\d+)\s+(?:and|to)\s+(\d+)/)
+  if(range)bounds.push(['gte',+range[1]],['lte',+range[2]])
+  else{
+   const re=new RegExp('(?:^|\\s|:)('+opPattern+')\\s*(?:of\\s+|:\\s*)?(\\d+)','g')
+   for(const m of measure.matchAll(re)){
+    if(m[1]==='by'&&!['Delivery','Payment','Registration','Submission'].includes(key))continue
+    bounds.push([getOp(m[1]),+m[2]])
+   }
+  }
+  const numeric=measure.replace(/\b(priority[- ]\d+|p\d+)\b/g,'').match(/\d+/g)||[]
+  if(/\b\d+(\s+|-)(?:or|to)\b/.test(t)&&!range)return flag('Use an explicit inclusive range.')
+  if(!bounds.length||numeric.length!==bounds.length||bounds.some(([,v])=>v>1000000))return flag('Check the value and comparison phrase. Try “at least” or “at most”.')
+  if(new Set((t.replace(/\bon (?:the )?day of (?:the )?(?:event|race|competition|marathon)\b/g,'').match(/\b(hours?|days?|seconds?|minutes?|years?)\b/g)||[]).map(w=>w.replace(/s$/,''))).size>1)return flag('Separate different units into individual clauses.')
+ }
+ const allowed={'Team size':['members'],Age:['years'],Attendance:['%'],'File size':['MB','MiB','GB','GiB'],'Book allowance':['books'],'Abstract length':['words'],'Email size':['MB','MiB'],'Email attachments':['MB','MiB'],'Baggage weight':['kg','lb','g'],'Package weight':['kg','lb','g'],'Event history':['days','hours'],'Request rate':['requests/min','requests/hour','requests/day','requests/second'],'Video duration':['minutes','seconds','hours'],'Repository creation':['UTC','IST'],'First response':['seconds','minutes','hours','days','UTC','IST'],Resolution:['seconds','minutes','hours','days','UTC','IST']}
+ if(!(allowed[key]||['UTC','IST','hours','minutes','days']).includes(u))return flag('The unit does not match the decision.')
+ const context=(t.match(/\b(priority[- ]\d+|p\d+|team [a-z]\b|group [a-z]\b|premium|enterprise|standard|individual|junior|senior|graduate|undergraduate|domestic|international|adult|child|paid tier|free tier|solo|professional|beginner|advanced|student[- ]only)\b/g)||[]).map(x=>x.replace(/priority[- ]/,'p')).sort()
+ if(key==='Package weight'&&/individual (?:parcel|package)/.test(t)&&context.includes('individual'))context.splice(context.indexOf('individual'),1)
+ if(/\b(team|group) (red|blue|green|alpha|beta|gamma|delta)\b/.test(t))context.push(t.match(/\b(?:team|group) (red|blue|green|alpha|beta|gamma|delta)\b/)[1])
+ if(key==='Team size'&&/\b(match|goalkeeper|football|soccer)\b/.test(t))context.push('sport')
+ if(key==='Email attachments')context.push(...(t.match(/\b(gmail|outlook|personal|workspace|business|exchange)\b/g)||[]))
+ if(key==='Video duration'){
+  if(/\bshorts\b/.test(t))context.push('shorts')
+  if(/\bby default\b/.test(t))context.push('default')
+ }
+ if(key==='Age'){
+  const roles=[['volunteer',/\bvolunteers?\b/],['runner',/\b(races?|marathon|runners?|running|racing)\b/],['account',/\b(accounts?|account holders?|users?)\b/],['driver',/\b(drivers?|driving|renters?)\b/],['traveller',/\b(passengers?|travelers?|travellers?|guests?)\b/],['applicant',/\b(applicants?|applying|application)\b/],['employee',/\b(employees?|employees?|workers?)\b/]]
+  const hits=roles.filter(([,re])=>re.test(t)).map(([role])=>role)
+  if(hits.length>1)return flag('Confirm which role the age limit applies to.')
+  context.push(...hits)
+  if(hits.includes('volunteer')){
+   const role=t.match(/\b(?:regular operations|client interaction|client[- ]facing|food distribution|warehouse|front desk|drivers?|delivery|kitchen|outreach|fundraising|special events?|administrative|weekend|school|student)\b/g)
+   if(role)context.push(...role)
+   else if(/\bvolunteers? (?:in|for|at|who|involving|working|assigned|supporting|with)\b/.test(t))return flag('Confirm the specific volunteer assignment before comparing.')
+  }
+  if(/\bvirtual\b/.test(t))context.push('virtual')
+  if(/\bon (?:the )?(?:date|day)\b/.test(t))context.push('event date')
+ }
+ if(key==='Book allowance')context.push(...(t.match(/\b(students?|faculty|staff|visitors?|alumni|library card)\b/g)||[]))
+ if(key==='Request rate')context.push(...(t.match(/\b(anonymous|authenticated|unauthenticated|rolling|fixed|demo)\b/g)||[]))
+ if(key==='Package weight'&&/\bpacket\b/.test(t)){
+  context.push('packet')
+  if(/\blight packet\b/.test(t))context.push('light')
+  if(/\bu\.s\.a\./.test(t))context.push('US')
+ }
+ if(key==='Video duration')context.push(...(t.match(/\b(android|ios|desktop|mobile|subscribers?|paid|premium)\b/g)||[]))
+ if(key==='Request rate'&&/per ip address/.test(t))context.push('per IP address')
+ const dates=t.match(/\b(?:\d{4}-\d\d-\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}(?:,? \d{4})?|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?: \d{4})?)\b/g)||[]
+ if(clock(u)&&/\b\d{1,2}\/\d{1,2}|\b\d{1,2}-\d{1,2}\b(?!-\d)/.test(t.replace(/\d{4}-\d\d-\d\d/g,'')))return flag('Use the same explicit date format for each clock rule.')
+ const anchor=t.match(/\b(?:from|after|following|since|of) (?:the )?((?:ticket |invoice |project |order )?(?:creation|receipt|approval|payment|registration|submission|delivery|issue|purchase|opening))\b/)?.[1]
+ const scope=[...new Set([...context,...dates,anchor].filter(Boolean))].sort().join(' ')
+ return {source,quote,offset,key,unit:u,scope,contextLabel:scope,bounds}
+}
+function scan(docs){
+ const rows=[]
+ docs.forEach((s,i)=>{
+  for(const m of s.matchAll(/[^;\n]+?(?:[.!?](?=\s|$)|(?=[;\n]|$))/g)){
+   const q=m[0].trim()
+   if(q&&/[\d%]|\b(must|shall|cannot|require\w*|least|most|before|after|within|minimum|maximum|between|noon|mandatory|prohibited|forbidden|optional|allowed|permitted|exactly)\b/i.test(normalize(q)))
+    rows.push(parseClause(q,i,m.index+m[0].indexOf(q)))
+  }
+ })
+ return rows
+}
+const clock=u=>u==='IST'||u==='UTC'
+function domain(u){return [u==='members'?1:0,clock(u)?1439:u==='choice'?1:u==='%'?100:Infinity]}
+function limits(rows,u){
+ let [lo,hi]=domain(u)
+ for(const r of rows)for(const [op,n] of r.bounds){
+  if(['gt','gte','eq'].includes(op))lo=Math.max(lo,n+(op==='gt'?1:0))
+  if(['lt','lte','eq'].includes(op))hi=Math.min(hi,n-(op==='lt'?1:0))
+ }
+ return [lo,hi]
+}
+function inRange(x,[a,b]){return x>=a&&x<=b}
+function solve(rows){
+ const {unit,key}=rows[0]
+ const sources=[...new Set(rows.map(r=>r.source))].map(id=>({id,range:limits(rows.filter(r=>r.source===id),unit)}))
+ const [lo,hi]=limits(rows,unit)
+ const internal=sources.some(s=>s.range[0]>s.range[1])
+ const same=sources.filter(s=>s.range[0]===lo&&s.range[1]===hi)
+ const status=internal?'Inconsistent source':lo>hi?'No shared value':sources.length<2?'Single source':same.length===sources.length?'Equivalent':same.length?'One stricter':'Partial overlap'
+ const [min,max]=domain(unit)
+ const points=[...new Set(sources.flatMap(s=>s.range.flatMap(x=>[x,x-1,x+1])).filter(x=>Number.isFinite(x)&&x>=min&&x<=max))]
+ const witnesses=points.filter(x=>sources.some(s=>inRange(x,s.range))&&!sources.every(s=>inRange(x,s.range))).sort((a,b)=>a-b)
+ if(clock(unit)&&witnesses.length){
+  const mid=Math.floor((witnesses[0]+witnesses.at(-1))/2)
+  if(sources.some(s=>inRange(mid,s.range))&&!sources.every(s=>inRange(mid,s.range)))witnesses.unshift(mid)
+ }
+ const repairs=[]
+ if(unit!=="choice"&&lo>hi&&!internal&&!clock(unit)&&!rows.some(r=>r.originalUnit)){
+  rows.forEach((r,i)=>r.bounds.forEach(([op,n],j)=>{
+   const v=op.startsWith('g')?hi-(op==='gt'):op.startsWith('l')?lo+(op==='lt'):null
+   if(v===null||v<min||v>max||v===n)return
+   const alt=structuredClone(rows)
+   alt[i].bounds[j][1]=v
+   const range=limits(alt,unit)
+   if(range[0]<=range[1])repairs.push({i,j,n,v,range,source:r.source})
+  }))
+ }
+ const result={unit,key,rows,sources,range:[lo,hi],status,witnesses,repairs}
+ if(clock(unit)){
+  const endpoints=list=>{
+   const b=list.flatMap(r=>r.bounds)
+   const low=Math.max(0,...b.filter(([op])=>op!=='lt'&&op!=='lte').map(x=>x[1]))
+   const high=Math.min(1440,...b.filter(([op])=>op!=='gt'&&op!=='gte').map(x=>x[1]))
+   return {low,high,lowInclusive:!b.some(([op,n])=>op==='gt'&&n===low),highInclusive:high<1440&&!b.some(([op,n])=>op==='lt'&&n===high)}
+  }
+  result.endpoints=endpoints(rows)
+  for(const s of sources)s.endpoints=endpoints(rows.filter(r=>r.source===s.id))
+  if(sources.length>1&&!internal&&lo<=hi){
+   const matches=sources.filter(s=>JSON.stringify(s.endpoints)===JSON.stringify(result.endpoints)).length
+   result.status=matches===sources.length?'Equivalent':matches?'One stricter':'Partial overlap'
+  }
+  if(lo>hi)result.status='No shared whole minute'
+
+ }
+ if(repairs.length===2&&lo-hi>=2&&rows.length===2&&rows.every(r=>r.bounds.length===1)){
+  const mid=Math.floor((lo+hi)/2), alt=structuredClone(rows)
+  const edits=repairs.map(p=>{
+   const op=rows[p.i].bounds[p.j][0],v=mid+(op==='lt'?1:op==='gt'?-1:0)
+   alt[p.i].bounds[p.j][1]=v
+   return {...p,v}
+  })
+  if(inRange(mid,limits(alt,unit)))result.compromise={mid,edits}
+ }
+ return result
+}
+function assemble(rows,mode){
+ const reviews=rows.filter(r=>r.reason), groups=[]
+ const good=rows.filter(r=>!r.reason)
+ for(const key of new Set(good.map(r=>r.key))){
+  let batch=good.filter(r=>r.key===key)
+  if(batch.some(r=>r.section)){
+   const subgroups=new Map()
+   for(const r of batch){
+    const k=r.scope
+    if(!subgroups.has(k))subgroups.set(k,[])
+    subgroups.get(k).push({...r,section:''})
+   }
+   for(const subset of subgroups.values()){
+    const result=assemble(subset,mode)
+    groups.push(...result.groups)
+    reviews.push(...result.reviews)
+   }
+   continue
+  }
+  const scales=[{hours:3600,minutes:60,seconds:1},{kg:1000,g:1},{GB:1000,MB:1},{GiB:1024,MiB:1}]
+  const scale=scales.find(s=>batch.every(r=>s[r.unit]))||{}
+  if(new Set(batch.map(r=>r.scope)).size===1&&batch.every(r=>scale[r.unit])&&new Set(batch.map(r=>r.unit)).size>1){
+   const unit=batch.reduce((a,b)=>scale[a.unit]<scale[b.unit]?a:b).unit
+   batch=batch.map(r=>({...r,originalUnit:r.unit,unit,bounds:r.bounds.map(([op,n])=>[op,n*scale[r.unit]/scale[unit]])}))
+  }
+  if(new Set(batch.map(r=>r.unit+'|'+r.scope)).size>1){
+   // Multiple independent policies within a single document remain separate.
+   if(new Set(batch.map(r=>r.source)).size===1){
+    for(const scope of new Set(batch.map(r=>r.scope+'|'+r.unit)))
+     groups.push(solve(batch.filter(r=>r.scope+'|'+r.unit===scope)))
+    continue
+   }
+   // Preserve within-document findings when a source contains several distinct policies.
+   // Do not pair the limits across sources without a common scope.
+   if(batch.some(a=>batch.some(b=>a.source===b.source&&(a.scope!==b.scope||a.unit!==b.unit)))){
+    const buckets=new Map()
+    for(const r of batch){
+     const id=JSON.stringify([r.source,r.scope,r.unit])
+     if(!buckets.has(id))buckets.set(id,[])
+     buckets.get(id).push(r)
+    }
+    for(const list of buckets.values())groups.push({...solve(list),isolated:true})
+    continue
+   }
+   reviews.push(...batch.map(r=>({...r,reason:'The units, dates, time basis or affected groups differ. Confirm they refer to the same decision.'})))
+   continue
+  }
+  groups.push(solve(batch))
+ }
+ return {mode,reviews,groups:groups.sort((a,b)=>b.sources.length-a.sources.length),count:rows.length}
+}

@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "id": "D01",
+      "url": "https://slack.com/intl/en-gb/help/articles/201330736-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92-Slack-%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B-Add-files-to-Slack",
+      "quote": "Members and guests can add files up to 1 GB in size.",
+      "expected": [
+        "File size",
+        "GB",
+        0,
+        1
+      ]
+    },
+    {
+      "id": "D02",
+      "url": "https://help.dropbox.com/create-upload/add-files?fallback=true",
+      "quote": "Each file or folder uploaded on dropbox.com can be up to 350 GB.",
+      "expected": [
+        "File size",
+        "GB",
+        0,
+        350
+      ]
+    },
+    {
+      "id": "D03",
+      "url": "https://help.dropbox.com/sync/upload-limitations?fallback=true",
+      "quote": "If the file you want to upload is larger than 375 GB, download the Dropbox desktop app on your computer and upload it from there.",
+      "expected": null
+    },
+    {
+      "id": "D04",
+      "url": "https://support.discord.com/hc/hi-in/articles/25444343291031-File-Attachments-FAQ",
+      "quote": "As of August 2026, the free upload limit is 20MB (up from 10MB), and we've aligned how that limit is checked on desktop and mobile so it's consistent and predictable.",
+      "expected": null
+    },
+    {
+      "id": "D05",
+      "url": "https://awesome-presentations.devpost.com/rules",
+      "quote": "1) Teams: You can participate solo or in teams of up to 4 members.",
+      "expected": [
+        "Team size",
+        "members",
+        1,
+        4
+      ]
+    },
+    {
+      "id": "D06",
+      "url": "https://deckathon.devpost.com/rules",
+      "quote": "You can compete individually or in teams of up to 4 people.",
+      "expected": [
+        "Team size",
+        "members",
+        1,
+        4
+      ]
+    },
+    {
+      "id": "D07",
+      "url": "https://prod.nyrr.org/guidelines-and-procedures-age-policy",
+      "quote": "In order to register for a virtual race of any distance, a runner must be at least 18 years of age.",
+      "expected": [
+        "Age",
+        "years",
+        18,
+        null
+      ]
+    },
+    {
+      "id": "D08",
+      "url": "https://www.baa.org/wp-content/uploads/docs/2025-08/2026%20Boston%20Marathon%20Rules%20and%20Policies.pdf#page=5",
+      "quote": "Be at least 18 years of age on the date of the Boston Marathon",
+      "expected": [
+        "Age",
+        "years",
+        18,
+        null
+      ]
+    },
+    {
+      "id": "D09",
+      "url": "https://www.airbnb.com/help/article/3047",
+      "quote": "Airbnb account holders must be at least 18 years old.",
+      "expected": [
+        "Age",
+        "years",
+        18,
+        null
+      ]
+    },
+    {
+      "id": "D10",
+      "url": "https://support.upwork.com/hc/en-us/articles/211067778-Who-s-eligible-to-join-and-use-Upwork?flash_digest=f13c42aa293c2241826232da2c2196243a197e8d",
+      "quote": "Be 18 years old or the age of majority in your country, whichever is older",
+      "expected": null
+    },
+    {
+      "id": "D11",
+      "url": "https://www.canadapost-postescanada.ca/cpc/en/support/kb/sending/sending-faq/size-and-weight-information-for-parcels-and-packages.page",
+      "quote": "Parcel Services shipping in Canada is for people who need to ship documents or parcels. Parcels can have a maximum weight of 30 kg.",
+      "expected": [
+        "Package weight",
+        "kg",
+        0,
+        30
+      ]
+    },
+    {
+      "id": "D12",
+      "url": "https://www.royalmail.com/how-to-weigh-and-measure-a-parcel",
+      "quote": "For UK parcels, the maximum weight we’ll accept is 20kg.",
+      "expected": [
+        "Package weight",
+        "kg",
+        0,
+        20
+      ]
+    },
+    {
+      "id": "D13",
+      "url": "https://www.royalmail.com/packaging-and-sending-heavy-items",
+      "quote": "Please note: the maximum weight of each individual parcel we can send is 20kg.",
+      "expected": [
+        "Package weight",
+        "kg",
+        0,
+        20
+      ]
+    },
+    {
+      "id": "D14",
+      "url": "https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight",
+      "quote": "UPS packages can weight up to a maximum 150 lbs.",
+      "expected": [
+        "Package weight",
+        "lb",
+        0,
+        150
+      ]
+    },
+    {
+      "id": "D15",
+      "url": "https://www.fedex.com/content/dam/fedex/us-united-states/services/PKG_Testing_Under150Lbs.pdf#page=3",
+      "quote": "Both FedEx Ground® and FedEx Express® handle packages up to 150 lbs and no more than 165 inches in combined length plus girth.",
+      "expected": null
+    },
+    {
+      "id": "D16",
+      "url": "https://help.x.com/en/using-x/premium-longer-videos",
+      "quote": "If you aren’t a Premium subscriber, you can still upload videos up to 140 seconds long on any platform.",
+      "expected": null
+    },
+    {
+      "id": "D17",
+      "url": "https://support.tiktok.com/en/business-and-creator/tiktok-series/about-tiktok-series?lang=en",
+      "quote": "A Series can include up to 80 videos, each ranging from 30 seconds to 20 minutes long.",
+      "expected": null
+    },
+    {
+      "id": "D18",
+      "url": "https://library.dts.edu/Pages/TL/Serv/house_rules.pdf#page=10",
+      "quote": "For example, faculty may have up to 100 books at one time, but guests (courtesy card users) may have only five at once.",
+      "expected": null
+    },
+    {
+      "id": "D19",
+      "url": "https://atria.edu/assets/pdf/library/Library_Policy.pdf#page=1",
+      "quote": "Each student member is entitled to borrow up to 4 books for 1 library cards.",
+      "expected": [
+        "Book allowance",
+        "books",
+        0,
+        4
+      ]
+    },
+    {
+      "id": "D20",
+      "url": "https://api.nasa.gov/assets/html/authentication.html",
+      "quote": "Hourly Limit: 1,000 requests per hour",
+      "expected": [
+        "Request rate",
+        "requests/hour",
+        0,
+        1000
+      ]
+    },
+    {
+      "id": "D21",
+      "url": "https://www.physics.indiana.edu/documents/student-portal/dissertation-guide.pdf#page=15",
+      "quote": "The abstract is double-spaced and limited to 350 words.",
+      "expected": [
+        "Abstract length",
+        "words",
+        0,
+        350
+      ]
+    },
+    {
+      "id": "D22",
+      "url": "https://ijms.pitt.edu/IJMS/about/submissions/manuscriptPreparation",
+      "quote": "When required for the selected article type, the abstract must not exceed 250 words.",
+      "expected": null
+    },
+    {
+      "id": "D23",
+      "url": "https://www.boa.ac.uk/annual-congress/abstracts/abstract-instructions.html",
+      "quote": "Abstracts should be no more than 300 words, formatted in Microsoft Word, and single-spaced, using size 12 Calibri font.",
+      "expected": null
+    },
+    {
+      "id": "D24",
+      "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061206",
+      "quote": "A user on a free or free with credit card account can host meetings with up to 100 participants, but the meetings are limited to 40 minutes.",
+      "expected": null
+    }
+  ],
+  "pairs": [
+    [
+      1,
+      2,
+      "One stricter",
+      0,
+      1
+    ],
+    [
+      5,
+      6,
+      "Equivalent",
+      1,
+      4
+    ],
+    [
+      7,
+      9,
+      "Separate"
+    ],
+    [
+      8,
+      9,
+      "Separate"
+    ],
+    [
+      11,
+      12,
+      "One stricter",
+      0,
+      20
+    ],
+    [
+      12,
+      13,
+      "Equivalent",
+      0,
+      20
+    ],
+    [
+      13,
+      14,
+      "Separate"
+    ],
+    [
+      19,
+      21,
+      "Separate"
+    ],
+    [
+      16,
+      17,
+      "Separate"
+    ],
+    [
+      3,
+      1,
+      "Separate"
+    ]
+  ]
+}

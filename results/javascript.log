@@ -1,0 +1,78 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs && node tests/real.mjs
+
+✔ 01 strict minutes (14.176493ms)
+✔ 02 contradiction and repairs (3.722517ms)
+✔ 03 exact endpoint (0.609835ms)
+✔ 04 open endpoint (1.570452ms)
+✔ 05 overlap (0.600851ms)
+✔ 06 equivalent (0.424273ms)
+✔ 07 payment (0.841877ms)
+✔ 08 response vs resolution (0.599229ms)
+✔ 09 business days (0.30996ms)
+✔ 10 exception (0.322409ms)
+✔ 11 incorrect quote and value (1.105016ms)
+✔ 12 operator reversal (0.338984ms)
+✔ 13 unicode duplicate locations (2.047606ms)
+✔ 14 instruction-like clause (0.260886ms)
+✔ 15 input limits (8.118244ms)
+✔ 18 internally inconsistent (0.531997ms)
+✔ 19 group repairs (1.395877ms)
+✔ 20 no rules (0.138349ms)
+✔ HTTP root, health and compare (1.88532ms)
+✔ scope, priority, units and date mismatch (1.012056ms)
+✔ written amounts (0.359705ms)
+✔ unit and action disambiguation (0.836639ms)
+✔ exhaustive 2500 operator pairs against independent discrete oracle (36.79715ms)
+✔ compound number needs review (0.583505ms)
+✔ multiple topics, exact date, unrelated targets (0.963021ms)
+✔ service preset and team labels (0.706251ms)
+✔ Evidence verifier rejects mismatched unit and scope (0.691329ms)
+✔ Compare source excerpts as different policies (3.030757ms)
+✔ team subgroups are not treated as total team size (0.121724ms)
+✔ natural bounded ranges and negation (4.503601ms)
+✔ convert duration units before solving and respect strict endpoints (0.677788ms)
+✔ payment anchor is not the delivery deadline (0.484996ms)
+✔ two unrelated speaker roles cannot produce a global pass (0.924673ms)
+✔ file units and quota windows remain distinct (0.841266ms)
+✔ component constraints cannot become team minima or shipping maxima (0.151771ms)
+✔ age constraints keep assignment qualifications (0.347738ms)
+✔ amounts per hour are not per IP caps (0.178581ms)
+✔ larger local clauses remain bounded (8.369125ms)
+✔ preserve scoped limits in mixed policies without unsafe cross-source grouping (0.583425ms)
+✔ Strict and inclusive clocks with identical minute samples (13.079269ms)
+✔ Compromise verified against a third restriction (4.979693ms)
+✔ Modal comparison (0.838992ms)
+✔ T02 family and a non-team counterexample (1.745517ms)
+✔ Termination (1.264888ms)
+✔ Gemini mock validates topic, exact operator and exceptions, handles provider failure (14.920872ms)
+✔ Cloud requests cannot silently degrade to local parsing (0.367808ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.807232
+1 Events PASS Local engine Team size [ 1, 4 ]
+2 Events PASS Local engine Team size [ 1, 4 ]
+3 Events PASS Local engine Team size [ 1, 4 ]
+4 Events PASS Local engine Team size [ 2, 4 ]
+5 Video PASS Local engine Video duration [ 0, 3 ]
+6 Video PASS Local engine A conditional action or exception changes this limit. 
+7 Mail PASS Local engine Email attachments [ 0, 25 ]
+8 Shipping PASS Local engine Package weight [ 0, 70 ]
+9 API PASS Local engine Event history [ 0, 30 ]
+10 Sport PASS Local engine Team size [ 1, 11 ]
+11 Air travel PASS Local engine Confirm the condition, exception or time basis. 
+12 Software PASS Local engine A conditional action or exception changes this limit. 
+13 Event timing PASS Local engine Repository creation [ 721, 1439 ]
+14 Event timing PASS Local engine Repository creation [ 706, 1439 ]
+15 Event PASS Local engine Team size [ 1, 5 ]
+16 Video PASS Local engine Video duration [ 0, 15 ]
+17 Shipping PASS Local engine Package weight [ 0, 70 ]
+18 Mail PASS Local engine Email size [ 0, 20 ]
+19 Event PASS Local engine Team size [ 1, 5 ]
