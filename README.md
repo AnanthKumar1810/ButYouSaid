@@ -1,49 +1,119 @@
+<div align="center">
+
+<img src="docs/mark.svg" width="68" height="68" alt="">
+
 # ButYouSaid
 
+**Can you follow both sets of instructions?**
+
+Compare two or three documents, see the exact words behind a conflict, and test a change before you make it.
+
+[**Open the demo**](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) · [Try it in a minute](#try-it-in-a-minute) · [Run locally](docs/setup.md) · [Deploy on Vercel](docs/setup.md#deploy-on-vercel) · [Verify the results](docs/verification.md) · [Release report](RELEASE-10.md)
+
+No account, API key or installation required for the browser demo.
+
+</div>
+
+## Try it in a minute
+
+An event page requires **at least five members**. The registration form accepts **at most three**. Can a team of four register?
+
+1. Open the [demo](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site), select **Team size** and click **Compare instructions**. You should see two shared decisions. Each decision appears in both documents, even when the rules disagree.
+2. Enter **4** under **Test a decision**. Both documents fail. Use **Locate in A** to check the highlighted sentence.
+3. Select **Compromise · 4 members**. Both limits move to four in the preview. The dashed marks show the original limits. Choose **Undo** to discard the preview.
+4. Preview the compromise again and select **Apply to source and recheck**. The editable copies now agree on four. The live demo link is still required by A and prohibited by B.
+5. Open **Clarification draft** to see what you could ask the organizer. **Export analysis · JSON** saves the checked evidence and results.
+
+| Team size | A requires ≥ 5 | B requires ≤ 3 | Both pass? |
+| ---: | :---: | :---: | :---: |
+| 3 | Fail | Pass | No |
+| 4 | Fail | Fail | No |
+| 5 | Pass | Fail | No |
+
+A compromise changes the rules. Only the organizer can approve it. The app edits your working text and leaves the original files alone.
+
+## Try a different question
+
+| Select | What to test | Expected result |
+| --- | --- | --- |
+| **Larpathon** | Is noon late enough for repository creation? | Noon passes the 11:45 AM rule and fails the strict noon rule. **12:01 PM IST** is the first shared whole minute. The earlier submission cutoff is **4:30 PM IST**. |
+| **Service agreement** | What if the vendor replies after three hours? | Three hours satisfies the eight-hour promise alone. The shared limits are **two hours** for the first reply and **15 days** for payment. |
+| **Team size** | Change the maximum from 3 to 6 and compare again. | **Five or six** members satisfy both. Changing a number leaves the separate link requirement unresolved. |
+
+The event preset uses editable paraphrases from [Devpost rules](https://larpathon1.devpost.com/rules), the [event overview](https://larpathon1.devpost.com/) and [Zynvo](https://www.zynvosocial.com/events/9314bf17-b773-4375-bbe5-a4608d11bf6d). Confirm actual deadlines with the organizers.
+
+## Check your own documents
+
+Paste one rule per sentence. Keep the actor, starting event, exceptions and units in the text. Choose **Add document** for a third source. Try comparing the following two clauses.
+
+**Document A**
+
+> Each team must have at least 5 members.
+
+**Document B**
+
+> Teams may have at most 3 participants.
+
+Read the quotes before using the result. A shared range covers only the cited rules. **No shared value** means those limits conflict. **No confirmed match** means the app could not establish a common decision. Check excluded clauses and missing sources before assuming agreement.
+
+## Choose how to run it
+
+| Mode | What you need | Where the text goes |
+| --- | --- | --- |
+| [Hosted demo](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) | Modern browser, default on-device mode | The browser compares the text locally. |
+| [Standalone HTML](ButYouSaid.html) | Download the project, extract it and double-click **ButYouSaid.html** | The file runs offline. Paste text or import TXT and Markdown. |
+| [Local MiniLM](docs/setup.md#run-local-multilingual-matching-and-ocr) | Python 3.12, Node.js, separate model assets and optional Tesseract | A local server handles multilingual matching, PDFs and English image OCR. |
+| [Optional Gemini](docs/setup.md#verify-a-real-gemini-response) | A Worker with a server-side key and explicit opt-in | The Worker sends all supplied text to Google. Use public samples only. |
+
+The browser workflow works without either model. JSON exports contain source quotes. Review them before sharing.
+
+## How a comparison works
+
+```mermaid
+flowchart TD
+    A["Two or three documents"] --> B["Find candidate clauses and keep source positions"]
+    B --> C["Identify the action, scope, unit and limit"]
+    C --> D{"Same decision and compatible limits to compare?"}
+    D -->|Unclear| E["Show separate evidence or request review"]
+    D -->|Yes| F["Intersect allowed numbers or actions"]
+    F --> G{"Any shared choice?"}
+    G -->|Yes| H["Show a shared value and test alternatives"]
+    G -->|No| I["Explain the conflict and preview available edits"]
+```
+
+The [comparison engine](src/engine.js) uses language patterns and a small text classifier. Optional models suggest interpretations. Code checks numerical bounds and computes which values pass. A correct calculation can still answer the wrong question if the parser misses a condition.
+
+Clock decisions use whole minutes. “After noon” excludes noon, but an instant like 12:00:30 can satisfy the rule even though the slider skips it. Optional and permitted actions both allow either choice in this simplified model.
+
+## Verify Release 10
+
+From the extracted folder containing [package.json](package.json), use Node.js 22 or 24. The core tests need no npm install.
+
+```sh
+npm test
+node tests/release10-100.mjs
+```
+
+Expect **86 passing automated tests**, 19 source examples and five case studies. The second command should end with **60 extracted** and **40 reviewed**. Check the counts even if the command exits successfully.
+
+| Stage | Correct extractions | Correct referrals for review | Total matched |
+| --- | ---: | ---: | ---: |
+| First evaluation on new excerpts | 37 | 38 | **75/100** |
+| Same excerpts after fixes | 60 | 40 | **100/100** |
+
+The second row measures regression coverage. Forty examples specifically required the app to ask for review. Neither row measures complete document accuracy. Live Gemini inference remains unverified.
+
+[Reproduce both runs](docs/verification.md) · [Inspect all 100 sources and outcomes](results/v10-cases.csv) · [Read the release report](RELEASE-10.md)
+
+## Explore the code
+
+| If you want to change… | Start here |
+| --- | --- |
+| Which clauses match or how limits are solved | [Engine](src/engine.js) and [grammar tests](tests/grammar.mjs) |
+| Evidence cards, slider or repair workflow | [Interface](src/ui.js), [layout](src/index.html) and [styles](src/style.css) |
+| Worker requests and Gemini verification | [Server](src/server.js) and [live test](tests/live.mjs) |
+| Local inference, import or evidence checks | [Encoder](semantic.py), [bridge](scripts/bridge.mjs), [importer](import_local.py) and [FastAPI](main.py) |
+
+Edit the source files and run `npm run build` to regenerate the standalone page and Worker. See the [setup guide](docs/setup.md) for platform instructions and [verification guide](docs/verification.md) for troubleshooting.
+
 [Verify the 11 original local commits](history/README.md) · [Download Git bundle](history/ButYouSaid.bundle)
- 
-See [the release audit](RELEASE-10.md) for the latest results. CASE-STUDIES.md and AUDIT.md document earlier builds. On Windows use Test-Gemini.cmd for a private key prompt.
-
-[Compare two instructions](https://butyousaid-compare-1810.sananthkumar3.chatgpt.site) or open ButYouSaid.html directly.
-
-Two documents say a repository must be created after 11:45 AM and after noon. At noon, one rule still fails. Try 12:01 PM, the first passing whole minute. Then try Team size, preview a compromise and apply the edit. The examples are editable paraphrases, including the [Devpost rules](https://larpathon1.devpost.com/rules), [overview](https://larpathon1.devpost.com/) and [Zynvo listing](https://www.zynvosocial.com/events/9314bf17-b773-4375-bbe5-a4608d11bf6d). Consult the organizers for authoritative deadlines.
-
-## Run the browser and Worker editions
-
-Node 22 or 24 is sufficient. Run `npm test` to rebuild and run both JS suites. Open ButYouSaid.html in a modern browser. It sends no HTTP requests. For a Worker with the same page, use `npx wrangler dev` in this folder. The deployment entry is worker/index.js. Edit src and rebuild with `npm run build`.
-
-By default the page runs a keyword and centroid classifier, evidence parser and interval solver in the browser. PDF and image import require the Python edition. The Worker API accepts two or three strings in a docs array, up to 6,000 characters each and 64 KiB total. Browser mode allows 60,000 characters per text and 96 candidate clauses.
-
-The optional Worker integration needs a server secret named GEMINI_API_KEY. On a separate Wrangler deployment use `npx wrangler secret put GEMINI_API_KEY`. Set GEMINI_MODEL to override gemini-3.1-flash-lite. The page offers a checkbox only when the server reports a key. Selecting it sends all source texts to Google via the Worker. Use public excerpts only. Configure usage quotas and abuse controls before enabling it publicly. The published build has no key. Only mock requests were tested.
-
-The model can propose a topic beyond the built-in list for simple explicit integer limits. Source offsets, comparison operators, numeric values and units come from independent parsing. Identical subject text and matching model scope are required for new topics. Suggestions remain labeled for human review. Unsupported formats may be missed. This is a constrained grammar, not general contract analysis. The model cannot grant a permission or modify the supplied document.
-
-## Run local multilingual matching and OCR
-
-For the small source archive, copy the pinned assets with `python scripts/import_assets.py /path/to/ButYouSaid-Semantic.zip` using the original uploaded archive. The offline archive already contains both assets. Keep Node on PATH.
-
-On Windows with Python 3.12 run
-
-    py -3.12 -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe main.py
-
-On Linux run
-
-    python3.12 -m venv .venv
-    .venv/bin/python -m pip install -r requirements.txt
-    .venv/bin/python main.py
-
-Open http://127.0.0.1:8765 and select local MiniLM. English scans require Tesseract with English data. Linux needs libseccomp.so.2. The Linux launcher blocks outbound connections before model loading. Other platforms lack this guard. A quantized multilingual sentence encoder suggests topics, the JS bridge handles normalization, and Python verifies source offsets and calculations. No key is needed.
-
-## Limits
-
-- Use matching actors, events, units and dates. The solver cannot determine legal priority. Read excluded clauses, especially PDF lines split across pages.
-- Strict clock endpoints are shown explicitly. Comparisons and sliders sample whole minutes. A window between consecutive minutes can contain valid instants even if the slider has none.
-- The action toggle supports simple forms like “A demo is required” and “A demo is prohibited”. Optional and permitted allow either choice in this simplified model.
-- Apply edits is available for unambiguous single-number quotations. The inspector changes the simulation only. Exports preserve the original analysis until sources are changed and rechecked.
-- The Spanish implicit-subject range is a disclosed team-size assumption. It may describe another kind of group. Confirm it in its original context.
-
-## Verify a real Gemini response
-
-Run `npm run test:live -- https://your-worker.example` against the deployed Worker. Alternatively run `npm run test:live` with GEMINI_API_KEY in the local process environment. This makes a real provider request with synthetic sample text. The check requires an AI-only storage-duration match, two exact quotes and verified conflicting bounds. It fails when no key is configured, when the provider fails, or when local parsing alone would explain the result.

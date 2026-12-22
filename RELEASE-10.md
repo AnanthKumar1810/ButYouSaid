@@ -1,15 +1,37 @@
-# Release 10
+# Release 10 · What changed and how it was tested
 
-The 19 prior misses now pass under the original evaluator. The parser separates quantity from scoring, numbering and submission instructions. It preserves actors and restrictions in equipment duties and prohibitions. A numeric match covers only the cited bound. Additional duties still need human review.
+[Home](README.md) · [Reproduce the tests](docs/verification.md) · [Case-by-case results](results/v10-cases.csv)
 
-## New test
+## What changed
 
-After freezing the parser I selected 100 public search excerpts from distinct hostnames across 31 query categories. I screened hostnames and normalized wording against prior project fixtures, prior search pools and results. I labelled them before the first run. Similar wording and prior exposure outside the project remain possible. Search excerpts can omit qualifications in the source.
+The parser now separates a quantity from nearby scoring rules and list numbers. It keeps actors and restrictions attached to equipment requirements and prohibitions. The 19 previously missed examples pass in the [Release 9 replay](results/v10-release9-100.log).
 
-The unchanged scoring logic checks the cited text, numerical interval and category or polarity, and selected scopes. An expected review requires a single review with matching evidence and zero solved groups. The first run scored 75/100 with 37 extractions and 38 correct reviews. Six outputs lost context or interpreted a variable limit as fixed. Of the other 19 failures, one was a missing terminal semicolon in the evidence and 18 were missed extractions.
+The next evaluation exposed more problems, including lost time windows and resource limits. For example, a per-image cap and a per-document cap can use the same unit while describing different decisions. Later edits preserved these distinctions and improved age references, coordinated prohibitions and roster roles.
 
-The shipping rerun scored 100/100 after further grammar, scope and evidence changes, including time windows, resource bases, age anchors, coordinated bans and roster roles. This is a regression score. It does not establish how the shipping code performs on new documents. The benchmark uses the deterministic engine, single excerpts and selected fields. It cannot verify every actor, exception or multi-document comparison. Gemini was not tested.
+## Results on 100 public excerpts
 
-Run npm test and node tests/release10-100.mjs. To reproduce the first run, in a separate copy replace src/engine.js with results/v10-before-retest.js and run node scripts/compile.mjs before executing the benchmark. See results/v10-cases.csv for sources and outcomes.
+| Outcome | Before fixes | After fixes |
+| --- | ---: | ---: |
+| Expected rule extracted | 37 | 60 |
+| Correctly referred for review | 38 | 40 |
+| Expected extraction missed or evidence mismatch | 19 | 0 |
+| Incorrect interpretation | 6 | 0 |
+| **Total matching expectations** | **75/100** | **100/100** |
 
-Production commit 98bdce8d51e70eb714e1c2e668890155e832437d. Live checks separated per-image and per-document limits, detected conflicting debate team sizes, and found a nine-minute maximum for two films including credits.
+The first run had 18 missed extractions and one quotation missing its final semicolon. Six other outputs lost context or treated a variable limit as fixed. The rerun used the same examples after development. Only the first score describes the earlier parser’s performance before these examples informed changes.
+
+## What the benchmark measures
+
+The release author selected public search excerpts from 100 distinct hostnames across 31 query categories after freezing the parser. They screened hostnames and normalized wording against earlier fixtures, search pools and results, then labeled the excerpts before execution. Similar wording may recur. A search excerpt can omit a qualification from the full policy.
+
+The [evaluator](tests/release10-100.mjs) passes **one excerpt at a time** to the deterministic engine. A successful extraction must match the quote, position, unit, interval, topic or obligation type and any specified scope check. A correct review requires one matching review item and no solved group.
+
+A correct review counts toward the score because the expected behavior is to withhold a decision. The test does not establish that every actor and exception was recognized, that entire documents agree or that a live model improved performance.
+
+## Trace a result
+
+1. Pick an ID from the [source table](results/v10-cases.csv) and inspect its [expected fields](tests/release10-100.json).
+2. Find the same ID in the [initial output](results/v10-new.log) and [shipping output](results/v10-retest.log).
+3. Run the [reproduction commands](docs/verification.md) or check the [shipping hashes](results/v10-shipping.sha256).
+
+The [original release note](docs/original-release-10.md) records deployment details. The [semantic audit](AUDIT.md) and [case studies](CASE-STUDIES.md) describe earlier versions. Gemini was not tested live in this release.
