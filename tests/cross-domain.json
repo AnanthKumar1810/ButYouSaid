@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "quote": "All videos must be no longer than 10 minutes in length.",
+    "source": "https://eastwhiteoak.church/wp-content/uploads/2026/02/2026-Oakie-Submission-Packet.pdf#page=2",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 2,
+    "quote": "We will respond within three business days.",
+    "source": "https://diabetes.org/about-us/policies/removal-mailing-or-calling-lists-request-form",
+    "expected": null
+  },
+  {
+    "id": 3,
+    "quote": "We will respond within 3-5 business days.",
+    "source": "https://ginasthma.org/form-submission-confirmation/",
+    "expected": null
+  },
+  {
+    "id": 4,
+    "quote": "All applicants must be at least 18 years of age by their first date of employment.",
+    "source": "https://www.ksdot.gov/home/showpublisheddocument/1279/638942217478400000#page=5",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ],
+    "scope": "employment"
+  },
+  {
+    "id": 5,
+    "quote": "Visitors must wear gown and mask whenever indicated.",
+    "source": "https://www.uhsr.ac.in/writereaddata/upload/article-pdf/080524infectioncontrolmanual.pdf#page=97",
+    "expected": null
+  },
+  {
+    "id": 6,
+    "quote": "The weight of each bag must not exceed 23 kg.",
+    "source": "https://www.airindia.com/content/dam/air-india/pdfs/Updated-Citizen-Charter.pdf#page=7",
+    "key": "Baggage weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      23
+    ]
+  },
+  {
+    "id": 7,
+    "quote": "Renters must provide written notice of cancellation at least seven (7) days prior to the rental date to receive a full refund.",
+    "source": "https://southdavisrecreation.specialdistrict.org/files/d401b5edb/2024-10-14-SDRD-Rules-and-Regulations-approved.pdf#page=24",
+    "key": "notice",
+    "unit": "days",
+    "expected": [
+      7,
+      null
+    ],
+    "scope": "refund"
+  },
+  {
+    "id": 8,
+    "quote": "Abstracts must not exceed 350 words.",
+    "source": "https://colloquium-2026.cochrane.org/abstract-submission-guidelines/",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      350
+    ]
+  },
+  {
+    "id": 9,
+    "quote": "Abstracts must not exceed 500 words, excluding author names and affiliations, figures and table legends, keywords and list of references.",
+    "source": "https://www.hartpury.ac.uk/media/3xxb5avx/2026-hartpury-research-conference_abstract-guidelines-and-timeline.pdf#page=1",
+    "expected": null
+  },
+  {
+    "id": 10,
+    "quote": "The abstracts must not exceed 250 words.",
+    "source": "https://www.congress2026.kc.vu.lt/images/dokumentai/Template_Abstracts_final%201.pdf#page=1",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 11,
+    "quote": "Resume file size must not exceed 20MB.",
+    "source": "https://careers.weybee.com/internship",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      20
+    ]
+  },
+  {
+    "id": 12,
+    "quote": "Must give at least 48 hours notice.",
+    "source": "https://www.fayeceleste.com/salon-policies",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      48,
+      null
+    ]
+  },
+  {
+    "id": 13,
+    "quote": "You must give at least 48 hours notice of your original appointment time to avoid any charges.",
+    "source": "https://www.ilashessex.com/salon-policies-cancellations",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      48,
+      null
+    ],
+    "scope": "charges"
+  }
+]

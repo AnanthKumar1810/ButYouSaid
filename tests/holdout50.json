@@ -1,0 +1,480 @@
+[
+  {
+    "id": 1,
+    "source": "https://www.gccec.com.au/assets/pdf/GCCEC-Events-Health-and-Safety-Guidelines.pdf#page=14",
+    "quote": "Persons must not bring any animal into the GCCEC without the prior arrangement and consent of the GCCEC.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 2,
+    "source": "https://tobygardenfest.co.uk/exhibitor-terms-conditions/",
+    "quote": "Exhibitors must not bring dogs or other animals onto the Festival site unless this has been expressly agreed with the Organiser in advance.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 3,
+    "source": "https://e-voice.org.uk/byca/assets/documents/kid2019#page=1",
+    "quote": "A player must not use any electronic device during a game without the controller’s explicit permission.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 4,
+    "source": "https://www.urc21.org/en/pdf/2025_rulebook_online_regular_en.pdf#page=4",
+    "quote": "Robots must not use any power sources aside from the ArtecRobo power sources listed in Appendix 3.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 5,
+    "source": "https://jrtechnovia26.eitfaridabad.com/",
+    "quote": "Teams must not use any external device, person, communication channel, or software to gain an unfair competitive advantage.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 6,
+    "source": "https://www.ucm.sk/files/publikacie/laboratory-exercises-biology.pdf#page=6",
+    "quote": "students must not wear dangling earrings, bracelets, or accessories that could interfere with safe laboratory work.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 7,
+    "source": "https://www.avconconstruction.com/sites/default/files/Health%20%26%20Safety%20Policy%202019.pdf#page=80",
+    "quote": "All workers on our job sites must wear high visibility vests when required.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 8,
+    "source": "https://cdn.who.int/media/docs/default-source/documents/health-topics/road-traffic-injuries/ifrc-drink-driving-2022-final.pdf#page=57",
+    "quote": "All those on site must wear reflective vests or jackets, both day and night.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 9,
+    "source": "https://www.adventureworks.com/faqs/",
+    "quote": "Participants must be at least 12 years old to participate without an adult.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 10,
+    "source": "https://www.paradiseziplines.com/faq/",
+    "quote": "Participants must be at least 10 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      10,
+      null
+    ]
+  },
+  {
+    "id": 11,
+    "source": "https://wahooziplines.com/plan-your-visit/",
+    "quote": "Must be at least 5 years old(must weight at least 45lbs).",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 12,
+    "source": "https://www.junglezip.com/faq/",
+    "quote": "Children must be at least 6 years old to participate with an accompanying adult (17+).",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 13,
+    "source": "https://apexzipline.com/",
+    "quote": "Riders must be at least 12 years old to experience the APEX Zipline.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 14,
+    "source": "https://www.educationcu.com/how-to-become-an-ecu-member/",
+    "quote": "You must be at least 18 years old to open an account.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 15,
+    "source": "https://www.afcu.org/learn/financial-management/opening-an-account-for-your-minor-child/",
+    "quote": "You must be at least 18 years old to open a checking or savings account.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 16,
+    "source": "https://www.urbansitter.com/babysitting-jobs",
+    "quote": "UrbanSitter caregivers must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 17,
+    "source": "https://sxcpatna.edu.in/wp-content/uploads/2024/10/XEST-2024-INFORMATION-BROCHURE.pdf.pdf#page=15",
+    "quote": "Teams must consist of 2 members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      2,
+      2
+    ]
+  },
+  {
+    "id": 18,
+    "source": "https://mccbtsb.edu.in/wp-content/uploads/2025/12/ZEPHYROS-2026-RULEBOOK_compressed.pdf#page=16",
+    "quote": "Teams must consist of 3 members only",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      3,
+      3
+    ]
+  },
+  {
+    "id": 19,
+    "source": "https://www.scribd.com/document/893697928/GPT-QUIZ",
+    "quote": "Teams must consist of students from the same year and college, and no electronic devices are permitted during the quiz.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 20,
+    "source": "https://utra-hacks.devpost.com/rules",
+    "quote": "Teams may have up to 6 members, all of whom must be in-person.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 21,
+    "source": "https://hackerrivals.com/",
+    "quote": "Teams may have up to five members, with one registered leader.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 22,
+    "source": "https://mhacks-2026.devpost.com/rules",
+    "quote": "Teams may have up to four (4) members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 23,
+    "source": "https://roboplex.org/wp/wp-content/uploads/2018/04/fll201807-part1-intro-build.pdf#page=30",
+    "quote": "Teams may have up to 10 members",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      10
+    ]
+  },
+  {
+    "id": 24,
+    "source": "https://www.hiretoday.in/competitiondetails/40000061",
+    "quote": "Teams may have up to 5 students and one mentor.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 25,
+    "source": "https://www.eps.s.u-tokyo.ac.jp/wp-content/uploads/1%EF%BC%89Guide-for-Masters-thesisHP-2024.9.pdf#page=3",
+    "quote": "The file size must not exceed 100 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      100
+    ]
+  },
+  {
+    "id": 26,
+    "source": "https://gradstudents.carleton.ca/wp-content/uploads/E-Thesis-Documentation-1.pdf#page=47",
+    "quote": "The file size must not exceed 2 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": 27,
+    "source": "https://imu.edu.my/document-submission",
+    "quote": "Each file size must not exceed 1MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": 28,
+    "source": "https://oasis.ksd.ac.in/abstract-submission/",
+    "quote": "The title of the abstract should be concise and must not exceed 30 words.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 29,
+    "source": "https://sense.nl/wp-content/uploads/2025/07/Abstract_Guide.pdf#page=1",
+    "quote": "Abstract titles must not exceed 100 total characters (including spaces).",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 30,
+    "source": "https://www.unitar.my/wp-content/uploads/2023/06/ASFL-2023-ASEAN-Level-Handbook.pdf#page=6",
+    "quote": "Video must NOT exceed 5 minutes, not including 10 seconds of the title screen.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 31,
+    "source": "https://nocti.org/wp-content/uploads/General-Website-Files/ENTRY-PACKET-2023-Video-Contest.pdf#page=4",
+    "quote": "The Video must not exceed two (2) minutes in length.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      2
+    ]
+  },
+  {
+    "id": 32,
+    "source": "https://iammusic.us/terms-and-conditions/",
+    "quote": "To cancel a lesson without being charged, you must give at least 48 hours’ notice.",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      48,
+      null
+    ],
+    "scope": "cancel"
+  },
+  {
+    "id": 33,
+    "source": "https://music.missouri.edu/community-music-program",
+    "quote": "If a student needs to change a scheduled lesson day/time, (s)he must give at least 24 hours notice to the instructor.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 34,
+    "source": "https://classops.app/tools/makeup-class-policy-generator",
+    "quote": "Students and parents must give at least 24 hours notice before the scheduled class start time to qualify for a make-up session.",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      24,
+      null
+    ],
+    "scope": "class"
+  },
+  {
+    "id": 35,
+    "source": "https://www.vempowerventures.com/documents/VEmpower_Ventures_Privacy_Policy.pdf#page=8",
+    "quote": "We will respond within 45 days.",
+    "key": "First response",
+    "unit": "days",
+    "expected": [
+      0,
+      45
+    ]
+  },
+  {
+    "id": 36,
+    "source": "https://ubaguio.edu/book-loan/",
+    "quote": "You can borrow up to five books from the library during our open hours, 8:00 am to 6:00 pm.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 37,
+    "source": "https://libguides.wmich.edu/celcis/home",
+    "quote": "You can borrow up to 100 books at a time.",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      100
+    ]
+  },
+  {
+    "id": 38,
+    "source": "https://library.harvard.edu/services-tools/libby-harvard",
+    "quote": "You can borrow up to three books at a time and place up to five books on hold.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 39,
+    "source": "https://libguides.nova.edu/holocaust-museum-student-guide",
+    "quote": "You can borrow up to 50 books at a time.",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      50
+    ]
+  },
+  {
+    "id": 40,
+    "source": "https://aurghp.com/sympo2025/submission.html",
+    "quote": "The abstract must not exceed 200 words and must précis the paper giving clear conclusions.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 41,
+    "source": "https://americasblood.org/for-donors/blood-donation-faqs/",
+    "quote": "You must be at least 16 or 17-years-old depending on your state.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 42,
+    "source": "https://www.childrensnational.org/get-care/departments/blood-donor-center/eligibility/additional-eligibility-criteria",
+    "quote": "You must be at least 17 years old to donate.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      17,
+      null
+    ]
+  },
+  {
+    "id": 43,
+    "source": "https://www.oneblood.org/blog/5-common-blood-donation-eligibility-questions.html",
+    "quote": "You must be at least 16 years old to donate blood.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      16,
+      null
+    ]
+  },
+  {
+    "id": 44,
+    "source": "https://wychavon.gov.uk/contact-us/complaints-and-compliments",
+    "quote": "A full investigation will take place by the service involved and we will respond within 12 working days.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 45,
+    "source": "https://www.sefton.gov.uk/your-council/compliments-comments-and-complaints/what-happens-when-i-make-a-complaint/",
+    "quote": "Stage 1 - we will ask a manager to look into your complaint and we will respond within 15 working days.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 46,
+    "source": "https://www.webassign.net/question_assets/walgc1ed1/safety/manual.pdf#page=1",
+    "quote": "You must wear safety glasses at all times while in the laboratory.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ],
+    "scope": "laboratory"
+  },
+  {
+    "id": 47,
+    "source": "https://zaara.com.bd/wp-content/uploads/Saudi-Arabia-Visa-Requirement-Zaara-Tourism-Travels.pdf#page=2",
+    "quote": "Once you send us the voucher, we will reply within 12 hours.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 48,
+    "source": "https://stafftravel.voyage/faq/",
+    "quote": "Most hotels will reply within 24/48 hours depending on how busy they are with full rate general public bookings.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 49,
+    "source": "https://texasipa.org/wp-content/uploads/2025/03/2025-TIPA-Live-Contest-Rules.pdf#page=1",
+    "quote": "Contestants must not use ChatGPT or other forms of generative AI to write or create any portion of their work.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 50,
+    "source": "https://lawbhoomi.com/national-legal-essay-writing-competition-2026-by-mabijs/",
+    "quote": "Participants must not use generative AI tools to produce the substantive analysis, arguments, paragraphs or conclusions submitted as their own work.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "id": "Z01",
+      "url": "https://www3.ctahr.hawaii.edu/e-notes/downloads/2015_LICH_Call_for_Student_Poster_Abstracts_extended.pdf#page=3",
+      "quote": "It should be 200 words or less.",
+      "expected": null
+    },
+    {
+      "id": "Z02",
+      "url": "https://library.estrellamountain.edu/services",
+      "quote": "Community borrowers are limited to borrowing books and may borrow up to 10 books at a time.",
+      "expected": [
+        "Book allowance",
+        "books",
+        0,
+        10
+      ]
+    },
+    {
+      "id": "Z03",
+      "url": "https://www.bethlehem.edu/wp-content/uploads/2026/07/ADM.07.01-BU-Library-Loan-Policy-for-Faculty-and-Staff.pdf#page=3",
+      "quote": "Faculty may borrow up to 20 books for 8 weeks.",
+      "expected": null
+    },
+    {
+      "id": "Z04",
+      "url": "https://www.ucdc.edu/sites/default/files/uploads/documents/Other/Blackboard%20Essentials%20for%20Teachers%20%5BeBook%5D.pdf#page=127",
+      "quote": "Blackboard will allow the student to upload files up to 100 MB in size.",
+      "expected": [
+        "File size",
+        "MB",
+        0,
+        100
+      ]
+    },
+    {
+      "id": "Z05",
+      "url": "https://oit.colorado.edu/services/messaging-collaboration/microsoft-365/applications/copilot",
+      "quote": "Users can also choose to upload files up to 1 MB in size when prompting Copilot Chat for a response.",
+      "expected": [
+        "File size",
+        "MB",
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Z06",
+      "url": "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/drivers-license/",
+      "quote": "If you have successfully completed an approved driver education program you must be at least 16 years old to obtain a driver's license.",
+      "expected": null
+    },
+    {
+      "id": "Z07",
+      "url": "https://www.alamedafoodbank.org/volunteer/",
+      "quote": "Volunteers must be at least 16 years old.",
+      "expected": [
+        "Age",
+        "years",
+        16,
+        null
+      ]
+    },
+    {
+      "id": "Z08",
+      "url": "https://www.maplevalleyfoodbank.org/get-involved/volunteer/",
+      "quote": "All regular operations volunteers must be at least 16 years old.",
+      "expected": [
+        "Age",
+        "years",
+        16,
+        null
+      ]
+    },
+    {
+      "id": "Z09",
+      "url": "https://www.maplevalleyfoodbank.org/get-involved/volunteer/",
+      "quote": "Volunteers involving client interaction must be at least 18 years old.",
+      "expected": [
+        "Age",
+        "years",
+        18,
+        null
+      ]
+    },
+    {
+      "id": "Z10",
+      "url": "https://parcelbee.ca/terms",
+      "quote": "Unless otherwise expressly approved in advance by Parcel Bee, each parcel must not exceed 68 kg.",
+      "expected": null
+    }
+  ],
+  "pairs": [
+    [
+      2,
+      3,
+      "Separate"
+    ],
+    [
+      4,
+      5,
+      "One stricter",
+      0,
+      1
+    ],
+    [
+      6,
+      7,
+      "Separate"
+    ],
+    [
+      8,
+      9,
+      "Separate"
+    ]
+  ]
+}

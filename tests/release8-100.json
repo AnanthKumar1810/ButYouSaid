@@ -1,0 +1,988 @@
+[
+  {
+    "id": 1,
+    "domain": "kayaking",
+    "source": "https://www.discoverelc.org/paddle-excursions-rentals/",
+    "quote": "Minimum age: Participants must be at least 8 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      8,
+      null
+    ]
+  },
+  {
+    "id": 2,
+    "domain": "kayaking",
+    "source": "https://www.sunrisekayaking.com/qna",
+    "quote": "Riders must be at least 4 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      4,
+      null
+    ]
+  },
+  {
+    "id": 3,
+    "domain": "zoo",
+    "source": "https://www.rbz-dc1.riverbanks.org/join-our-team/internships/",
+    "quote": "Animal Care Interns must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 4,
+    "domain": "camps",
+    "source": "https://www.cheley.com/staff-faqs/",
+    "quote": "All staff must be at least 18 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 5,
+    "domain": "camps",
+    "source": "https://www.viennava.gov/files/assets/town/v/2/parks-and-rec/pdfs/camps/counselor-it-training-program/town-of-vienna-va-parks-and-recreation-camps-cit-program-guide.pdf.pdf#page=2",
+    "quote": "Must be at least 12 years old of age to be a counselor in training.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 6,
+    "domain": "hiking",
+    "source": "https://www.skolo.in/tours/rajgad--torna-fort-trek-from-hyderabad",
+    "quote": "Participants must be at least 12 years old to join the trek.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ]
+  },
+  {
+    "id": 7,
+    "domain": "hiking",
+    "source": "https://www.alpineascents.com/about-us/safety-and-risk-management/",
+    "quote": "For all Washington State programs, participants must be at least 17 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      17,
+      null
+    ]
+  },
+  {
+    "id": 8,
+    "domain": "hiking",
+    "source": "https://assets.goods.co.uk/f4b19cebf6b25758b5eb71241b59d2b5/CLIMBING-SAFETY-RULES-East-wall.pdf#page=1",
+    "quote": "All participants must be at least 13 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      13,
+      null
+    ]
+  },
+  {
+    "id": 9,
+    "domain": "museum",
+    "source": "https://www.floridaocean.org/sites/default/files/images/Exhibit%20Guide%203-21.pdf#page=1",
+    "quote": "Exhibit guides must be at least 15 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      15,
+      null
+    ]
+  },
+  {
+    "id": 10,
+    "domain": "museum",
+    "source": "https://www.lowe.miami.edu/_assets/pdf/visitorexperiencevolunteer-positiondescription.pdf#page=2",
+    "quote": "Must be at least sixteen (16) years old",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      16,
+      null
+    ]
+  },
+  {
+    "id": 11,
+    "domain": "museum",
+    "source": "https://www.ringling.org/wp-content/uploads/2023/03/VOL-APPLICATION-PARENT-CONSENT.pdf#page=2",
+    "quote": "All volunteer applicants of The John and Mable Ringling Museum of Art must be at least 16 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      16,
+      null
+    ]
+  },
+  {
+    "id": 12,
+    "domain": "museum",
+    "source": "https://burpee.org/volunteer-at-burpee/",
+    "quote": "Students must be at least 14 years old to train for the collections and paleo lab positions.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      14,
+      null
+    ]
+  },
+  {
+    "id": 13,
+    "domain": "voting",
+    "source": "https://ceoelection.bihar.gov.in/PDF/KAP%202024/KAP2024English.pdf#page=72",
+    "quote": "Individuals must be at least 18 years old to register as voters in India.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 14,
+    "domain": "engineering",
+    "source": "https://archdais.com/competition/faqs/the-nemetschek-group-india-office",
+    "quote": "Yes—teams of up to 3 members are allowed.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": 15,
+    "domain": "engineering",
+    "source": "https://www.ultratechindianext.com/faqs",
+    "quote": "Participating team can be maximum up to four (4) members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 16,
+    "domain": "quiz",
+    "source": "https://montecarloprod.com/event-decor-and-rentals/corporate-event-branding/corporate-team-building-games/game-shows/",
+    "quote": "Players form teams of up to 10 people.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      10
+    ]
+  },
+  {
+    "id": 17,
+    "domain": "quiz",
+    "source": "https://geekfrontiers.com/geeks-who-drink-a-nationwide-pub-quiz/",
+    "quote": "We have teams of up to six players, so you can bring your friends out.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      6
+    ]
+  },
+  {
+    "id": 18,
+    "domain": "quiz",
+    "source": "https://www.narimadison.org/files/2026%20Trivia%20Night%20Registration.pdf#page=1",
+    "quote": "TEAMS OF UP TO 6 PEOPLE MAX",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      6
+    ]
+  },
+  {
+    "id": 19,
+    "domain": "sports",
+    "source": "https://susf.com.au/files/2022/03/LSS-3x3-Basketball-Rules.pdf#page=1",
+    "quote": "Teams must consist of a minimum of 3 registered players and a maximum of 12 registered players.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      3,
+      12
+    ]
+  },
+  {
+    "id": 20,
+    "domain": "medicine",
+    "source": "https://www.isocon2026.in/abstract.html",
+    "quote": "The abstract must not exceed 300 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      300
+    ]
+  },
+  {
+    "id": 21,
+    "domain": "medicine",
+    "source": "https://www.apollocancerconclave.com/pdf/Apollo-Cancer-Conclave-2024-Conference-Brochure-Final-rev.pdf#page=12",
+    "quote": "The abstract must not exceed 150 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      150
+    ]
+  },
+  {
+    "id": 22,
+    "domain": "publishing",
+    "source": "https://fbs.vau.ac.lk/jbm/instructions-for-authors/",
+    "quote": "An abstract must not exceed 250 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 23,
+    "domain": "publishing",
+    "source": "https://ojs.wgtn.ac.nz/aafj/about/submissions",
+    "quote": "The abstract must not exceed 300 words in total, including the keywords and article classification.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      300
+    ]
+  },
+  {
+    "id": 24,
+    "domain": "travel",
+    "source": "https://www.cestint.com/yre-competition-2026/how-to-criteria-for-video-submissions",
+    "quote": "Video must be no longer than 3 minutes.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 25,
+    "domain": "travel",
+    "source": "https://www.ecotourism.org.hk/other%20files/guidebook.pdf#page=55",
+    "quote": "The video must be no longer than 60 minutes in length.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      60
+    ]
+  },
+  {
+    "id": 26,
+    "domain": "scholarships",
+    "source": "https://www.bcebhagalpur.ac.in/wp-content/uploads/2023/02/InterXCollegeXTechfestXTechnoriti-2023Xbrochure.pdf#page=32",
+    "quote": "The total time limit for the video must not exceed 10 minutes, including the opening and closing credits.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 27,
+    "domain": "scholarships",
+    "source": "https://zawinulfoundation.org/wp-content/uploads/2020/10/Creative-Video-app-2021_Production-Group_AE-Fixed-092020.pdf#page=2",
+    "quote": "The video must not exceed 7 minutes including opening and ending credits.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      7
+    ]
+  },
+  {
+    "id": 28,
+    "domain": "film",
+    "source": "https://www.beyondframesiff.com/",
+    "quote": "The short film must not exceed 20 minutes (including credits).",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      20
+    ]
+  },
+  {
+    "id": 29,
+    "domain": "film",
+    "source": "https://www.amrita.edu/events/cinerama/",
+    "quote": "The maximum duration of the short film must not exceed 40 minutes (inclusive of the Title Card and end credits).",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      40
+    ]
+  },
+  {
+    "id": 30,
+    "domain": "scholarships",
+    "source": "https://hriprod.web.illinois.edu/humanities-open-house/video-challenge",
+    "quote": "Video must not exceed the time limit of 90 seconds.",
+    "key": "Video duration",
+    "unit": "seconds",
+    "expected": [
+      0,
+      90
+    ]
+  },
+  {
+    "id": 31,
+    "domain": "art",
+    "source": "https://docs.ie.edu/foundation/prizes-in-the-Humanities/Entry-Requirements-Digital-Art.pdf#page=1",
+    "quote": "File size must not exceed 1GB.",
+    "key": "File size",
+    "unit": "GB",
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": 32,
+    "domain": "art",
+    "source": "https://www.nextgeninterarts.org/q-aold",
+    "quote": "The file size must not exceed 5 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": 33,
+    "domain": "art",
+    "source": "https://www.artfreelife.net/submityourphoto",
+    "quote": "The file size must not exceed 3 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      3
+    ]
+  },
+  {
+    "id": 34,
+    "domain": "grants",
+    "source": "https://www.hawaiidentalservice.com/sites/default/files/2024-08/Grant_Application_Questions.pdf#page=6",
+    "quote": "Maximum file size: 25 MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      25
+    ]
+  },
+  {
+    "id": 35,
+    "domain": "grants",
+    "source": "https://www.nationalchildrensalliance.org/wp-content/uploads/2026/05/Step-by-Step-Instructions-ETS.pdf#page=29",
+    "quote": "Maximum file size: 29MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      29
+    ]
+  },
+  {
+    "id": 36,
+    "domain": "storage",
+    "source": "https://ctax.jharkhand.gov.in/documents/10231/0/Provisional%2BAssessment%2BManual/a6c73c40-6118-4233-872d-74fe37ffe36b#page=81",
+    "quote": "Maximum file size for upload is 5MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": 37,
+    "domain": "storage",
+    "source": "https://help.taxdome.com/article/149-disallowed-file-types?lang=es",
+    "quote": "The maximum file size for uploads through the web portal and Windows app is 200 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      200
+    ]
+  },
+  {
+    "id": 38,
+    "domain": "attendance",
+    "source": "https://www.iadsacademy.com/attendance-policy-update.html",
+    "quote": "Minimum attendance of 75% is compulsory for course completion",
+    "key": "Attendance",
+    "unit": "%",
+    "expected": [
+      75,
+      100
+    ]
+  },
+  {
+    "id": 39,
+    "domain": "shipping",
+    "source": "https://www.dpd.com/wp-content/uploads/sites/228/2026/12/DPD-Domestic-GTC_2027.01.01.pdf#page=8",
+    "quote": "Maximum weight: 10.00 kg per parcel",
+    "key": "Package weight",
+    "unit": "kg",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 40,
+    "domain": "kayaking",
+    "source": "https://www.seamonkeyshhi.com/kayak-rentals/",
+    "quote": "To rent a kayak you must be at least 14 years or older with a parental or a legal guardian's consent.",
+    "expected": null
+  },
+  {
+    "id": 41,
+    "domain": "kayaking",
+    "source": "https://www.lostanchor.rentals/faq",
+    "quote": "The primary renter must be at least [18] years old and able to complete the required waiver and rental agreement.",
+    "expected": null
+  },
+  {
+    "id": 42,
+    "domain": "zoo",
+    "source": "https://www.nczoo.org/internship-opportunities",
+    "quote": "Applicants must be at least 18 years old by January of the application year.",
+    "expected": null
+  },
+  {
+    "id": 43,
+    "domain": "camps",
+    "source": "https://www.gswny.org/content/dam/gswny-redesign/documents/camp-2026/2026%20Camp%20Information%20Packet%20-%20Seven%20%20Hills%20Goodyear.pdf#page=21",
+    "quote": "These CITs must be at least 16 years of age at an overnight camp and 15 years of age at a day camp.",
+    "expected": null
+  },
+  {
+    "id": 44,
+    "domain": "camps",
+    "source": "https://videocast.nih.gov/pdf/parenting_handout010913.pdf#page=19",
+    "quote": "Staff must be at least 16 years old and be at least two years older than the campers",
+    "expected": null
+  },
+  {
+    "id": 45,
+    "domain": "carshare",
+    "source": "https://www.ithacacarshare.org/eligibility/",
+    "quote": "All applicants must be at least 18 years old and have held a full and unrestricted license for at least two years.",
+    "expected": null
+  },
+  {
+    "id": 46,
+    "domain": "carshare",
+    "source": "https://getaround-assets.gumlet.io/legal/2023-04-11/20230421_EU_TOS_EN.pdf#page=8",
+    "quote": "“Eco” category Vehicles: Renter must be at least 20 years old in Norway and at least 21 years old in other countries.",
+    "expected": null
+  },
+  {
+    "id": 47,
+    "domain": "hiking",
+    "source": "https://kailashrath.com/terms-and-conditions",
+    "quote": "Participants must be at least 7 years old for treks below 8000 feet (Low altitude treks).",
+    "expected": null
+  },
+  {
+    "id": 48,
+    "domain": "museum",
+    "source": "https://www.naturalsciences.org/careers/volunteers",
+    "quote": "Must be at least 13 years old to volunteer without a parent.",
+    "expected": null
+  },
+  {
+    "id": 49,
+    "domain": "museum",
+    "source": "https://mim.org/ways-to-give/volunteer/",
+    "quote": "To volunteer, you must be at least 16 years old, and parental or guardian consent is required for volunteers under 18.",
+    "expected": null
+  },
+  {
+    "id": 50,
+    "domain": "sports",
+    "source": "https://www.georgestreet.school.nz/sports-activities/otago-swim-champs",
+    "quote": "RELAY TEAMS must consist of only students from the same school, and each student must have entered at least one individual event.",
+    "expected": null
+  },
+  {
+    "id": 51,
+    "domain": "sports",
+    "source": "https://ids-water.com/2020/11/17/how-many-swimmers-does-it-take-to-make-up-one-relay/",
+    "quote": "Mixed relay teams must consist of two men and two women.",
+    "expected": null
+  },
+  {
+    "id": 52,
+    "domain": "quiz",
+    "source": "https://lubbil.com/article/how-to-host-a-trivia-night",
+    "quote": "Players typically form teams of up to 5-6 people, although some diehard trivia geeks like to partner up or even play solo.",
+    "expected": null
+  },
+  {
+    "id": 53,
+    "domain": "medicine",
+    "source": "https://2026.nalccon.in/abstract",
+    "quote": "Word Limit: Abstract must not exceed 300 words (excluding title and author details)",
+    "expected": null
+  },
+  {
+    "id": 54,
+    "domain": "medicine",
+    "source": "https://imsos2027.com/abstract-guidelines.php",
+    "quote": "Word Limit: Abstracts must be structured and must not exceed 300 words, excluding the title (if applicable).",
+    "expected": null
+  },
+  {
+    "id": 55,
+    "domain": "medicine",
+    "source": "https://vattikutifoundation.com/wp-content/uploads/2023/07/AGRS-Brochure_2023.pdf#page=10",
+    "quote": "The abstract must not exceed 250 words and should be in 12pt Arial font with double spacing.",
+    "expected": null
+  },
+  {
+    "id": 56,
+    "domain": "science",
+    "source": "https://www.anzsnasm.com/wp-content/uploads/2016/09/word_formatting_guidelines2017.pdf#page=1",
+    "quote": "Abstracts must not exceed 275 words, excluding the title, authors and affiliations",
+    "expected": null
+  },
+  {
+    "id": 57,
+    "domain": "science",
+    "source": "https://www.epsc-dps2019.eu/abstract_management/how_to_submit_an_abstract.html",
+    "quote": "Please note that your abstract must not exceed 2 pages.",
+    "expected": null
+  },
+  {
+    "id": 58,
+    "domain": "travel",
+    "source": "https://ie.china-embassy.gov.cn/eng/tz/202609/t20260930_12033660.htm",
+    "quote": "Each video must be no longer than 1 minute and no larger than 100 MB.If voice-over or subtitles are included, please use English.",
+    "expected": null
+  },
+  {
+    "id": 59,
+    "domain": "scholarships",
+    "source": "https://www.rsmus.com/content/dam/rsm/careers/campus/first_generation_scholarship_faqs.pdf#page=2",
+    "quote": "Your video must not exceed 45 seconds, and you will also submit a short answer response (statement) and unofficial transcript.",
+    "expected": null
+  },
+  {
+    "id": 60,
+    "domain": "grants",
+    "source": "https://www.sea-dream.org/guidelines/developing-your-full-application/how-to-format-your-attachments",
+    "quote": "Maximum file size: 2 MB, unless a larger size is explicitly indicated within the relevant section.",
+    "expected": null
+  },
+  {
+    "id": 61,
+    "domain": "library",
+    "source": "https://www.plymouth.gov.uk/request-library-items-and-what-you-can-borrow",
+    "quote": "You can borrow up to 12 books and up to 8 audiobooks.",
+    "expected": null
+  },
+  {
+    "id": 62,
+    "domain": "library",
+    "source": "https://www.barnsley.gov.uk/services/libraries/borrowing-books-and-reading/",
+    "quote": "Adults and teenagers can borrow up to 20 books at a time and children can borrow up to 10.",
+    "expected": null
+  },
+  {
+    "id": 63,
+    "domain": "university",
+    "source": "https://www.westhighland.uhi.ac.uk/en/contact-us/contact-info-line/",
+    "quote": "If your enquiry is not Clearing-related, please submit this form—we aim to respond within 5 working days.",
+    "expected": null
+  },
+  {
+    "id": 64,
+    "domain": "university",
+    "source": "https://www.gla.ac.uk/postgraduate/how-to-apply-for-a-postgraduate-taught-degree/applying-for-a-programme/",
+    "quote": "We aim to respond to your application within 28 working days of receiving your application.",
+    "expected": null
+  },
+  {
+    "id": 65,
+    "domain": "university",
+    "source": "https://www.sheffield.ac.uk/media/26/download#page=7",
+    "quote": "We aim to respond to requests for feedback within 10 working days of receiving the request.",
+    "expected": null
+  },
+  {
+    "id": 66,
+    "domain": "university",
+    "source": "https://www.newvic.ac.uk/contact-admissions",
+    "quote": "We aim to respond to emails within 2 working days.",
+    "expected": null
+  },
+  {
+    "id": 67,
+    "domain": "retail",
+    "source": "https://sajke.in/pages/contact-us",
+    "quote": "If you have any inquiries or feedback, please complete the form below and we will respond within 48 hours.",
+    "expected": null
+  },
+  {
+    "id": 68,
+    "domain": "shipping",
+    "source": "https://www.iwishbag.com/in/returns-and-refunds",
+    "quote": "Our team will respond within one business day with next steps.",
+    "expected": null
+  },
+  {
+    "id": 69,
+    "domain": "shipping",
+    "source": "https://bshoplike.com/return-policy/",
+    "quote": "Our support team will respond within 2 business days with a Return Authorisation (RA) number and shipping instructions.",
+    "expected": null
+  },
+  {
+    "id": 70,
+    "domain": "shipping",
+    "source": "https://www.slowix.com/pages/return-refund",
+    "quote": "We will respond within 1 to 2 business days with the correct return warehouse address and step-by-step instructions.",
+    "expected": null
+  },
+  {
+    "id": 71,
+    "domain": "shipping",
+    "source": "https://www.taalapatra.com/pages/return-and-refund-policy",
+    "quote": "Our team will respond within 4 business days (Monday to Saturday) with the next steps.",
+    "expected": null
+  },
+  {
+    "id": 72,
+    "domain": "parks",
+    "source": "https://www.corbetttigerreserve.in/rules-regulations.php",
+    "quote": "Fishing and angling is prohibited without permit inside the Corbett National Park.",
+    "expected": null
+  },
+  {
+    "id": 73,
+    "domain": "driving",
+    "source": "https://otiscontractor.com.au/wp-content/uploads/sites/59/2017/08/Employee-Safety-Handbook-v5.1-May-2025.pdf#page=269",
+    "quote": "Drivers must not use mobile telephones whilst driving vehicles unless a hands free car kit has been installed",
+    "expected": null
+  },
+  {
+    "id": 74,
+    "domain": "chemistry",
+    "source": "https://viriya.net/pdf/doe-science-safety-manual.pdf#page=36",
+    "quote": "Students must wear goggles and other protective equipment when appropriate.",
+    "expected": null
+  },
+  {
+    "id": 75,
+    "domain": "chemistry",
+    "source": "https://chemistry.unt.edu/images/default/files/users/sea0006/new_safety_rules.pdf#page=1",
+    "quote": "If chemicals are not involved, students must wear safety glasses with side shields.",
+    "expected": null
+  },
+  {
+    "id": 76,
+    "domain": "boating",
+    "source": "https://maritimenz.govt.nz/recreational-craft/getting-started/before-you-go/lifejackets/",
+    "quote": "It is a legal requirement  that everyone on board vessels 6 metres or less must wear a lifejacket when the vessel is underway.",
+    "expected": null
+  },
+  {
+    "id": 77,
+    "domain": "climbing",
+    "source": "https://www.scoutadventures.org.uk/sites/default/files/2021-09/Bouldering%20-%20Self%20led%20Instructions.pdf#page=19",
+    "quote": "All participants must wear safety helmets when in the activity area.",
+    "expected": null
+  },
+  {
+    "id": 78,
+    "domain": "services",
+    "source": "https://www.carepatron.com/files/professional-counseling-informed-consent-form-example.pdf#page=2",
+    "quote": "I understand that if I need to cancel or reschedule a counseling appointment, I must provide at least 24 hours notice.",
+    "expected": null
+  },
+  {
+    "id": 79,
+    "domain": "services",
+    "source": "https://drantoniodcosta.com/terms-and-conditions.html",
+    "quote": "You must provide at least 72 hours advance notice if you need to cancel or reschedule your appointment.",
+    "expected": null
+  },
+  {
+    "id": 80,
+    "domain": "payment",
+    "source": "https://danibu.com/wp-content/uploads/2024/12/danibu_Terms-and-Conditions_2025.pdf#page=2",
+    "quote": "invoices are due within 30 working days from any invoice date.",
+    "expected": null
+  },
+  {
+    "id": 81,
+    "domain": "customer care",
+    "source": "https://www.thinkwelllivewell.co/",
+    "quote": "If you submit the form during business hours, we will reply within a few hours.",
+    "expected": null
+  },
+  {
+    "id": 82,
+    "domain": "storage",
+    "source": "https://tax.un.org/sites/default/files/2025-11/TaxPortal_UserManual.pdf#page=9",
+    "quote": "Maximum file size: 19.5 MB per file",
+    "expected": null
+  },
+  {
+    "id": 83,
+    "domain": "copyright",
+    "source": "https://www.brandeis.edu/rose/collection/rights.html",
+    "quote": "Unauthorized use of images of works of art in the Rose Art Museum collection is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 84,
+    "domain": "copyright",
+    "source": "https://sites.nasher.duke.edu/wordsandpictures/wp-content/uploads/sites/11/2013/07/Words-Pictures-Small-Images-for-Sorting.pdf#page=4",
+    "quote": "Unauthorized use is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 85,
+    "domain": "copyright",
+    "source": "https://www.kunstkamera.ru/en/museum/information_for_specialists/copyright1/",
+    "quote": "Non-authorised use of museum collection items images is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 86,
+    "domain": "copyright",
+    "source": "https://www.cantonartcollection.com/rights.php",
+    "quote": "Unauthorized use of images of works of art in the collection, or trademarks of the Museum or third party institutions, is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 87,
+    "domain": "parks",
+    "source": "https://vanviharnationalpark.org/public/assets/images/docs/FAQs.pdf#page=5",
+    "quote": "Swimming, washing, bathing and fishing in the ponds / lake is prohibited.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 88,
+    "domain": "driving",
+    "source": "https://vivekanandpnj.com/wp-content/uploads/2026/05/Book.pdf#page=29",
+    "quote": "Drivers of the motor vehicles must not use or talk on mobile phones while driving a vehicle.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 89,
+    "domain": "driving",
+    "source": "https://www.icmr.gov.in/icmrobject/custom_data/1703309516_mrhru_taxi_niirncd_07122021.pdf#page=11",
+    "quote": "Drivers must not use their mobile phones or stop for personal works while driving.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 90,
+    "domain": "chemistry",
+    "source": "https://www.unr.edu/chemistry/student-resources/undergraduate-lab-safety",
+    "quote": "Students must wear a protective laboratory coat during experimentation.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 91,
+    "domain": "climbing",
+    "source": "https://www.tuolumnejpa.org/wp-content/uploads/2025/04/26-27-District-Field-Trip-and-Event-Guidelines.pdf#page=43",
+    "quote": "All student and adult participants must wear protective helmets at all times while climbing.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 92,
+    "domain": "climbing",
+    "source": "https://www.everyoneactive.com/legal-policies/climbing-rules-and-conditions-of-use/",
+    "quote": "Climbers must wear suitable sit/full body harness.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 93,
+    "domain": "admission",
+    "source": "https://www.nlujodhpur.ac.in/public/front/nlu_files/NLUJ_30141719313839.pdf#page=2",
+    "quote": "The Orientation programme is mandatory for both the candidates and their parents.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 94,
+    "domain": "tenancy",
+    "source": "https://tribunalsontario.ca/documents/ltb/Brochures/Guide%20to%20RTA%20%28English%29.pdf#page=3",
+    "quote": "A landlord must give at least 90 days' notice in writing of any rent increase.",
+    "key": "notice",
+    "unit": "days",
+    "expected": [
+      90,
+      null
+    ]
+  },
+  {
+    "id": 95,
+    "domain": "tenancy",
+    "source": "https://www.tenancytoolbox.com/wp-content/uploads/2018/05/a_guide_to_renting_in_the_NT_2017.pdf#page=13",
+    "quote": "The landlord must give at least 30 days’ notice in writing before increasing the rent.",
+    "key": "notice",
+    "unit": "days",
+    "expected": [
+      30,
+      null
+    ]
+  },
+  {
+    "id": 96,
+    "domain": "services",
+    "source": "https://help.headspace.com/hc/en-us/articles/19796548381211-What-is-your-late-cancelation-or-no-show-policy-for-clinical-sessions",
+    "quote": "To cancel or reschedule a clinical session, you must provide at least 48 hours’ notice before your scheduled appointment.",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      48,
+      null
+    ]
+  },
+  {
+    "id": 97,
+    "domain": "services",
+    "source": "https://sabinanazarova.com/977-2/cancellation-policy-agreement/",
+    "quote": "Clients must provide at least 48 hours’ notice to cancel an appointment.",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      48,
+      null
+    ]
+  },
+  {
+    "id": 98,
+    "domain": "payment",
+    "source": "https://saldetto.com/blog/late-fee-wording-on-invoice-example",
+    "quote": "Invoices are due within 15 days of the invoice date.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      15
+    ]
+  },
+  {
+    "id": 99,
+    "domain": "payment",
+    "source": "https://www.hiveage.com/blog/invoice-late-payment-fee-wording/",
+    "quote": "Invoices are due within 30 days.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      30
+    ]
+  },
+  {
+    "id": 100,
+    "domain": "cloud",
+    "source": "https://developer.cdc.gov/help/become-provider/working-with-cdc-apis",
+    "quote": "Rate limiting is enforced at 300 requests per minute per IP address.",
+    "key": "Request rate",
+    "unit": "requests/min",
+    "expected": [
+      0,
+      300
+    ],
+    "scope": "ip"
+  }
+]

@@ -1,0 +1,11 @@
+1 PASS Video duration [0,3] 
+2 PASS Video duration [0,4] 
+3 PASS Abstract length [0,200] 
+5 PASS Review [] Check the notice period, actor and triggering event.
+6 PASS Wear safety glasses in the shop [1,1] actor everyone
+7 PASS Review [] Separate the obligations and check each requirement.
+8 PASS Book allowance [0,35] 
+9 PASS Review [] Check the value and comparison phrase. Try “at least” or “at most”.
+10 PASS Review [] Confirm the condition, exception or time basis.
+11 PASS File size [0,2] 
+10 / 10

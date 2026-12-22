@@ -1,0 +1,30 @@
+1 PASS Video duration [0,10] 
+2 PASS Review [] Confirm the condition, exception or time basis.
+3 PASS Review [] Confirm the condition, exception or time basis.
+4 PASS Age [18,null] applicant by their first date of employment
+5 PASS Review [] Confirm the condition before comparing.
+6 PASS Baggage weight [0,23] each bag
+7 PASS Rental date notice [7,null] cancellation · rental date · renters · receive a full refund
+8 PASS Abstract length [0,350] 
+9 PASS Review [] A conditional action or exception changes this limit.
+10 PASS Abstract length [0,250] 
+11 PASS File size [0,20] 
+12 PASS Notice period [48,null] unspecified · event unspecified · format unspecified
+13 PASS Original appointment time notice [48,null] original appointment time · you · notice of event · avoid any charges
+13 / 13
+1 PASS Video duration [0,3] including titles and credits
+2 PASS Video duration [0,4] 
+3 PASS Abstract length [0,200] 
+5 PASS Review [] Check the notice period, actor and triggering event.
+6 PASS Wear safety glasses in the shop [1,1] actor everyone
+7 PASS Review [] Separate the obligations and check each requirement.
+8 PASS Book allowance [0,35] 
+9 PASS Review [] Separate the borrowing limits by audience and item type.
+10 PASS Review [] Confirm the condition, exception or time basis.
+11 PASS File size [0,2] 
+10 / 10
+1 PASS Age [18,null] 
+2 PASS Review [] The decision is unclear or outside the supported categories.
+3 PASS Review [] Confirm the condition, exception or time basis.
+4 PASS Review [] Review the negation before comparing.
+4 / 4

@@ -1,0 +1,101 @@
+1 extracted Age [14,null] traveller
+2 extracted Age [14,null] 
+3 extracted Age [6,null] 
+4 extracted Age [18,null] 
+5 extracted Age [18,null] 
+6 extracted Age [18,null] 
+7 extracted Age [12,null] 
+8 extracted Age [18,null] 
+9 extracted Age [10,null] 
+10 extracted Age [14,null] for safety and security
+11 extracted Age [16,null] 
+12 extracted Age [13,null] 
+13 extracted Age [6,null] 
+14 extracted Age [18,null] driver
+15 extracted Age [18,null] 
+16 extracted Age [7,null] 
+17 extracted Age [3,null] 
+18 extracted Age [5,null] 
+19 reviewed  [] Separate the age threshold from the date or physical measurement.
+20 reviewed  [] Separate the age threshold from the date or physical measurement.
+21 reviewed  [] Resolve alternatives or relative dates first.
+22 reviewed  [] Separate the age threshold from the date or physical measurement.
+23 reviewed  [] Check age and the additional qualification separately.
+24 reviewed  [] Check age, weight and height as separate requirements.
+25 reviewed  [] Resolve alternatives or relative dates first.
+26 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+27 reviewed  [] Resolve alternatives or relative dates first.
+28 reviewed  [] Confirm the condition, exception or time basis.
+29 reviewed  [] Separate the obligations and check each requirement.
+30 reviewed  [] Specify a supported unit for this limit.
+31 reviewed  [] Use whole numbers and explicit bounds.
+32 reviewed  [] Confirm the condition, exception or time basis.
+33 reviewed  [] Confirm the condition, exception or time basis.
+34 reviewed  [] Confirm the condition, exception or time basis.
+35 reviewed  [] Confirm the condition, exception or time basis.
+36 reviewed  [] Confirm the condition, exception or time basis.
+37 reviewed  [] Confirm the condition, exception or time basis.
+38 reviewed  [] Confirm the condition, exception or time basis.
+39 reviewed  [] Confirm the condition, exception or time basis.
+40 reviewed  [] Confirm the condition, exception or time basis.
+41 reviewed  [] Check the notice period, actor and triggering event.
+42 reviewed  [] Confirm the condition, exception or time basis.
+43 reviewed  [] Confirm the condition, exception or time basis.
+44 reviewed  [] Confirm the condition, exception or time basis.
+45 reviewed  [] Confirm the condition, exception or time basis.
+46 reviewed  [] Confirm the condition, exception or time basis.
+47 reviewed  [] Confirm the condition, exception or time basis.
+48 reviewed  [] A conditional action or exception changes this limit.
+49 reviewed  [] A conditional action or exception changes this limit.
+50 reviewed  [] Separate the age threshold from the date or physical measurement.
+51 reviewed  [] Confirm the condition, exception or time basis.
+52 reviewed  [] The decision is unclear or outside the supported categories.
+53 extracted Team size [1,4] members
+54 extracted Team size [1,2] 
+55 extracted Team size [11,15] 
+56 extracted Team size [8,9] paddlers
+57 extracted Team size [3,null] players
+58 extracted Team size [5,5] players
+59 extracted Abstract length [0,250] abstract
+60 extracted Abstract length [0,250] structured abstract
+61 extracted Abstract length [0,250] 
+62 extracted Abstract length [0,300] 
+63 extracted Abstract length [0,250] 
+64 extracted Abstract length [0,250] scientific abstract
+65 extracted Abstract length [0,450] 
+66 extracted Video duration [0,15] video
+67 extracted Video duration [0,2] 
+68 extracted Video duration [0,8] film including credits
+69 extracted Video duration [0,1] 
+70 extracted Video duration [0,2] 
+71 extracted Video duration [0,3] 
+72 extracted Video duration [0,40] documentary film
+73 extracted Video duration [0,15] duration of film including credits
+74 extracted Video duration [0,8] film including credits
+75 extracted Video duration [0,120] 
+76 extracted File size [0,10] 
+77 extracted File size [0,8] 
+78 extracted File size [0,516] 
+79 extracted File size [0,10] 
+80 extracted File size [0,25] 
+81 extracted File size [0,50] 
+82 extracted Wear a visor as a facial protection [1,1] actor all players
+83 extracted Wear approved safety goggles at all times in the lab [1,1] actor you
+84 extracted Wear eye protection [1,1] actor all personnel entering a lab
+85 extracted Wear appropriate eye protection as well [1,1] actor visitors
+86 extracted Attend the orientation program [1,1] actor all staff members, both new and old
+87 extracted Wear a harness designed specifically for rock climbing [1,1] actor the climber and belayer
+88 extracted Wear the given safety harness [1,1] actor climbers
+89 extracted Smoking [0,0] action inside any building operated by the pcacs (including corridors, foyers, toilets and entrances etc)
+90 extracted The use, sale, distribution, or advertising of tobacco products [0,0] action on the campus
+91 extracted Use calculator memories to take test materials out of the room [0,0] actor students
+92 extracted Use correcting pens, fluid or tape, erasable pens, blotting paper [0,0] actor you
+93 extracted Use any form of correcting medium, including fluid, correcting pens and correcting tape [0,0] actor students
+94 extracted Sleeping with food or hanging in shelters [0,0] action on nps appa land
+95 extracted Flash photography near animals, nests, dens [0,0] action
+96 extracted Commercial use of firewood [0,0] action for hotels and other business establishments
+97 extracted Attendance [85,100] 
+98 extracted Attendance [90,100] 
+99 extracted Payment [0,15] invoice date
+100 extracted Package weight [0,30] per box
+{ extracted: 66, reviewed: 34 }

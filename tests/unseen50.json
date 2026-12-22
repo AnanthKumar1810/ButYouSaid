@@ -1,0 +1,504 @@
+[
+  {
+    "id": 1,
+    "source": "https://www.rcp.ac.uk/media/4vkksf2r/para-code-of-conduct-for-osce-examiners-june-2025.pdf#page=2",
+    "quote": "Examiners must not use any electronic devices during the OSCE, except those provided by the RCP Assessment Unit for the purposes of electronic marking.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 2,
+    "source": "https://broadstonesschool.co.uk/wp-content/uploads/JCQ-Instructions-For-Conducting-Exams-1st-September-2024-to-31st-August-2025.pdf#page=34",
+    "quote": "You must not use correcting pens, fluid or tape, erasable pens or blotting paper.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 3,
+    "source": "https://www.doco.com/wp-content/uploads/2021/08/Food-Safety-Standard-Restaurant.pdf#page=29",
+    "quote": "Food handlers must not wear metal rings, earrings, necklaces, bracelets, facial studs.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 4,
+    "source": "https://www.mha.gov.in/sites/default/files/2022-08/ArmsRuleNotification2016%5B1%5D.pdf#page=206",
+    "quote": "The licensee shall not carry any firearm to a firearm free zone licensed under these rules.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 5,
+    "source": "https://www.haryanatransport.gov.in/sites/default/files/Road%20Safety%20Manual%20English.pdf#page=84",
+    "quote": "Drivers of motor vehicles must not use or talk on cellphone or mobile phones while driving a vehicle.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 6,
+    "source": "https://transport.vic.gov.au/road-and-active-transport/road-rules-and-safety/mobile-phones-and-devices/device-rules-for-drivers-with-a-full-licence",
+    "quote": "Fully licensed drivers must not touch or use an unmounted mobile phone or device while driving or riding.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 7,
+    "source": "https://www.bath.ac.uk/legal-information/access-control-policy/",
+    "quote": "For security reasons, users must not share, loan or give away secret credentials to any other person.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 8,
+    "source": "https://www.skyreachequestriancenter.com/uploads/9/7/1/1/97118162/06-04-2026_prize_list_recognized_show_compressed.pdf#page=12",
+    "quote": "All riders competing in Para-Equestrian tests must wear protective headgear at all times while mounted on the competition grounds.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 9,
+    "source": "https://www.tarkarlidivers.com/blog/scuba-diving-license-india-cost",
+    "quote": "For the Advanced Open Water and Rescue Diver courses, you must be at least 12 years old.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      12,
+      null
+    ],
+    "scope": "rescue"
+  },
+  {
+    "id": 10,
+    "source": "https://www.europcar.fr/files/live/sites/Europcar/files/Conf_email_attachment/CGL_EN_IS.pdf#page=1",
+    "quote": "The renter/driver of a luxury car must be at least 23 years old and driver license held for at least one year.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 11,
+    "source": "https://www.drivenow.com.au/webdata/terms/us-avis-terms.pdf#page=4",
+    "quote": "The other driver must be at least 25 years old and must also be a capable and validly licensed driver.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 12,
+    "source": "https://challengeon.atrc.ae/en/challenges/atp2026/pages/faq?lang=en",
+    "quote": "To ensure a diverse mix of skills and a manageable workload, teams must consist of 3–4 members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 13,
+    "source": "https://www.uongrandchallenge.com/faq",
+    "quote": "Teams must consist of a minimum of two members to a maximum of five members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": 14,
+    "source": "https://www.polyu.edu.hk/af/-/media/department/af/content/experience-and-opportunities/school-competition/cyberport-and-hang-seng--index-innovation-challenge.pdf?hash=746EDAFF351AC9C38BEB4E50E5C8AC06&rev=cec4581548044578978070d0c57ad436#page=3",
+    "quote": "Teams must consist of a minimum of 1 member and a maximum of 4 members.",
+    "key": "Team size",
+    "unit": "members",
+    "expected": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": 15,
+    "source": "https://www.aaccinnovationchallenge.com/wp-content/uploads/2024/01/AACC_CCIC_Guidelines_FINAL.pdf#page=16",
+    "quote": "Teams must consist of 2 to 4 student team members and a faculty or administrator who can serve as a team mentor.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 16,
+    "source": "https://www.getcreativesanantonio.com/Portals/3/Files/A.%202021%20Annual%20Call%20Information%20Packet%2012.15.pdf?ver=2020-12-15-113646-750#page=8",
+    "quote": "Image file size must not exceed 30.00 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      30
+    ]
+  },
+  {
+    "id": 17,
+    "source": "https://www.newdesigners.com/wp-content/uploads/2025/03/ND-Ezone-Manual-2025-FINAL-compressed.pdf#page=6",
+    "quote": "File size must not exceed 1 MB",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      1
+    ]
+  },
+  {
+    "id": 18,
+    "source": "https://www.gs1-germany.de/fileadmin/gs1/dqx/Download_Center/20250324_GS1_DQX_Upload_Tool_Manual_V1.4.pdf#page=4",
+    "quote": "The maximum file size must not exceed 10 MB.",
+    "key": "File size",
+    "unit": "MB",
+    "expected": [
+      0,
+      10
+    ]
+  },
+  {
+    "id": 19,
+    "source": "https://www.kmfa.gov.tw/FileDownload/FileUpload/20250528141904744472.pdf#page=9",
+    "quote": "Digital file size must not exceed 2MB per file and must be submitted in JPG format with sufficient clarity for artwork identification.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 20,
+    "source": "https://www.eusem.org/images/Congress_website/EUSEM2020_Authorsguidelines_for_abstracts.pdf#page=3",
+    "quote": "Your abstract must not exceed 500 words",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      500
+    ]
+  },
+  {
+    "id": 21,
+    "source": "https://eadmfr.eu/ecdmfr/abstract-submission-guidelines/",
+    "quote": "The abstract text must not exceed 250 words.",
+    "key": "Abstract length",
+    "unit": "words",
+    "expected": [
+      0,
+      250
+    ]
+  },
+  {
+    "id": 22,
+    "source": "https://www.edad2026.com/Default-EN.aspx",
+    "quote": "Abstract text must not exceed 300 words (excluding title, author names, and affiliations) and must not include images, tables, or graphs.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 23,
+    "source": "https://keralafilmmarket.com/media/1112/pitch-video-guidelines-kfm-pitchbox.pdf#page=1",
+    "quote": "For the Kerala Film Market, the pitch video must be no longer than 4 minutes.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      4
+    ]
+  },
+  {
+    "id": 24,
+    "source": "https://empoweringyouthinb.wixsite.com/empoweryouthbusiness/competitions",
+    "quote": "The video must be no longer than 5 minutes.",
+    "key": "Video duration",
+    "unit": "minutes",
+    "expected": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": 25,
+    "source": "https://england.shelter.org.uk/professional_resources/legal/renting/how_a_tenant_can_end_a_tenancy/occupiers_notice_to_end_a_periodic_tenancy_or_licence",
+    "quote": "Private assured periodic tenants must give at least two months' notice, unless they agree a shorter period with the landlord.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 26,
+    "source": "https://dunbridgefinancial.com/complaints",
+    "quote": "We will respond within 1 business day of any complaint and start our investigation.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 27,
+    "source": "https://support.ntiva.com/hc/en-us/articles/7767507486221-Service-Desk-Details-Tips",
+    "quote": "When you email us we will respond within 24 hours, Monday through Thursday.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 28,
+    "source": "https://chatmitra.com/contact/",
+    "quote": "Send a message directly and we will respond within 30 minutes during business hours.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 29,
+    "source": "https://www.siouxcitylibrary.org/wp-content/uploads/LibbyBrochurebifold.pdf#page=2",
+    "quote": "You may borrow up to 5 books at a time.",
+    "key": "Book allowance",
+    "unit": "books",
+    "expected": [
+      0,
+      5
+    ]
+  },
+  {
+    "id": 30,
+    "source": "https://www.mcplibrary.org/wp-content/uploads/2022/01/Libby-Android-and-Apple.pdf#page=1",
+    "quote": "Please note that you may borrow up to 7 books at one time and place 5 holds at one time.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 31,
+    "source": "https://pe.usps.com/cpim/ftp/pubs/PUB52/pub52.pdf#page=409",
+    "quote": "The total weight of each mailpiece must not exceed 64 pounds (29 kg).",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 32,
+    "source": "https://srrcvr.ac.in/userfiles/UG_STUDENTS_EVALUATION_POLICY%20%2816%29.pdf#page=1",
+    "quote": "A minimum attendance of 75% is necessary for a student to qualify to take Semester – end examination.",
+    "key": "Attendance",
+    "unit": "%",
+    "expected": [
+      75,
+      100
+    ]
+  },
+  {
+    "id": 33,
+    "source": "https://www.timechimp.com/en/blog/outstanding-invoices",
+    "quote": "Invoices must be paid within 14 days of the invoice date.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      14
+    ],
+    "scope": "invoice"
+  },
+  {
+    "id": 34,
+    "source": "https://guildways.com/wp-content/uploads/2021/06/Guildways-Terms-Conditions-2021.pdf#page=4",
+    "quote": "All invoices must be paid within 30 days of date of invoice.",
+    "key": "Payment",
+    "unit": "days",
+    "expected": [
+      0,
+      30
+    ],
+    "scope": "invoice"
+  },
+  {
+    "id": 35,
+    "source": "https://warwick.ac.uk/fac/cross_fac/academy/activities/learningcircles/future-of-learning/ai_education.pdf#page=87",
+    "quote": "You MUST NOT use any generative Artificial Intelligence in this assessment unless specifically authorised for reasonable adjustments.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 36,
+    "source": "https://www.maharashtratourism.gov.in/wp-content/uploads/2024/11/ANNEXURE-D-Safety-Guidelines-for-Water-Activities-English.pdf#page=5",
+    "quote": "All participants and leaders must wear a life jacket at all times while in the water.",
+    "key": "must",
+    "unit": "choice",
+    "expected": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": 37,
+    "source": "https://www.orc.govt.nz/environment/harbourmaster/recreational-water-use",
+    "quote": "If your vessel is less than six metres long, everyone on board must wear a lifejacket/PFD at all times.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 38,
+    "source": "https://learning.postman.com/docs/reference/postman-api/postman-api-rate-limits",
+    "quote": "Access to the Postman API using a key is limited to 300 requests per minute.",
+    "key": "Request rate",
+    "unit": "requests/min",
+    "expected": [
+      0,
+      300
+    ],
+    "scope": "key"
+  },
+  {
+    "id": 39,
+    "source": "https://guaracloud.com/en/docs/api/rate-limits/",
+    "quote": "Each account can make up to 1,000 requests per minute.",
+    "key": "Request rate",
+    "unit": "requests/min",
+    "expected": [
+      0,
+      1000
+    ],
+    "scope": "account"
+  },
+  {
+    "id": 40,
+    "source": "https://2025.kyoto-marathon.com/en/faq/202407102986/",
+    "quote": "Participants must be at least 18 years old, having been born before April 1, 2005.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 41,
+    "source": "https://dentalpark.in/cancellation-and-refund-policy/",
+    "quote": "Patients must provide at least 24 hours’ notice to cancel or reschedule an appointment.",
+    "key": "notice",
+    "unit": "hours",
+    "expected": [
+      24,
+      null
+    ],
+    "scope": "reschedule"
+  },
+  {
+    "id": 42,
+    "source": "https://www.semopets.org/adoptable-cats",
+    "quote": "You must be at least 18 years old to adopt a pet from our shelter.",
+    "key": "Age",
+    "unit": "years",
+    "expected": [
+      18,
+      null
+    ]
+  },
+  {
+    "id": 43,
+    "source": "https://molecularcompany.com/policies/shipping-policy",
+    "quote": "We will respond within 48 hours of receiving your request.",
+    "key": "First response",
+    "unit": "hours",
+    "expected": [
+      0,
+      48
+    ]
+  },
+  {
+    "id": 44,
+    "source": "https://www.reuk.org/ps/_files/ugd/d5aa55_fc0834656e634f5b96cc58b7031d3e55.pdf#page=1",
+    "quote": "If you email us, we will respond within 48 hours.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 45,
+    "source": "https://documentation.mailjet.com/hc/en-us/articles/360043179773-Sending-Attachments-with-Mailjet-Size-Limits-and-Retention",
+    "quote": "The total size of an email must not exceed 15 MB.",
+    "key": "Email size",
+    "unit": "MB",
+    "expected": [
+      0,
+      15
+    ]
+  },
+  {
+    "id": 46,
+    "source": "https://www.mcakosovo.org/wp-content/uploads/2025/08/Addendum-No-3-to-PQD-rev-PS-rev2_DP.docx.pdf#page=2",
+    "quote": "If an Applicant chooses to submit the application electronically, the total size of the email, including attachments, must not exceed 30 MB.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 47,
+    "source": "https://www.acs.org/content/dam/acsorg/chemical-safety/documents/acs-guidelines-chemical-lab-safety-secondary-schools.pdf#page=100",
+    "quote": "Students must not eat, drink, apply cosmetics, or chew gum in the laboratory.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 48,
+    "source": "https://ch.srichinmoyraces.org/files/ch/events/zurichsee-schwimmen-marathon-swim/Ausschreibung_e_2026.pdf#page=3",
+    "quote": "Swimmers must not use fins, wetsuits, boards, pull buoys, paddles etc.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 49,
+    "source": "https://hedgeend-tc.gov.uk/wp-content/uploads/2023/12/MASTER-Allotment-Agreement-2023-24.pdf#page=5",
+    "quote": "The tenant must not use a sprinkler or irrigation system unless fed from a rainwater source.",
+    "key": null,
+    "unit": null,
+    "expected": null
+  },
+  {
+    "id": 50,
+    "source": "https://www.willettongarden.org.au/wp-content/uploads/2025/01/Willetton-Community-Garden-Association-Guidelines-2016.pdf#page=4",
+    "quote": "Gardeners must not use any unapproved pesticides, herbicides or other chemicals in their plots.",
+    "key": "ban",
+    "unit": "choice",
+    "expected": [
+      0,
+      0
+    ]
+  }
+]

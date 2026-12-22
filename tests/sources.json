@@ -1,0 +1,164 @@
+[
+  [
+    "Events",
+    "https://aws-amplify-hackathon.devpost.com/rules",
+    "Team Size: Maximum of 4 members per team.",
+    "Team size",
+    "members",
+    1,
+    4
+  ],
+  [
+    "Events",
+    "https://iit-hack.devpost.com/rules",
+    "Team Size: Teams can have a maximum of 4 members.",
+    "Team size",
+    "members",
+    1,
+    4
+  ],
+  [
+    "Events",
+    "https://hackaithon-by-craft-ventures.devpost.com/rules",
+    "Teams must consist of a minimum of 1 member and a maximum of 4 members.",
+    "Team size",
+    "members",
+    1,
+    4
+  ],
+  [
+    "Events",
+    "https://deltathon.devpost.com/rules",
+    "Teams can involve at least 2 team members and a maximum of 4 members.",
+    "Team size",
+    "members",
+    2,
+    4
+  ],
+  [
+    "Video",
+    "https://support.google.com/youtube/answer/15424877?hl=en",
+    "You can now create YouTube Shorts up to three minutes in length.",
+    "Video duration",
+    "minutes",
+    0,
+    3
+  ],
+  [
+    "Video",
+    "https://support.google.com/youtube/answer/10343433?hl=en-See",
+    "Shorts over one minute with Content ID claim will be blocked on YouTube.",
+    "review"
+  ],
+  [
+    "Mail",
+    "https://support.google.com/mail/answer/6584/",
+    "For personal Gmail accounts, the limit is 25 MB.",
+    "Email attachments",
+    "MB",
+    0,
+    25
+  ],
+  [
+    "Shipping",
+    "https://www.usps.com/ship/ground-advantage.htm",
+    "Maximum weight is 70 lbs.",
+    "Package weight",
+    "lb",
+    0,
+    70
+  ],
+  [
+    "API",
+    "https://docs.stripe.com/api/events/list",
+    "List events, going back up to 30 days.",
+    "Event history",
+    "days",
+    0,
+    30
+  ],
+  [
+    "Sport",
+    "https://www.theifab.com/laws/latest/the-players/",
+    "A match is played by two teams, each with a maximum of eleven players",
+    "Team size",
+    "members",
+    1,
+    11
+  ],
+  [
+    "Air travel",
+    "https://www.gov.uk/guidance/air-travel-checklist-for-travel-from-the-uk",
+    "If you take liquids in your hand luggage, containers must hold no more than 100ml.",
+    "review"
+  ],
+  [
+    "Software",
+    "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+    "To add files larger than 100 MiB, you must use Git Large File Storage.",
+    "review"
+  ],
+  [
+    "Event timing",
+    "https://larpathon1.devpost.com/",
+    "Link to your public repo created after 12:00 PM IST on December 22, 2026.",
+    "Repository creation",
+    "IST",
+    721,
+    1439
+  ],
+  [
+    "Event timing",
+    "https://larpathon1.devpost.com/rules",
+    "Every team must start from a blank GitHub repository created after the kickoff at 11:45 AM IST on December 22, 2026.",
+    "Repository creation",
+    "IST",
+    706,
+    1439
+  ],
+  [
+    "Event",
+    "https://devchallenge.devpost.com/rules",
+    "Team Size: You can work alone or in teams of up to 5 members.",
+    "Team size",
+    "members",
+    1,
+    5
+  ],
+  [
+    "Video",
+    "https://support.google.com/youtube/answer/71673",
+    "By default, you can upload videos that are up to 15 minutes long.",
+    "Video duration",
+    "minutes",
+    0,
+    15
+  ],
+  [
+    "Shipping",
+    "https://www.usps.com/ship/priority-mail.htm",
+    "Maximum weight is 70 lbs.",
+    "Package weight",
+    "lb",
+    0,
+    70
+  ],
+  [
+    "Mail",
+    "https://support.microsoft.com/en-gb/outlook/reduce-attachment-size-to-send-large-files-with-outlook",
+    "For internet email accounts such as Outlook.com or Gmail, the email size limit is 20 megabytes (MB).",
+    "Email size",
+    "MB",
+    0,
+    20
+  ],
+  [
+    "Event",
+    "https://fire-emergency-hackathon.devpost.com/rules",
+    "Open to teams of up to 5 members",
+    "Team size",
+    "members",
+    1,
+    5
+  ]
+]

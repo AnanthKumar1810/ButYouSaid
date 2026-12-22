@@ -1,0 +1,234 @@
+{
+  "cases": [
+    {
+      "id": "H01",
+      "url": "https://www.suu.edu/cstem/symposium/",
+      "quote": "Abstracts must be 250 words or fewer.",
+      "expected": [
+        "Abstract length",
+        "words",
+        0,
+        250
+      ]
+    },
+    {
+      "id": "H02",
+      "url": "https://www.sju.edu/college-arts-and-sciences/sigma-xi/symposium/registration-and-abstract-guidelines",
+      "quote": "Abstracts must not exceed 300 words in length.",
+      "expected": [
+        "Abstract length",
+        "words",
+        0,
+        300
+      ]
+    },
+    {
+      "id": "H03",
+      "url": "https://www.unco.edu/office-undergraduate-research/pdf/guideline-abstract-submission-fall-symposium.pdf#page=1",
+      "quote": "Abstracts must not exceed 300 words.",
+      "expected": [
+        "Abstract length",
+        "words",
+        0,
+        300
+      ]
+    },
+    {
+      "id": "H04",
+      "url": "https://www.k-state.edu/news/articles/2025/08/kstate-ai-symposium-call-for-student-posters.html",
+      "quote": "Abstracts must be no longer than 250 words and include a title, author(s) and affiliation(s).",
+      "expected": [
+        "Abstract length",
+        "words",
+        0,
+        250
+      ]
+    },
+    {
+      "id": "H05",
+      "url": "https://auspost.com.au/content/dam/auspost_corp/media/documents/domestic-parcels-guide.pdf#page=6",
+      "quote": "The maximum allowed weight of a parcel lodged at a Post Office is 22kg.",
+      "expected": [
+        "Package weight",
+        "kg",
+        0,
+        22
+      ]
+    },
+    {
+      "id": "H06",
+      "url": "https://community.box.com/end-user-forum-26/what-s-the-maximum-file-size-you-can-upload-to-box-3766?sort=mostRecentFirst",
+      "quote": "With the Enterprise plan, you can upload files up to 50 GB, and this plan also provides unlimited storage.",
+      "expected": [
+        "File size",
+        "GB",
+        0,
+        50
+      ]
+    },
+    {
+      "id": "H07",
+      "url": "https://www.lamc.edu/academic-services/library",
+      "quote": "You can borrow up to 10 books at a time for 28 days, but keep in mind there are no renewals.",
+      "expected": null
+    },
+    {
+      "id": "H08",
+      "url": "https://library.stevens.edu/books",
+      "quote": "Alumni are eligible to borrow up to 5 books.",
+      "expected": [
+        "Book allowance",
+        "books",
+        0,
+        5
+      ]
+    },
+    {
+      "id": "H09",
+      "url": "https://docs.gitlab.com/api/project_webhooks/",
+      "quote": "This endpoint has a rate limit of five requests per minute for each authenticated user for a given project.",
+      "expected": null
+    },
+    {
+      "id": "H10",
+      "url": "https://redditinc.com/policies/user-agreement-december-15-2026",
+      "quote": "You must be at least 13 years old, or the minimum age required in your country (whichever is higher), to use Reddit",
+      "expected": null
+    },
+    {
+      "id": "H11",
+      "url": "https://crownhacks.devpost.com/rules",
+      "quote": "Teams must have 2 to 4 members.",
+      "expected": [
+        "Team size",
+        "members",
+        2,
+        4
+      ]
+    },
+    {
+      "id": "H12",
+      "url": "https://hack-colossus-2-0-24603.devpost.com/rules",
+      "quote": "Teams should consist of 2 to 4 members, allowing you to combine complementary skills and create a powerhouse of creativity.",
+      "expected": null
+    },
+    {
+      "id": "H13",
+      "url": "https://syncs-hack-2022.devpost.com/",
+      "quote": "teams of up to 6 students",
+      "expected": [
+        "Team size",
+        "members",
+        1,
+        6
+      ]
+    },
+    {
+      "id": "H14",
+      "url": "https://support.google.com/drive/answer/2423694?hl=en",
+      "quote": "You can store videos up to 5 TB if you have purchased at least that much storage.",
+      "expected": null
+    },
+    {
+      "id": "H15",
+      "url": "https://www.gmu.ac.in/assets/downloadmaterial/Academic%20Processes-Handbook.pdf#page=46",
+      "quote": "A student shall maintain a minimum of 75% attendance in each theory and practical course.",
+      "expected": [
+        "Attendance",
+        "%",
+        75,
+        100
+      ]
+    },
+    {
+      "id": "H16",
+      "url": "https://www.cnlu.ac.in/notification/it-is-hereby-notified-that-as-per-the-academic-regulations-r-ac-8-attendance-of-the-university-students-will-be-required-to-maintain-a-minimum-of-75-attendance-in-each-course-to-be-eligi/",
+      "quote": "students will be required to maintain a minimum of 75% attendance in each course to be eligible to appear in the Mid-Semester Examination.",
+      "expected": [
+        "Attendance",
+        "%",
+        75,
+        100
+      ]
+    },
+    {
+      "id": "H17",
+      "url": "https://www.marathon.tokyo/2021/en/participants/guideline/",
+      "quote": "Marathon: Over 19 years of age on the day of the event",
+      "expected": [
+        "Age",
+        "years",
+        20,
+        null
+      ]
+    },
+    {
+      "id": "H18",
+      "url": "https://lumiatacovid19.devpost.com/",
+      "quote": "Participants: Individuals (over 18 years of age, or over 13 with a legal guardian's consent), and Teams of up to 6 people",
+      "expected": null
+    }
+  ],
+  "pairs": [
+    [
+      1,
+      2,
+      "One stricter",
+      0,
+      250
+    ],
+    [
+      2,
+      3,
+      "Equivalent",
+      0,
+      300
+    ],
+    [
+      1,
+      4,
+      "Equivalent",
+      0,
+      250
+    ],
+    [
+      7,
+      8,
+      "Separate"
+    ],
+    [
+      10,
+      17,
+      "Separate"
+    ],
+    [
+      11,
+      13,
+      "One stricter",
+      2,
+      4
+    ],
+    [
+      12,
+      13,
+      "Separate"
+    ],
+    [
+      15,
+      16,
+      "Equivalent",
+      75,
+      100
+    ],
+    [
+      6,
+      14,
+      "Separate"
+    ],
+    [
+      11,
+      18,
+      "Separate"
+    ]
+  ]
+}

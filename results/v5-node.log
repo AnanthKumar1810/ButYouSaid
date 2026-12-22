@@ -1,0 +1,107 @@
+
+> test
+> node scripts/compile.mjs && node --test tests/check.mjs tests/release.mjs tests/grammar.mjs && node tests/real.mjs && node tests/case-audit.mjs
+
+✔ 01 strict minutes (18.977046ms)
+✔ 02 contradiction and repairs (4.636048ms)
+✔ 03 exact endpoint (1.245846ms)
+✔ 04 open endpoint (0.469327ms)
+✔ 05 overlap (0.503087ms)
+✔ 06 equivalent (0.388635ms)
+✔ 07 payment (1.125824ms)
+✔ 08 response vs resolution (0.620795ms)
+✔ 09 business days (1.064202ms)
+✔ 10 exception (0.41211ms)
+✔ 11 incorrect quote and value (1.662542ms)
+✔ 12 operator reversal (1.593363ms)
+✔ 13 unicode duplicate locations (4.161894ms)
+✔ 14 instruction-like clause (0.340452ms)
+✔ 15 input limits (10.204678ms)
+✔ 18 internally inconsistent (0.562487ms)
+✔ 19 group repairs (0.579251ms)
+✔ 20 no rules (0.097477ms)
+✔ HTTP root, health and compare (2.195865ms)
+✔ scope, priority, units and date mismatch (1.017762ms)
+✔ written amounts (0.463818ms)
+✔ unit and action disambiguation (2.25252ms)
+✔ exhaustive 2500 operator pairs against independent discrete oracle (42.976306ms)
+✔ compound number needs review (0.326872ms)
+✔ multiple topics, exact date, unrelated targets (0.65092ms)
+✔ service preset and team labels (0.754665ms)
+✔ Evidence verifier rejects mismatched unit and scope (0.486332ms)
+✔ Compare source excerpts as different policies (3.605276ms)
+✔ team subgroups are not treated as total team size (0.182565ms)
+✔ natural bounded ranges and negation (5.695542ms)
+✔ convert duration units before solving and respect strict endpoints (0.596478ms)
+✔ payment anchor is not the delivery deadline (0.389426ms)
+✔ two unrelated speaker roles cannot produce a global pass (0.813865ms)
+✔ file units and quota windows remain distinct (0.821196ms)
+✔ component constraints cannot become team minima or shipping maxima (0.184788ms)
+✔ age constraints keep assignment qualifications (0.424659ms)
+✔ amounts per hour are not per IP caps (0.282926ms)
+✔ larger local clauses remain bounded (9.293086ms)
+✔ preserve scoped limits in mixed policies without unsafe cross-source grouping (0.718852ms)
+✔ Notice paraphrase (10.686203ms)
+✔ Different custodians (2.097797ms)
+✔ Different trigger (0.56487ms)
+✔ Modified count (11.995825ms)
+✔ Different units (2.483718ms)
+✔ Same event with seconds (1.942013ms)
+✔ Advisory variant (0.548746ms)
+✔ Required and banned paraphrase (1.85356ms)
+✔ File paraphrase (0.584309ms)
+✔ Different actor (1.058032ms)
+✔ Synonyms (0.801456ms)
+✔ Contradictory time (0.914065ms)
+✔ Changing amounts and reversing document order changes notice outcome (9.761452ms)
+✔ Action pairs with different wording and same polarity (1.56151ms)
+✔ Distinct roles, actions, exceptions, clocks and triggers do not conflict (2.540644ms)
+✔ Alternate group measures preserve numeric ranges (1.092274ms)
+✔ Lists stay atomic across actors and components (3.121588ms)
+✔ Qualified notices retain their subject, service and unit (3.33541ms)
+✔ Double-written durations verify agreement before collapsing (1.020767ms)
+✔ Qualifiers must survive extraction (1.954401ms)
+✔ preserve additional obligations for manual review (0.309105ms)
+✔ prohibited alternatives preserve complete object, actor and activity (2.147061ms)
+✔ reject ambiguous bans, positive alternatives and exceptions (1.176401ms)
+✔ preserve duty locations and coordinated bans (1.983916ms)
+✔ restrict calendar, payment and quota comparisons (0.994637ms)
+✔ Strict and inclusive clocks with identical minute samples (23.991739ms)
+✔ Compromise verified against a third restriction (5.989916ms)
+✔ Modal comparison (1.061688ms)
+✔ T02 family and a non-team counterexample (2.895047ms)
+✔ Termination (0.564149ms)
+✔ Gemini mock validates topic, exact operator and exceptions, handles provider failure (17.323052ms)
+✔ Cloud requests cannot silently degrade to local parsing (0.616648ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.678467
+1 Events PASS Local engine Team size [ 1, 4 ]
+2 Events PASS Local engine Team size [ 1, 4 ]
+3 Events PASS Local engine Team size [ 1, 4 ]
+4 Events PASS Local engine Team size [ 2, 4 ]
+5 Video PASS Local engine Video duration [ 0, 3 ]
+6 Video PASS Local engine A conditional action or exception changes this limit. 
+7 Mail PASS Local engine Email attachments [ 0, 25 ]
+8 Shipping PASS Local engine Package weight [ 0, 70 ]
+9 API PASS Local engine Event history [ 0, 30 ]
+10 Sport PASS Local engine Team size [ 1, 11 ]
+11 Air travel PASS Local engine Confirm the condition, exception or time basis. 
+12 Software PASS Local engine A conditional action or exception changes this limit. 
+13 Event timing PASS Local engine Repository creation [ 721, 1439 ]
+14 Event timing PASS Local engine Repository creation [ 706, 1439 ]
+15 Event PASS Local engine Team size [ 1, 5 ]
+16 Video PASS Local engine Video duration [ 0, 15 ]
+17 Shipping PASS Local engine Package weight [ 0, 70 ]
+18 Mail PASS Local engine Email size [ 0, 20 ]
+19 Event PASS Local engine Team size [ 1, 5 ]
+C01 PASS 3 shared decisions 0 model-backed rows
+C02 PASS 2 shared decisions 0 model-backed rows
+C03 PASS 1 shared decisions 0 model-backed rows
+C04 PASS 1 shared decisions 0 model-backed rows
+C05 PASS 2 shared decisions 0 model-backed rows

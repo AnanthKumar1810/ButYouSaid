@@ -1,0 +1,150 @@
+[
+  {
+    "id": 1,
+    "source": "https://hoothacks.devpost.com/rules",
+    "quote": "Teams must consist of 2 to 4 members.",
+    "expected": [
+      2,
+      4
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 2,
+    "source": "https://innovation-hacks-2.devpost.com/",
+    "quote": "Team size must be 2 to 4 members",
+    "expected": [
+      2,
+      4
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 3,
+    "source": "https://nitro-ai.org/docs/Nitro-NLP-Regulations.pdf#page=1",
+    "quote": "All teams must have between 2 and 4 members.",
+    "expected": [
+      2,
+      4
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 4,
+    "source": "https://rcm.ac.in/wp-content/uploads/BRAHMASTRA-BROCHURE-2026.pdf#page=18",
+    "quote": "Teams must consist of 2–5 registered members.",
+    "expected": [
+      2,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 5,
+    "source": "https://www.chettinadtech.ac.in/hackathon/register/rules.html",
+    "quote": "Teams must consist of a minimum of two (2) and a maximum of five (5) members.",
+    "expected": [
+      2,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 6,
+    "source": "https://portal.celfocus-hackathon.com/Rules_FAQs",
+    "quote": "Maximum number of 3 participants per team",
+    "expected": [
+      1,
+      3
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 7,
+    "source": "https://www.d12performance.ie/terms-and-conditions",
+    "quote": "Members must provide at least seven days' notice before their next renewal date to cancel a monthly rolling membership.",
+    "expected": [
+      7,
+      null
+    ],
+    "unit": "days"
+  },
+  {
+    "id": 8,
+    "source": "https://veryyogareigate.com/about-us/terms-and-conditions-2026/",
+    "quote": "We will provide a minimum of 30 days’ written notice of any pricing changes.",
+    "expected": [
+      30,
+      null
+    ],
+    "unit": "days"
+  },
+  {
+    "id": 9,
+    "source": "https://solidtattootexas.com/cancellation-policy",
+    "quote": "If you need to cancel or reschedule your appointment, you must provide at least 48 hours’ notice prior to your scheduled appointment time.",
+    "expected": null,
+    "unit": null
+  },
+  {
+    "id": 10,
+    "source": "https://www.theclinicquairading.com/terms-conditions",
+    "quote": "If you need to cancel or reschedule your appointment, you must provide at least 24 hours’ notice prior to your scheduled appointment time.",
+    "expected": null,
+    "unit": null
+  },
+  {
+    "id": 11,
+    "source": "https://www.monduro.in/rulesandregulations",
+    "quote": "All participants must wear fully enclosed shoes.",
+    "expected": [
+      1,
+      1
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 12,
+    "source": "https://www.usctx.org/wp-content/uploads/2024/11/Uniform-Policy.pdf#page=1",
+    "quote": "ALL PLAYERS MUST WEAR MATCHING SOCKS AND SHORTS.",
+    "expected": [
+      1,
+      1
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 13,
+    "source": "https://gridironwest.com.au/wp-content/uploads/Gridiron-West-Operating-Manual.pdf#page=11",
+    "quote": "All players must wear a mouthguard that covers all upper teeth.",
+    "expected": [
+      1,
+      1
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 14,
+    "source": "https://www.karingalps.vic.edu.au/uploaded_files/media/mobile_phone_policy.pdf#page=1",
+    "quote": "Teachers must not use their mobile phones while teaching face to face, unless deemed an emergency.",
+    "expected": null,
+    "unit": null
+  },
+  {
+    "id": 15,
+    "source": "https://jaipuria.ac.in/abhyudaya/assets/Abhyudaya-2026-Rulebook.pdf#page=55",
+    "quote": "Participants must not use confidential, personal or unauthorised data while developing or demonstrating their bots.",
+    "expected": [
+      0,
+      0
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 16,
+    "source": "https://vyso.org/recreational-league-rules/",
+    "quote": "Players must wear sneakers or non-metallic cleats for all practices and games.",
+    "expected": null,
+    "unit": null
+  }
+]

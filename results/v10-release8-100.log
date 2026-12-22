@@ -1,0 +1,101 @@
+1 extracted Age [8,null] 
+2 extracted Age [4,null] 
+3 extracted Age [18,null] 
+4 extracted Age [18,null] 
+5 extracted Age [12,null] 
+6 extracted Age [12,null] 
+7 extracted Age [17,null] for all washington state programs
+8 extracted Age [13,null] 
+9 extracted Age [15,null] 
+10 extracted Age [16,null] 
+11 extracted Age [16,null] all volunteer applicants of the john and mable ringling museum of art
+12 extracted Age [14,null] 
+13 extracted Age [18,null] 
+14 extracted Team size [1,3] 
+15 extracted Team size [1,4] 
+16 extracted Team size [1,10] 
+17 extracted Team size [1,6] 
+18 extracted Team size [1,6] 
+19 extracted Team size [3,12] registered
+20 extracted Abstract length [0,300] 
+21 extracted Abstract length [0,150] 
+22 extracted Abstract length [0,250] 
+23 extracted Abstract length [0,300] 
+24 extracted Video duration [0,3] 
+25 extracted Video duration [0,60] 
+26 extracted Video duration [0,10] 
+27 extracted Video duration [0,7] including opening and ending credits
+28 extracted Video duration [0,20] short film · including credits
+29 extracted Video duration [0,40] short film · including the title card and end credits
+30 extracted Video duration [0,90] video
+31 extracted File size [0,1] 
+32 extracted File size [0,5] 
+33 extracted File size [0,3] 
+34 extracted File size [0,25] 
+35 extracted File size [0,29] 
+36 extracted File size [0,5] upload
+37 extracted File size [0,200] upload through the web portal and windows app
+38 extracted Attendance [75,100] 
+39 extracted Package weight [0,10] 
+40 reviewed  [] Resolve alternatives or relative dates first.
+41 reviewed  [] Check additional eligibility or on-field requirements.
+42 reviewed  [] Separate the age threshold from the date or physical measurement.
+43 reviewed  [] Check age and the additional qualification separately.
+44 reviewed  [] Separate the actions and their limits.
+45 reviewed  [] Check age and the additional qualification separately.
+46 reviewed  [] Check age and the additional qualification separately.
+47 reviewed  [] Separate the age threshold from the date or physical measurement.
+48 reviewed  [] Confirm the prerequisite or exemption before comparing.
+49 reviewed  [] Check additional eligibility or on-field requirements.
+50 reviewed  [] Check individual eligibility separately from group size.
+51 reviewed  [] Separate subgroup requirements from the overall team size.
+52 reviewed  [] Confirm the condition, exception or time basis.
+53 reviewed  [] A conditional action or exception changes this limit.
+54 reviewed  [] Separate the obligations and check each requirement.
+55 reviewed  [] Separate the obligations and check each requirement.
+56 reviewed  [] A conditional action or exception changes this limit.
+57 reviewed  [] The decision is unclear or outside the supported categories.
+58 reviewed  [] Confirm the condition, exception or time basis.
+59 reviewed  [] The decision is unclear or outside the supported categories.
+60 reviewed  [] Confirm the condition, exception or time basis.
+61 reviewed  [] Separate the borrowing limits by audience and item type.
+62 reviewed  [] Separate the borrowing limits by audience and item type.
+63 reviewed  [] Confirm the condition, exception or time basis.
+64 reviewed  [] Confirm the condition, exception or time basis.
+65 reviewed  [] Confirm the condition, exception or time basis.
+66 reviewed  [] Confirm the condition, exception or time basis.
+67 reviewed  [] Confirm the condition, exception or time basis.
+68 reviewed  [] Confirm the condition, exception or time basis.
+69 reviewed  [] Confirm the condition, exception or time basis.
+70 reviewed  [] Confirm the condition, exception or time basis.
+71 reviewed  [] Check the calendar and working days.
+72 reviewed  [] The decision is unclear or outside the supported categories.
+73 reviewed  [] Confirm the condition, exception or time basis.
+74 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+75 reviewed  [] Confirm the condition, exception or time basis.
+76 reviewed  [] Confirm the condition, exception or time basis.
+77 reviewed  [] Check the value and comparison phrase. Try “at least” or “at most”.
+78 reviewed  [] Check the notice period, actor and triggering event.
+79 reviewed  [] Check the notice period, actor and triggering event.
+80 reviewed  [] Confirm the condition, exception or time basis.
+81 reviewed  [] Confirm the condition, exception or time basis.
+82 reviewed  [] Confirm the rate or per-person basis.
+83 extracted Unauthorized use of images of works of art in the rose art museum collection [0,0] action
+84 extracted Unauthorized use [0,0] action
+85 extracted Non-authorised use of museum collection items images [0,0] action
+86 extracted Unauthorized use of images of works of art in the collection, or trademarks of the museum or third party institutions, [0,0] action
+87 extracted Swimming, washing, bathing and fishing in the ponds / lake [0,0] action
+88 extracted Use or talk on mobile phones [0,0] actor drivers of the motor vehicles · while driving a vehicle
+89 extracted Use their mobile phones or stop for personal works [0,0] actor drivers · while driving
+90 extracted Wear a protective laboratory coat during experimentation [1,1] actor students
+91 extracted Wear protective helmets at all times while climbing [1,1] actor all student and adult participants
+92 extracted Wear suitable sit/full body harness [1,1] actor climbers
+93 extracted The orientation programme [1,1] both the candidates and their parents
+94 extracted Any rent increase notice [90,null] a landlord · notice of event
+95 extracted Increasing the rent notice [30,null] landlord
+96 extracted Scheduled appointment notice [48,null] you · to cancel or reschedule a clinical session
+97 extracted Notice period [48,null] clients · notice · to cancel an appointment
+98 extracted Payment [0,15] invoice date
+99 extracted Payment [0,30] 
+100 extracted Request rate [0,300] per IP address
+{ extracted: 57, reviewed: 43 }

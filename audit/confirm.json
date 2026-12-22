@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "id": "V01",
+      "url": "https://www.stompinc.org/contact",
+      "quote": "Please complete the form and you will hear back from us within 24 hours.",
+      "expected": [
+        "First response",
+        "hours",
+        0,
+        24
+      ]
+    },
+    {
+      "id": "V02",
+      "url": "https://www.cherokeevoc.org/contact-us.html",
+      "quote": "If needed, you will hear back from us within 48-72 hours.",
+      "expected": null
+    },
+    {
+      "id": "V03",
+      "url": "https://eccles.utah.edu/programs/undergraduate/student-services/advising/",
+      "quote": "We will get back to you within 72 business hours.",
+      "expected": null
+    },
+    {
+      "id": "V04",
+      "url": "https://internationalization.du.edu/about-us/international-house",
+      "quote": "International House Office Manager will get back to you within 72 hours regarding your reservation.",
+      "expected": [
+        "First response",
+        "hours",
+        0,
+        72
+      ]
+    },
+    {
+      "id": "V05",
+      "url": "https://www.uh.edu/adbruce/weddings/reservation/thank-you.php",
+      "quote": "We will review your submission and get back to you within 72 hours.",
+      "expected": [
+        "First response",
+        "hours",
+        0,
+        72
+      ]
+    },
+    {
+      "id": "V06",
+      "url": "https://www.niortagglo.fr/fileadmin/CAN/archives/pdf/dossier_de_presse_niort_numeric_2015-_les_objets_connectes.pdf#page=4",
+      "quote": "15 équipes de 4 personnes maximum.",
+      "expected": [
+        "Team size",
+        "members",
+        1,
+        4
+      ]
+    },
+    {
+      "id": "V07",
+      "url": "https://nenc-la.org/wp-content/uploads/docs/MER_2025-07-31.pdf#page=26",
+      "quote": "You can return merchandise within 30 days of purchase with a valid receipt to any Public Storage location.",
+      "expected": null
+    },
+    {
+      "id": "V08",
+      "url": "https://ald-leasefinanz.de/hilfe-services/schadensmeldung/",
+      "quote": "Es können Dateien mit einer Größe von maximal 5 MB und vom Typ PDF, JPEG, PNG, DOC oder DOCX hochgeladen werden.",
+      "expected": [
+        "File size",
+        "MB",
+        0,
+        5
+      ]
+    },
+    {
+      "id": "V09",
+      "url": "https://sanjuansymphony.org/wp-content/uploads/2023/07/Auditition-Video-Submission-Guidlines-9-1.pdf#page=1",
+      "quote": "Video must not exceed 5 minutes.",
+      "expected": [
+        "Video duration",
+        "minutes",
+        0,
+        5
+      ]
+    },
+    {
+      "id": "V10",
+      "url": "https://www.casecomp.org/manual",
+      "quote": "The video must not exceed 5 minutes",
+      "expected": [
+        "Video duration",
+        "minutes",
+        0,
+        5
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      1,
+      4,
+      "One stricter",
+      0,
+      24
+    ],
+    [
+      1,
+      5,
+      "One stricter",
+      0,
+      24
+    ],
+    [
+      2,
+      3,
+      "Separate"
+    ],
+    [
+      3,
+      4,
+      "Separate"
+    ],
+    [
+      9,
+      10,
+      "Equivalent",
+      0,
+      5
+    ]
+  ]
+}

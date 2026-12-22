@@ -1,0 +1,14 @@
+[
+ ["Notice paraphrase","conflict","A party shall give no less than 60 days of notice prior to cancellation.","A party must give no more than 30 days of notice prior to cancellation."],
+ ["Different custodians","separate","Vendor must retain customer audit logs for at least 90 days after account closure.","Contractor must delete audit logs within 30 days of account closure."],
+ ["Different trigger","separate","Vendor must retain audit logs for at least 90 days after account closure.","All audit logs must be deleted within 30 days of contract termination."],
+ ["Modified count","conflict","Teams need at least 9 members.","Teams must have at most 7 participants."],
+ ["Different units","conflict","Video duration at least 2 minutes.","Video duration at most 119 seconds."],
+ ["Same event with seconds","separate","Submit after 12:00:15 PM IST.","Submit before 12:01 PM IST."],
+ ["Advisory variant","separate","We hope to respond within 3 hours.","Respond within 8 hours."],
+ ["Required and banned paraphrase","conflict","Entrants must use starter code.","Entrants must not use starter code."],
+ ["File paraphrase","conflict","Uploaded archives cannot exceed 2.4 GB.","Each file must be at least 2500 MB."],
+ ["Different actor","separate","Suppliers must pay within 10 days.","Customers must pay within 45 days."],
+ ["Synonyms","conflict","Headcount per squad must be at least 7.","Team size at most 4."],
+ ["Contradictory time","conflict","Submit after 2:00 PM UTC.","Submit before 1:45 PM UTC."]
+]

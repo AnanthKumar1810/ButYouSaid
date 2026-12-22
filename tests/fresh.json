@@ -1,0 +1,116 @@
+[
+  {
+    "id": 17,
+    "source": "https://intellibus-hackathon-2025.devpost.com/rules",
+    "quote": "Teams must have a minimum of 3 and a maximum of 5 members.",
+    "expected": [
+      3,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 18,
+    "source": "https://talentnexus.devpost.com/rules",
+    "quote": "Teams must have 3 - 5 Members only.",
+    "expected": [
+      3,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 19,
+    "source": "https://hackrift-2026-online.devpost.com/rules",
+    "quote": "Teams must have 3 to 5 members.",
+    "expected": [
+      3,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 20,
+    "source": "https://alchemihack.devpost.com/rules",
+    "quote": "Teams must have exactly 5 members",
+    "expected": [
+      5,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 21,
+    "source": "https://hacktheconcretejungle-com.devpost.com/rules",
+    "quote": "Teams must have 2-5 members.",
+    "expected": [
+      2,
+      5
+    ],
+    "unit": "members"
+  },
+  {
+    "id": 22,
+    "source": "https://www.davisconstructors.com/wp-content/uploads/Clear-LRDR-Site-Safety-Plan.pdf#page=243",
+    "quote": "All visitors must wear closed toed shoes.",
+    "expected": [
+      1,
+      1
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 23,
+    "source": "https://www.nscyc.org/sites/default/files/2024/RideLeaderManual_F.pdf#page=9",
+    "quote": "All riders MUST wear a helmet.",
+    "expected": [
+      1,
+      1
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 24,
+    "source": "https://www.wagravityenduro.org/helmets/",
+    "quote": "All riders must wear a full-faced helmet during all special stages.",
+    "expected": null,
+    "unit": null
+  },
+  {
+    "id": 25,
+    "source": "https://atbauk.org/mountainboard-competitions/event-information/",
+    "quote": "All riders MUST wear a Helmet, Wrist Guards, Elbow and Knee Pads.",
+    "expected": [
+      1,
+      1
+    ],
+    "unit": "choice"
+  },
+  {
+    "id": 26,
+    "source": "https://makenacoastcharters.com/cancellation-policy/",
+    "quote": "Groups of 5 or more must give 48 hours notice for a full refund.",
+    "expected": null,
+    "unit": null
+  },
+  {
+    "id": 27,
+    "source": "https://legalvision.com.au/costs-agreement/#page=7",
+    "quote": "For Membership Services, you must provide at least 1 month’s prior written notice.",
+    "expected": [
+      1,
+      null
+    ],
+    "unit": "months"
+  },
+  {
+    "id": 28,
+    "source": "https://www.305youthsports.com/register/",
+    "quote": "Members must provide at least five (5) days’ notice prior to their next billing date to cancel a membership.",
+    "expected": [
+      5,
+      null
+    ],
+    "unit": "days"
+  }
+]

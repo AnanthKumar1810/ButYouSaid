@@ -1,0 +1,12 @@
+Notice paraphrase conflict separate FAIL 
+Different custodians separate separate PASS 
+Different trigger separate separate PASS 
+Modified count conflict conflict PASS Team size
+Different units conflict conflict PASS Video duration
+Same event with seconds separate separate PASS 
+Advisory variant separate shared FAIL First response
+Required and banned paraphrase conflict separate FAIL 
+File paraphrase conflict conflict PASS File size
+Different actor separate shared FAIL Payment
+Synonyms conflict separate FAIL 
+Contradictory time conflict conflict PASS Submission
